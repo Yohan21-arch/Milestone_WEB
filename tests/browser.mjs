@@ -1,0 +1,158 @@
+import { launch } from "./launch.mjs";
+import assert from "node:assert/strict";
+const channel = process.env.BROWSER || "chrome";
+const { browser, close } = await launch(channel);
+try {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  const errors = [];
+  page.on("pageerror", (e) => {
+    errors.push(e.message);
+    console.error(e);
+  });
+  page.on("console", (msg) => {
+    if (msg.type() === "error") {
+      errors.push(msg.text());
+      console.error(msg.text());
+    }
+  });
+  page.setDefaultTimeout(15000);
+  page.setDefaultNavigationTimeout(60000);
+  await page.goto(process.env.URL || "http://127.0.0.1:5173");
+  const canvas = page.locator("canvas");
+  const probe = async () => JSON.parse(await canvas.getAttribute("data-probe"));
+  const wait = async (check) => {
+    const end = Date.now() + 9000;
+    while (Date.now() < end) {
+      if (check(await probe())) return;
+      await page.waitForTimeout(20);
+    }
+    throw Error(`Timed out: ${check} ${JSON.stringify(await probe())}`);
+  };
+  await page.locator("canvas[data-probe]").waitFor({ timeout: 60000 });
+  await wait((s) => s.draws > 5 && s.ground);
+  console.log(
+    browser.version(),
+    await canvas.evaluate((c) => {
+      const gl = c.getContext("webgl2");
+      const ext = gl.getExtension("WEBGL_debug_renderer_info");
+      return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : "unknown GPU";
+    }),
+    await probe(),
+  );
+  await page.screenshot({ path: `test-results/${channel}/dev.png` });
+  const key = page.keyboard,
+    mouse = page.mouse;
+  const click = (name) => page.getByRole("button", { name, exact: true }).click();
+  const meter = (name) => page.getByRole("meter", { name }).getAttribute("value");
+  const menu = () => key.press("Escape");
+  const reset = async () => {
+    await menu();
+    await click("Restart scene");
+    await wait(
+      (s) => Math.abs(s.pos.z - 24) < 0.03 && Math.abs(s.pos.x) < 0.03 && s.ground && s.view.yaw === 0,
+    );
+  };
+  assert.equal(await meter("Health"), "100");
+  assert.equal(await meter("Stamina"), "100");
+  for (const [k, axis, sign] of [
+    ["w", "z", -1],
+    ["s", "z", 1],
+    ["a", "x", -1],
+    ["d", "x", 1],
+  ]) {
+    const start = (await probe()).pos[axis];
+    await key.down(k);
+    await wait((s) => sign * (s.pos[axis] - start) > 0.65);
+    await key.up(k);
+    await reset();
+  }
+  await key.press("Space");
+  await wait((s) => !s.ground);
+  await wait((s) => s.ground);
+  await key.press("Control");
+  await wait((s) => s.roll > 0);
+  assert.ok(Number(await meter("Stamina")) <= 76);
+  await reset();
+  await mouse.move(600, 360);
+  await mouse.down({ button: "right" });
+  await mouse.move(880, 430);
+  await mouse.up({ button: "right" });
+  await mouse.wheel(0, 80);
+  await wait((s) => s.view.yaw < -0.5 && s.view.pitch > 0.12 && s.view.range > 4.6);
+  await key.down("w");
+  await wait((s) => s.pos.x > 0.45);
+  await key.up("w");
+  await reset();
+  await canvas.click();
+  await page.waitForFunction(() => document.pointerLockElement);
+  await page.evaluate(() => document.exitPointerLock());
+  await page.getByRole("dialog").waitFor();
+  await page.getByLabel("Show FPS").check();
+  await page.getByRole("slider").focus();
+  await key.press("End");
+  assert.equal(await page.getByRole("slider").inputValue(), "2.5");
+  const initial = await probe();
+  for (const [q, far, map, width] of [
+    ["High", 200, 4096, 1280],
+    ["Medium", 160, 2048, 1280],
+    ["Low", 125, 1024, 921],
+  ]) {
+    await click(q);
+    await wait((s) => s.far === far && s.map === map);
+    await page.waitForFunction((w) => document.querySelector("canvas").width === w, width);
+  }
+  await key.down("w");
+  await page.waitForTimeout(250);
+  await key.up("w");
+  assert.deepEqual((await probe()).pos, initial.pos);
+  await click("Resume");
+  await mouse.move(500, 350);
+  await mouse.down({ button: "right" });
+  await mouse.move(600, 350);
+  await mouse.up({ button: "right" });
+  await wait((s) => Math.abs(s.view.yaw + 0.6) < 0.02);
+  await reset();
+  await page.waitForTimeout(1500);
+  console.log(await page.locator(".stats").textContent());
+  await key.down("Shift");
+  await key.down("w");
+  const timings = await page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        let start, last;
+        const intervals = [];
+        function sample(t) {
+          if (last) intervals.push(t - last);
+          start ??= t;
+          last = t;
+          if (t - start >= 6000) resolve(intervals);
+          else requestAnimationFrame(sample);
+        }
+        requestAnimationFrame(sample);
+      }),
+  );
+  console.log(
+    "Low FPS",
+    (1000 * timings.length) / timings.reduce((a, b) => a + b, 0),
+    "p95 ms",
+    timings.sort((a, b) => a - b)[Math.floor(0.95 * timings.length)],
+    await probe(),
+  );
+  assert.ok(Number(await meter("Stamina")) < 100);
+  await wait((s) => s.pos.z < -27);
+  await page.waitForTimeout(600);
+  assert.ok((await probe()).pos.z > -28);
+  await key.up("Shift");
+  await key.up("w");
+  await reset();
+  assert.equal(await meter("Stamina"), "100");
+  assert.equal((await probe()).far, 125);
+  assert.equal((await probe()).geos, initial.geos);
+  await key.down("w");
+  await wait((s) => s.pos.z < 23);
+  await key.up("w");
+  assert.deepEqual(errors, []);
+  console.log("Browser checks passed");
+} finally {
+  await close();
+}

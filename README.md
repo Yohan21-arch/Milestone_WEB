@@ -1,0 +1,53 @@
+# Alderfall Valley
+
+Milestone B0 of a separate desktop browser adaptation of the [fantasy RPG design](GAME_DESIGN.md). Start on the southern rise, descend through the village and follow the outer trail or approach the keep. This build focuses on solo exploration. There are no missions, enemies, accounts, online services or Unreal assets.
+
+## Run locally
+
+Use Node.js 24 with npm and recent Chrome or Edge with WebGL 2, WebAssembly and graphics acceleration enabled. Run these commands from this folder in PowerShell.
+
+```powershell
+npm.cmd ci
+npm.cmd run dev -- --host 127.0.0.1 --port 5173 --strictPort
+```
+
+Open [the local game](http://127.0.0.1:5173/). Use WASD immediately. Click the world to capture the mouse, or right-drag to look around. Press Escape for settings or restart. If performance is uneven, choose Low and reduce the window size.
+
+## Check and build
+
+```powershell
+npm.cmd run lint
+npm.cmd test
+npm.cmd run build
+npm.cmd run preview -- --host 127.0.0.1 --port 4173 --strictPort
+```
+
+Build checks TypeScript and writes the production application to `dist`. Preview serves it [locally](http://127.0.0.1:4173/). Stop a server with Ctrl+C. Use `npm` instead of `npm.cmd` on Unix.
+
+## Browser checks
+
+In a second terminal, run `npm.cmd run test:browser` with the development server running. Run `node tests/benchmark.mjs` with the production preview running. Both scripts use installed Chrome through Playwright Core and save screenshots in the ignored `test-results` directory. Set `$env:BROWSER = "msedge"` to run Edge. Set `$env:URL` if using another port. The gameplay suite requires the development diagnostics.
+
+For sustained testing, start the production preview and run the following commands in a second terminal. The scripts use a fresh headless browser and write JSON results and unedited captures under `test-results/<browser>/`.
+
+```powershell
+node tests/soak.mjs
+node tests/restarts.mjs
+node tests/screenshots.mjs
+```
+
+The soak traverses the village for 310 seconds on Low and 30 seconds each on Medium and High. The restart check compares listeners and renderer resources and samples heap after garbage collection. These production checks observe the current B0 scene through Three.js DevTools events. They do not enable diagnostics in the shipped application.
+
+If Edge exits before opening the page with Playwright's default connection, the gameplay and production checks support a temporary local profile and an ephemeral loopback debugging port. Set these variables in the test terminal, adjusting the path for your installation.
+
+```powershell
+$env:BROWSER = "msedge"
+$env:EDGE_PATH = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+```
+
+Close that terminal or remove the two variables to return to Chrome.
+
+- [Controls](docs/CONTROLS.md)
+- [Architecture and asset provenance](docs/ARCHITECTURE.md)
+- [B0 validation and limitations](docs/MILESTONE_B0.md)
+- [Proposed B0–B5 roadmap](docs/WEB_ROADMAP.md)
