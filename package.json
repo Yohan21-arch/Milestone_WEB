@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "lint": "biome lint src tests",
-    "test": "node --test tests/simulation.test.ts",
+    "test": "node --test tests/simulation.test.ts tests/motion.test.ts tests/combat.test.ts",
     "test:browser": "node tests/browser.mjs"
   },
   "dependencies": {

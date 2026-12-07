@@ -108,12 +108,14 @@ function summarize(values) {
     over50: values.filter((t) => t > 50).length,
   };
 }
-await check("soak", async ({ page, restart, heap, result, save }) => {
-  for (const [preset, seconds] of [
+const lowOnly = process.env.LOW_ONLY === "1";
+await check(lowOnly ? "soak-low" : "soak", async ({ page, restart, heap, result, save }) => {
+  const segments = [
     ["Low", 310],
     ["Medium", 30],
     ["High", 30],
-  ]) {
+  ];
+  for (const [preset, seconds] of lowOnly ? segments.slice(0, 1) : segments) {
     await restart(preset);
     await page.waitForTimeout(2500);
     const settings = await page.evaluate(() => {

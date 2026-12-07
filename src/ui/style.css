@@ -284,3 +284,40 @@ dialog p {
     padding: 7px;
   }
 }
+
+.hud aside meter {
+  width: 100%;
+  display: block;
+  height: 0.8rem;
+  accent-color: #bc795a;
+}
+.hud aside small {
+  display: block;
+  font-size: 0.76rem;
+  margin-top: 0.3rem;
+}
+.combat-state {
+  margin-top: 0.55rem;
+  font-variant: small-caps;
+  color: #e7c788;
+}
+.feedback {
+  display: block;
+  margin-top: 0.3rem;
+  color: #ffda97;
+}
+.defeat {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  background: #14292cf2;
+  padding: 1.4rem 2.4rem;
+  border: 1px solid #b19156;
+  color: #fff0d0;
+}
+.defeat header {
+  color: #d2ad69;
+  font-variant: small-caps;
+}

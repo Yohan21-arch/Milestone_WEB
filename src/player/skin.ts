@@ -5,7 +5,7 @@ export type Row = [number, number, number, number?, number?];
 export type Point = [number, number, number];
 
 // Collect bone-local patches in bind space. One indexed draw per finish.
-export function tailor(root: T.Group, bones: T.Bone[], materials: Record<Surface, T.Material>) {
+export function tailor(root: T.Group, bones: T.Bone[], materials: Partial<Record<Surface, T.Material>>) {
   root.updateMatrixWorld(true);
   const skeleton = new T.Skeleton(bones);
   const buffers = Object.values(materials).map((material) => ({

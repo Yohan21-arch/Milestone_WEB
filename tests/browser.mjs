@@ -39,7 +39,7 @@ try {
     }),
     await probe(),
   );
-  await page.screenshot({ path: `test-results/b1-a/${channel}/dev.png` });
+  await page.screenshot({ path: `test-results/${process.env.MILESTONE || 'b1-a'}/${channel}/dev.png` });
   const key = page.keyboard,
     mouse = page.mouse;
   const click = (name) => page.getByRole("button", { name, exact: true }).click();

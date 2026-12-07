@@ -1,0 +1,4564 @@
+{
+  "channel": "chrome",
+  "version": "158.0.8127.108",
+  "os": "10.0.26300",
+  "cpu": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+  "ramBytes": 8362713088,
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "dpr": 1,
+  "errors": [],
+  "encounters": [
+    {
+      "strategy": "duel",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2584,
+          "investigate"
+        ],
+        [
+          2950,
+          "pursue"
+        ],
+        [
+          3383,
+          "anticipation"
+        ],
+        [
+          4133,
+          "lunge"
+        ],
+        [
+          4250,
+          "Blocked"
+        ],
+        [
+          4433,
+          "recovery"
+        ],
+        [
+          5350,
+          "pursue"
+        ],
+        [
+          5367,
+          "anticipation"
+        ],
+        [
+          6117,
+          "lunge"
+        ],
+        [
+          6117,
+          "Evaded"
+        ],
+        [
+          6417,
+          "recovery"
+        ],
+        [
+          7333,
+          "pursue"
+        ],
+        [
+          7367,
+          "anticipation"
+        ],
+        [
+          7467,
+          "recovery"
+        ],
+        [
+          7467,
+          "Interrupted"
+        ],
+        [
+          8100,
+          "Strike landed"
+        ],
+        [
+          8383,
+          "pursue"
+        ],
+        [
+          8400,
+          "anticipation"
+        ],
+        [
+          9150,
+          "lunge"
+        ],
+        [
+          9233,
+          "Wolf bite"
+        ],
+        [
+          9383,
+          "Strike landed"
+        ],
+        [
+          9450,
+          "recovery"
+        ],
+        [
+          10367,
+          "pursue"
+        ],
+        [
+          10383,
+          "anticipation"
+        ],
+        [
+          10683,
+          "defeat"
+        ],
+        [
+          10683,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 3,
+        "Blocking": 1,
+        "interrupt": 1,
+        "slash": 2,
+        "reverse": 2,
+        "finish": 1
+      },
+      "images": {},
+      "elapsed": 10.6834,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 3,
+      "blocks": 1,
+      "evades": 1,
+      "interrupts": 1,
+      "finalHealth": 77,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "assault",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2583,
+          "investigate"
+        ],
+        [
+          2950,
+          "pursue"
+        ],
+        [
+          3300,
+          "anticipation"
+        ],
+        [
+          3383,
+          "Strike landed"
+        ],
+        [
+          4033,
+          "recovery"
+        ],
+        [
+          4033,
+          "Interrupted"
+        ],
+        [
+          4650,
+          "Strike landed"
+        ],
+        [
+          4950,
+          "pursue"
+        ],
+        [
+          4967,
+          "anticipation"
+        ],
+        [
+          5717,
+          "lunge"
+        ],
+        [
+          5717,
+          "Wolf bite"
+        ],
+        [
+          5967,
+          "Strike landed"
+        ],
+        [
+          6017,
+          "recovery"
+        ],
+        [
+          6933,
+          "pursue"
+        ],
+        [
+          6950,
+          "anticipation"
+        ],
+        [
+          7533,
+          "defeat"
+        ],
+        [
+          7533,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 3,
+        "gap": 1,
+        "interrupt": 2,
+        "slash": 2,
+        "reverse": 1
+      },
+      "images": {},
+      "elapsed": 7.533099999999998,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 1,
+      "blocks": 0,
+      "evades": 0,
+      "interrupts": 1,
+      "finalHealth": 82,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "assault",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2566,
+          "investigate"
+        ],
+        [
+          2933,
+          "pursue"
+        ],
+        [
+          3300,
+          "anticipation"
+        ],
+        [
+          3383,
+          "Strike landed"
+        ],
+        [
+          4033,
+          "recovery"
+        ],
+        [
+          4033,
+          "Interrupted"
+        ],
+        [
+          4650,
+          "Strike landed"
+        ],
+        [
+          4950,
+          "pursue"
+        ],
+        [
+          4967,
+          "anticipation"
+        ],
+        [
+          5716,
+          "lunge"
+        ],
+        [
+          5716,
+          "Wolf bite"
+        ],
+        [
+          6017,
+          "recovery"
+        ],
+        [
+          6050,
+          "Strike landed"
+        ],
+        [
+          6766,
+          "defeat"
+        ],
+        [
+          6766,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 2,
+        "gap": 1,
+        "interrupt": 1,
+        "slash": 2,
+        "reverse": 1,
+        "finish": 1
+      },
+      "images": {},
+      "elapsed": 6.766400000000002,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 1,
+      "blocks": 0,
+      "evades": 0,
+      "interrupts": 1,
+      "finalHealth": 82,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "duel",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2583,
+          "investigate"
+        ],
+        [
+          2950,
+          "pursue"
+        ],
+        [
+          3383,
+          "anticipation"
+        ],
+        [
+          4133,
+          "lunge"
+        ],
+        [
+          4250,
+          "Blocked"
+        ],
+        [
+          4433,
+          "recovery"
+        ],
+        [
+          5350,
+          "pursue"
+        ],
+        [
+          5367,
+          "anticipation"
+        ],
+        [
+          6117,
+          "lunge"
+        ],
+        [
+          6117,
+          "Evaded"
+        ],
+        [
+          6417,
+          "recovery"
+        ],
+        [
+          7333,
+          "pursue"
+        ],
+        [
+          7367,
+          "anticipation"
+        ],
+        [
+          7467,
+          "recovery"
+        ],
+        [
+          7467,
+          "Interrupted"
+        ],
+        [
+          8100,
+          "Strike landed"
+        ],
+        [
+          8383,
+          "pursue"
+        ],
+        [
+          8400,
+          "anticipation"
+        ],
+        [
+          9150,
+          "lunge"
+        ],
+        [
+          9233,
+          "Wolf bite"
+        ],
+        [
+          9383,
+          "Strike landed"
+        ],
+        [
+          9450,
+          "recovery"
+        ],
+        [
+          10367,
+          "pursue"
+        ],
+        [
+          10383,
+          "anticipation"
+        ],
+        [
+          10683,
+          "defeat"
+        ],
+        [
+          10683,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 3,
+        "Blocking": 1,
+        "interrupt": 1,
+        "slash": 2,
+        "reverse": 2,
+        "finish": 1
+      },
+      "images": {},
+      "elapsed": 10.683199999999998,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 3,
+      "blocks": 1,
+      "evades": 1,
+      "interrupts": 1,
+      "finalHealth": 77,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "assault",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2583,
+          "investigate"
+        ],
+        [
+          2950,
+          "pursue"
+        ],
+        [
+          3300,
+          "anticipation"
+        ],
+        [
+          3383,
+          "Strike landed"
+        ],
+        [
+          4033,
+          "recovery"
+        ],
+        [
+          4033,
+          "Interrupted"
+        ],
+        [
+          4650,
+          "Strike landed"
+        ],
+        [
+          4951,
+          "pursue"
+        ],
+        [
+          4967,
+          "anticipation"
+        ],
+        [
+          5717,
+          "lunge"
+        ],
+        [
+          5717,
+          "Wolf bite"
+        ],
+        [
+          5950,
+          "Strike landed"
+        ],
+        [
+          6017,
+          "recovery"
+        ],
+        [
+          6933,
+          "pursue"
+        ],
+        [
+          6950,
+          "anticipation"
+        ],
+        [
+          7233,
+          "defeat"
+        ],
+        [
+          7233,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 2,
+        "gap": 1,
+        "interrupt": 1,
+        "slash": 2,
+        "reverse": 1,
+        "finish": 1
+      },
+      "images": {},
+      "elapsed": 7.233199999999997,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 1,
+      "blocks": 0,
+      "evades": 0,
+      "interrupts": 1,
+      "finalHealth": 82,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "assault",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2567,
+          "investigate"
+        ],
+        [
+          2933,
+          "pursue"
+        ],
+        [
+          3283,
+          "anticipation"
+        ],
+        [
+          3367,
+          "Strike landed"
+        ],
+        [
+          4017,
+          "recovery"
+        ],
+        [
+          4017,
+          "Interrupted"
+        ],
+        [
+          4633,
+          "Strike landed"
+        ],
+        [
+          4933,
+          "pursue"
+        ],
+        [
+          4950,
+          "anticipation"
+        ],
+        [
+          5700,
+          "lunge"
+        ],
+        [
+          5700,
+          "Wolf bite"
+        ],
+        [
+          5950,
+          "Strike landed"
+        ],
+        [
+          6000,
+          "recovery"
+        ],
+        [
+          6917,
+          "pursue"
+        ],
+        [
+          6933,
+          "anticipation"
+        ],
+        [
+          7517,
+          "defeat"
+        ],
+        [
+          7517,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 3,
+        "gap": 1,
+        "interrupt": 2,
+        "slash": 2,
+        "reverse": 1
+      },
+      "images": {},
+      "elapsed": 7.516599999999999,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 1,
+      "blocks": 0,
+      "evades": 0,
+      "interrupts": 1,
+      "finalHealth": 82,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "duel",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2583,
+          "investigate"
+        ],
+        [
+          2950,
+          "pursue"
+        ],
+        [
+          3383,
+          "anticipation"
+        ],
+        [
+          4133,
+          "lunge"
+        ],
+        [
+          4250,
+          "Blocked"
+        ],
+        [
+          4433,
+          "recovery"
+        ],
+        [
+          5350,
+          "pursue"
+        ],
+        [
+          5367,
+          "anticipation"
+        ],
+        [
+          6117,
+          "lunge"
+        ],
+        [
+          6117,
+          "Evaded"
+        ],
+        [
+          6417,
+          "recovery"
+        ],
+        [
+          7333,
+          "pursue"
+        ],
+        [
+          7367,
+          "anticipation"
+        ],
+        [
+          7467,
+          "recovery"
+        ],
+        [
+          7467,
+          "Interrupted"
+        ],
+        [
+          8100,
+          "Strike landed"
+        ],
+        [
+          8383,
+          "pursue"
+        ],
+        [
+          8400,
+          "anticipation"
+        ],
+        [
+          9150,
+          "lunge"
+        ],
+        [
+          9233,
+          "Wolf bite"
+        ],
+        [
+          9383,
+          "Strike landed"
+        ],
+        [
+          9450,
+          "recovery"
+        ],
+        [
+          10367,
+          "pursue"
+        ],
+        [
+          10383,
+          "anticipation"
+        ],
+        [
+          10683,
+          "defeat"
+        ],
+        [
+          10683,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 3,
+        "Blocking": 1,
+        "interrupt": 1,
+        "slash": 2,
+        "reverse": 2,
+        "finish": 1
+      },
+      "images": {},
+      "elapsed": 10.6834,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 3,
+      "blocks": 1,
+      "evades": 1,
+      "interrupts": 1,
+      "finalHealth": 77,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "assault",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2566,
+          "investigate"
+        ],
+        [
+          2933,
+          "pursue"
+        ],
+        [
+          3300,
+          "anticipation"
+        ],
+        [
+          3383,
+          "Strike landed"
+        ],
+        [
+          4033,
+          "recovery"
+        ],
+        [
+          4033,
+          "Interrupted"
+        ],
+        [
+          4650,
+          "Strike landed"
+        ],
+        [
+          4950,
+          "pursue"
+        ],
+        [
+          4966,
+          "anticipation"
+        ],
+        [
+          5717,
+          "lunge"
+        ],
+        [
+          5717,
+          "Wolf bite"
+        ],
+        [
+          5933,
+          "Strike landed"
+        ],
+        [
+          6016,
+          "recovery"
+        ],
+        [
+          6933,
+          "pursue"
+        ],
+        [
+          6950,
+          "anticipation"
+        ],
+        [
+          7216,
+          "defeat"
+        ],
+        [
+          7216,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 2,
+        "gap": 1,
+        "interrupt": 1,
+        "slash": 2,
+        "reverse": 1,
+        "finish": 1
+      },
+      "images": {},
+      "elapsed": 7.216400000000009,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 1,
+      "blocks": 0,
+      "evades": 0,
+      "interrupts": 1,
+      "finalHealth": 82,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "assault",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2567,
+          "investigate"
+        ],
+        [
+          2933,
+          "pursue"
+        ],
+        [
+          3283,
+          "anticipation"
+        ],
+        [
+          3367,
+          "Strike landed"
+        ],
+        [
+          4017,
+          "recovery"
+        ],
+        [
+          4017,
+          "Interrupted"
+        ],
+        [
+          4633,
+          "Strike landed"
+        ],
+        [
+          4934,
+          "pursue"
+        ],
+        [
+          4950,
+          "anticipation"
+        ],
+        [
+          5700,
+          "lunge"
+        ],
+        [
+          5700,
+          "Wolf bite"
+        ],
+        [
+          5933,
+          "Strike landed"
+        ],
+        [
+          6000,
+          "recovery"
+        ],
+        [
+          6917,
+          "pursue"
+        ],
+        [
+          6933,
+          "anticipation"
+        ],
+        [
+          7217,
+          "defeat"
+        ],
+        [
+          7217,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 2,
+        "gap": 1,
+        "interrupt": 1,
+        "slash": 2,
+        "reverse": 1,
+        "finish": 1
+      },
+      "images": {},
+      "elapsed": 7.216699999999997,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 1,
+      "blocks": 0,
+      "evades": 0,
+      "interrupts": 1,
+      "finalHealth": 82,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "duel",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2567,
+          "investigate"
+        ],
+        [
+          2933,
+          "pursue"
+        ],
+        [
+          3367,
+          "anticipation"
+        ],
+        [
+          4117,
+          "lunge"
+        ],
+        [
+          4233,
+          "Blocked"
+        ],
+        [
+          4417,
+          "recovery"
+        ],
+        [
+          5334,
+          "pursue"
+        ],
+        [
+          5350,
+          "anticipation"
+        ],
+        [
+          6100,
+          "lunge"
+        ],
+        [
+          6100,
+          "Evaded"
+        ],
+        [
+          6400,
+          "recovery"
+        ],
+        [
+          7317,
+          "pursue"
+        ],
+        [
+          7350,
+          "anticipation"
+        ],
+        [
+          7450,
+          "recovery"
+        ],
+        [
+          7450,
+          "Interrupted"
+        ],
+        [
+          8083,
+          "Strike landed"
+        ],
+        [
+          8367,
+          "pursue"
+        ],
+        [
+          8383,
+          "anticipation"
+        ],
+        [
+          9133,
+          "lunge"
+        ],
+        [
+          9217,
+          "Wolf bite"
+        ],
+        [
+          9367,
+          "Strike landed"
+        ],
+        [
+          9433,
+          "recovery"
+        ],
+        [
+          10350,
+          "pursue"
+        ],
+        [
+          10367,
+          "anticipation"
+        ],
+        [
+          10666,
+          "defeat"
+        ],
+        [
+          10666,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 3,
+        "Blocking": 1,
+        "interrupt": 1,
+        "slash": 2,
+        "reverse": 2,
+        "finish": 1
+      },
+      "images": {},
+      "elapsed": 10.666400000000008,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 3,
+      "blocks": 1,
+      "evades": 1,
+      "interrupts": 1,
+      "finalHealth": 77,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "assault",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2567,
+          "investigate"
+        ],
+        [
+          2933,
+          "pursue"
+        ],
+        [
+          3300,
+          "anticipation"
+        ],
+        [
+          3383,
+          "Strike landed"
+        ],
+        [
+          4033,
+          "recovery"
+        ],
+        [
+          4033,
+          "Interrupted"
+        ],
+        [
+          4650,
+          "Strike landed"
+        ],
+        [
+          4950,
+          "pursue"
+        ],
+        [
+          4967,
+          "anticipation"
+        ],
+        [
+          5717,
+          "lunge"
+        ],
+        [
+          5717,
+          "Wolf bite"
+        ],
+        [
+          5950,
+          "Strike landed"
+        ],
+        [
+          6017,
+          "recovery"
+        ],
+        [
+          6933,
+          "pursue"
+        ],
+        [
+          6950,
+          "anticipation"
+        ],
+        [
+          7233,
+          "defeat"
+        ],
+        [
+          7233,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 2,
+        "gap": 1,
+        "interrupt": 1,
+        "slash": 2,
+        "reverse": 1,
+        "finish": 1
+      },
+      "images": {},
+      "elapsed": 7.233199999999997,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 1,
+      "blocks": 0,
+      "evades": 0,
+      "interrupts": 1,
+      "finalHealth": 82,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "assault",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2583,
+          "investigate"
+        ],
+        [
+          2950,
+          "pursue"
+        ],
+        [
+          3300,
+          "anticipation"
+        ],
+        [
+          3383,
+          "Strike landed"
+        ],
+        [
+          4033,
+          "recovery"
+        ],
+        [
+          4033,
+          "Interrupted"
+        ],
+        [
+          4650,
+          "Strike landed"
+        ],
+        [
+          4950,
+          "pursue"
+        ],
+        [
+          4967,
+          "anticipation"
+        ],
+        [
+          5717,
+          "lunge"
+        ],
+        [
+          5717,
+          "Wolf bite"
+        ],
+        [
+          5950,
+          "Strike landed"
+        ],
+        [
+          6017,
+          "recovery"
+        ],
+        [
+          6933,
+          "pursue"
+        ],
+        [
+          6950,
+          "anticipation"
+        ],
+        [
+          7233,
+          "defeat"
+        ],
+        [
+          7233,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 2,
+        "gap": 1,
+        "interrupt": 1,
+        "slash": 2,
+        "reverse": 1,
+        "finish": 1
+      },
+      "images": {},
+      "elapsed": 7.2333000000000025,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 1,
+      "blocks": 0,
+      "evades": 0,
+      "interrupts": 1,
+      "finalHealth": 82,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "duel",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2583,
+          "investigate"
+        ],
+        [
+          2950,
+          "pursue"
+        ],
+        [
+          3383,
+          "anticipation"
+        ],
+        [
+          4133,
+          "lunge"
+        ],
+        [
+          4250,
+          "Blocked"
+        ],
+        [
+          4433,
+          "recovery"
+        ],
+        [
+          5350,
+          "pursue"
+        ],
+        [
+          5367,
+          "anticipation"
+        ],
+        [
+          6117,
+          "lunge"
+        ],
+        [
+          6117,
+          "Evaded"
+        ],
+        [
+          6417,
+          "recovery"
+        ],
+        [
+          7333,
+          "pursue"
+        ],
+        [
+          7367,
+          "anticipation"
+        ],
+        [
+          7467,
+          "recovery"
+        ],
+        [
+          7467,
+          "Interrupted"
+        ],
+        [
+          8100,
+          "Strike landed"
+        ],
+        [
+          8383,
+          "pursue"
+        ],
+        [
+          8400,
+          "anticipation"
+        ],
+        [
+          9150,
+          "lunge"
+        ],
+        [
+          9233,
+          "Wolf bite"
+        ],
+        [
+          9383,
+          "Strike landed"
+        ],
+        [
+          9450,
+          "recovery"
+        ],
+        [
+          10366,
+          "pursue"
+        ],
+        [
+          10383,
+          "anticipation"
+        ],
+        [
+          10683,
+          "defeat"
+        ],
+        [
+          10683,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 3,
+        "Blocking": 1,
+        "interrupt": 1,
+        "slash": 2,
+        "reverse": 2,
+        "finish": 1
+      },
+      "images": {},
+      "elapsed": 10.68309999999999,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 3,
+      "blocks": 1,
+      "evades": 1,
+      "interrupts": 1,
+      "finalHealth": 77,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "assault",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2567,
+          "investigate"
+        ],
+        [
+          2933,
+          "pursue"
+        ],
+        [
+          3283,
+          "anticipation"
+        ],
+        [
+          3367,
+          "Strike landed"
+        ],
+        [
+          4017,
+          "recovery"
+        ],
+        [
+          4017,
+          "Interrupted"
+        ],
+        [
+          4633,
+          "Strike landed"
+        ],
+        [
+          4933,
+          "pursue"
+        ],
+        [
+          4950,
+          "anticipation"
+        ],
+        [
+          5700,
+          "lunge"
+        ],
+        [
+          5700,
+          "Wolf bite"
+        ],
+        [
+          5933,
+          "Strike landed"
+        ],
+        [
+          6000,
+          "recovery"
+        ],
+        [
+          6917,
+          "pursue"
+        ],
+        [
+          6933,
+          "anticipation"
+        ],
+        [
+          7217,
+          "defeat"
+        ],
+        [
+          7217,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 2,
+        "gap": 1,
+        "interrupt": 1,
+        "slash": 2,
+        "reverse": 1,
+        "finish": 1
+      },
+      "images": {},
+      "elapsed": 7.216599999999992,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 1,
+      "blocks": 0,
+      "evades": 0,
+      "interrupts": 1,
+      "finalHealth": 82,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "assault",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2567,
+          "investigate"
+        ],
+        [
+          2933,
+          "pursue"
+        ],
+        [
+          3283,
+          "anticipation"
+        ],
+        [
+          3367,
+          "Strike landed"
+        ],
+        [
+          4017,
+          "recovery"
+        ],
+        [
+          4017,
+          "Interrupted"
+        ],
+        [
+          4633,
+          "Strike landed"
+        ],
+        [
+          4933,
+          "pursue"
+        ],
+        [
+          4950,
+          "anticipation"
+        ],
+        [
+          5700,
+          "lunge"
+        ],
+        [
+          5700,
+          "Wolf bite"
+        ],
+        [
+          5967,
+          "Strike landed"
+        ],
+        [
+          6000,
+          "recovery"
+        ],
+        [
+          6917,
+          "pursue"
+        ],
+        [
+          6933,
+          "anticipation"
+        ],
+        [
+          7517,
+          "defeat"
+        ],
+        [
+          7517,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 3,
+        "gap": 1,
+        "interrupt": 2,
+        "slash": 2,
+        "reverse": 1
+      },
+      "images": {},
+      "elapsed": 7.5165,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 1,
+      "blocks": 0,
+      "evades": 0,
+      "interrupts": 1,
+      "finalHealth": 82,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "duel",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2567,
+          "investigate"
+        ],
+        [
+          2933,
+          "pursue"
+        ],
+        [
+          3367,
+          "anticipation"
+        ],
+        [
+          4117,
+          "lunge"
+        ],
+        [
+          4233,
+          "Blocked"
+        ],
+        [
+          4417,
+          "recovery"
+        ],
+        [
+          5333,
+          "pursue"
+        ],
+        [
+          5350,
+          "anticipation"
+        ],
+        [
+          6100,
+          "lunge"
+        ],
+        [
+          6100,
+          "Evaded"
+        ],
+        [
+          6400,
+          "recovery"
+        ],
+        [
+          7317,
+          "pursue"
+        ],
+        [
+          7350,
+          "anticipation"
+        ],
+        [
+          7450,
+          "recovery"
+        ],
+        [
+          7450,
+          "Interrupted"
+        ],
+        [
+          8083,
+          "Strike landed"
+        ],
+        [
+          8367,
+          "pursue"
+        ],
+        [
+          8383,
+          "anticipation"
+        ],
+        [
+          9133,
+          "lunge"
+        ],
+        [
+          9217,
+          "Wolf bite"
+        ],
+        [
+          9367,
+          "Strike landed"
+        ],
+        [
+          9433,
+          "recovery"
+        ],
+        [
+          10350,
+          "pursue"
+        ],
+        [
+          10366,
+          "anticipation"
+        ],
+        [
+          10667,
+          "defeat"
+        ],
+        [
+          10667,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 3,
+        "Blocking": 1,
+        "interrupt": 1,
+        "slash": 2,
+        "reverse": 2,
+        "finish": 1
+      },
+      "images": {},
+      "elapsed": 10.6665,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 3,
+      "blocks": 1,
+      "evades": 1,
+      "interrupts": 1,
+      "finalHealth": 77,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "assault",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2567,
+          "investigate"
+        ],
+        [
+          2933,
+          "pursue"
+        ],
+        [
+          3283,
+          "anticipation"
+        ],
+        [
+          3367,
+          "Strike landed"
+        ],
+        [
+          4017,
+          "recovery"
+        ],
+        [
+          4017,
+          "Interrupted"
+        ],
+        [
+          4633,
+          "Strike landed"
+        ],
+        [
+          4933,
+          "pursue"
+        ],
+        [
+          4950,
+          "anticipation"
+        ],
+        [
+          5701,
+          "lunge"
+        ],
+        [
+          5701,
+          "Wolf bite"
+        ],
+        [
+          5950,
+          "Strike landed"
+        ],
+        [
+          5983,
+          "recovery"
+        ],
+        [
+          6917,
+          "pursue"
+        ],
+        [
+          6933,
+          "anticipation"
+        ],
+        [
+          7517,
+          "defeat"
+        ],
+        [
+          7517,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 3,
+        "gap": 1,
+        "interrupt": 2,
+        "slash": 2,
+        "reverse": 1
+      },
+      "images": {},
+      "elapsed": 7.5165,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 1,
+      "blocks": 0,
+      "evades": 0,
+      "interrupts": 1,
+      "finalHealth": 82,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "assault",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2583,
+          "investigate"
+        ],
+        [
+          2950,
+          "pursue"
+        ],
+        [
+          3300,
+          "anticipation"
+        ],
+        [
+          3383,
+          "Strike landed"
+        ],
+        [
+          4033,
+          "recovery"
+        ],
+        [
+          4033,
+          "Interrupted"
+        ],
+        [
+          4650,
+          "Strike landed"
+        ],
+        [
+          4950,
+          "pursue"
+        ],
+        [
+          4967,
+          "anticipation"
+        ],
+        [
+          5717,
+          "lunge"
+        ],
+        [
+          5717,
+          "Wolf bite"
+        ],
+        [
+          5967,
+          "Strike landed"
+        ],
+        [
+          6017,
+          "recovery"
+        ],
+        [
+          6934,
+          "pursue"
+        ],
+        [
+          6950,
+          "anticipation"
+        ],
+        [
+          7533,
+          "defeat"
+        ],
+        [
+          7533,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 3,
+        "gap": 1,
+        "interrupt": 2,
+        "slash": 2,
+        "reverse": 1
+      },
+      "images": {},
+      "elapsed": 7.533199999999982,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 1,
+      "blocks": 0,
+      "evades": 0,
+      "interrupts": 1,
+      "finalHealth": 82,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "duel",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2567,
+          "investigate"
+        ],
+        [
+          2934,
+          "pursue"
+        ],
+        [
+          3367,
+          "anticipation"
+        ],
+        [
+          4117,
+          "lunge"
+        ],
+        [
+          4233,
+          "Blocked"
+        ],
+        [
+          4417,
+          "recovery"
+        ],
+        [
+          5333,
+          "pursue"
+        ],
+        [
+          5350,
+          "anticipation"
+        ],
+        [
+          6100,
+          "lunge"
+        ],
+        [
+          6100,
+          "Evaded"
+        ],
+        [
+          6400,
+          "recovery"
+        ],
+        [
+          7317,
+          "pursue"
+        ],
+        [
+          7350,
+          "anticipation"
+        ],
+        [
+          7450,
+          "recovery"
+        ],
+        [
+          7450,
+          "Interrupted"
+        ],
+        [
+          8083,
+          "Strike landed"
+        ],
+        [
+          8367,
+          "pursue"
+        ],
+        [
+          8383,
+          "anticipation"
+        ],
+        [
+          9133,
+          "lunge"
+        ],
+        [
+          9217,
+          "Wolf bite"
+        ],
+        [
+          9367,
+          "Strike landed"
+        ],
+        [
+          9433,
+          "recovery"
+        ],
+        [
+          10350,
+          "pursue"
+        ],
+        [
+          10367,
+          "anticipation"
+        ],
+        [
+          10667,
+          "defeat"
+        ],
+        [
+          10667,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 3,
+        "Blocking": 1,
+        "interrupt": 1,
+        "slash": 2,
+        "reverse": 2,
+        "finish": 1
+      },
+      "images": {},
+      "elapsed": 10.667,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 3,
+      "blocks": 1,
+      "evades": 1,
+      "interrupts": 1,
+      "finalHealth": 77,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "assault",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2567,
+          "investigate"
+        ],
+        [
+          2933,
+          "pursue"
+        ],
+        [
+          3300,
+          "anticipation"
+        ],
+        [
+          3383,
+          "Strike landed"
+        ],
+        [
+          4033,
+          "recovery"
+        ],
+        [
+          4033,
+          "Interrupted"
+        ],
+        [
+          4650,
+          "Strike landed"
+        ],
+        [
+          4950,
+          "pursue"
+        ],
+        [
+          4967,
+          "anticipation"
+        ],
+        [
+          5717,
+          "lunge"
+        ],
+        [
+          5717,
+          "Wolf bite"
+        ],
+        [
+          5967,
+          "Strike landed"
+        ],
+        [
+          6017,
+          "recovery"
+        ],
+        [
+          6933,
+          "pursue"
+        ],
+        [
+          6950,
+          "anticipation"
+        ],
+        [
+          7534,
+          "defeat"
+        ],
+        [
+          7534,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 3,
+        "gap": 1,
+        "interrupt": 2,
+        "slash": 2,
+        "reverse": 1
+      },
+      "images": {},
+      "elapsed": 7.5335,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 1,
+      "blocks": 0,
+      "evades": 0,
+      "interrupts": 1,
+      "finalHealth": 82,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "assault",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2583,
+          "investigate"
+        ],
+        [
+          2950,
+          "pursue"
+        ],
+        [
+          3300,
+          "anticipation"
+        ],
+        [
+          3383,
+          "Strike landed"
+        ],
+        [
+          4033,
+          "recovery"
+        ],
+        [
+          4033,
+          "Interrupted"
+        ],
+        [
+          4650,
+          "Strike landed"
+        ],
+        [
+          4950,
+          "pursue"
+        ],
+        [
+          4967,
+          "anticipation"
+        ],
+        [
+          5717,
+          "lunge"
+        ],
+        [
+          5717,
+          "Wolf bite"
+        ],
+        [
+          5967,
+          "Strike landed"
+        ],
+        [
+          6017,
+          "recovery"
+        ],
+        [
+          6933,
+          "pursue"
+        ],
+        [
+          6950,
+          "anticipation"
+        ],
+        [
+          7533,
+          "defeat"
+        ],
+        [
+          7533,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 3,
+        "gap": 1,
+        "interrupt": 2,
+        "slash": 2,
+        "reverse": 1
+      },
+      "images": {},
+      "elapsed": 7.533400000000023,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 1,
+      "blocks": 0,
+      "evades": 0,
+      "interrupts": 1,
+      "finalHealth": 82,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "duel",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2583,
+          "investigate"
+        ],
+        [
+          2950,
+          "pursue"
+        ],
+        [
+          3383,
+          "anticipation"
+        ],
+        [
+          4133,
+          "lunge"
+        ],
+        [
+          4250,
+          "Blocked"
+        ],
+        [
+          4433,
+          "recovery"
+        ],
+        [
+          5350,
+          "pursue"
+        ],
+        [
+          5366,
+          "anticipation"
+        ],
+        [
+          6117,
+          "lunge"
+        ],
+        [
+          6117,
+          "Evaded"
+        ],
+        [
+          6416,
+          "recovery"
+        ],
+        [
+          7333,
+          "pursue"
+        ],
+        [
+          7366,
+          "anticipation"
+        ],
+        [
+          7467,
+          "recovery"
+        ],
+        [
+          7467,
+          "Interrupted"
+        ],
+        [
+          8100,
+          "Strike landed"
+        ],
+        [
+          8383,
+          "pursue"
+        ],
+        [
+          8400,
+          "anticipation"
+        ],
+        [
+          9150,
+          "lunge"
+        ],
+        [
+          9233,
+          "Wolf bite"
+        ],
+        [
+          9383,
+          "Strike landed"
+        ],
+        [
+          9450,
+          "recovery"
+        ],
+        [
+          10367,
+          "pursue"
+        ],
+        [
+          10383,
+          "anticipation"
+        ],
+        [
+          10683,
+          "defeat"
+        ],
+        [
+          10683,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 3,
+        "Blocking": 1,
+        "interrupt": 1,
+        "slash": 2,
+        "reverse": 2,
+        "finish": 1
+      },
+      "images": {},
+      "elapsed": 10.683100000000007,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 3,
+      "blocks": 1,
+      "evades": 1,
+      "interrupts": 1,
+      "finalHealth": 77,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "assault",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2583,
+          "investigate"
+        ],
+        [
+          2950,
+          "pursue"
+        ],
+        [
+          3300,
+          "anticipation"
+        ],
+        [
+          3383,
+          "Strike landed"
+        ],
+        [
+          4033,
+          "recovery"
+        ],
+        [
+          4033,
+          "Interrupted"
+        ],
+        [
+          4633,
+          "Strike landed"
+        ],
+        [
+          4950,
+          "pursue"
+        ],
+        [
+          4966,
+          "anticipation"
+        ],
+        [
+          5716,
+          "lunge"
+        ],
+        [
+          5716,
+          "Wolf bite"
+        ],
+        [
+          6017,
+          "recovery"
+        ],
+        [
+          6017,
+          "Strike landed"
+        ],
+        [
+          6733,
+          "defeat"
+        ],
+        [
+          6733,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 3,
+        "gap": 1,
+        "interrupt": 1,
+        "slash": 2,
+        "reverse": 1,
+        "finish": 1
+      },
+      "images": {},
+      "elapsed": 6.733200000000012,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 1,
+      "blocks": 0,
+      "evades": 0,
+      "interrupts": 1,
+      "finalHealth": 82,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "assault",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2567,
+          "investigate"
+        ],
+        [
+          2933,
+          "pursue"
+        ],
+        [
+          3283,
+          "anticipation"
+        ],
+        [
+          3367,
+          "Strike landed"
+        ],
+        [
+          4017,
+          "recovery"
+        ],
+        [
+          4017,
+          "Interrupted"
+        ],
+        [
+          4633,
+          "Strike landed"
+        ],
+        [
+          4933,
+          "pursue"
+        ],
+        [
+          4950,
+          "anticipation"
+        ],
+        [
+          5700,
+          "lunge"
+        ],
+        [
+          5700,
+          "Wolf bite"
+        ],
+        [
+          5950,
+          "Strike landed"
+        ],
+        [
+          6000,
+          "recovery"
+        ],
+        [
+          6917,
+          "pursue"
+        ],
+        [
+          6933,
+          "anticipation"
+        ],
+        [
+          7516,
+          "defeat"
+        ],
+        [
+          7516,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 3,
+        "gap": 1,
+        "interrupt": 2,
+        "slash": 2,
+        "reverse": 1
+      },
+      "images": {},
+      "elapsed": 7.516400000000023,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 1,
+      "blocks": 0,
+      "evades": 0,
+      "interrupts": 1,
+      "finalHealth": 82,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "duel",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2584,
+          "investigate"
+        ],
+        [
+          2950,
+          "pursue"
+        ],
+        [
+          3383,
+          "anticipation"
+        ],
+        [
+          4134,
+          "lunge"
+        ],
+        [
+          4250,
+          "Blocked"
+        ],
+        [
+          4434,
+          "recovery"
+        ],
+        [
+          5350,
+          "pursue"
+        ],
+        [
+          5367,
+          "anticipation"
+        ],
+        [
+          6117,
+          "lunge"
+        ],
+        [
+          6117,
+          "Evaded"
+        ],
+        [
+          6417,
+          "recovery"
+        ],
+        [
+          7317,
+          "pursue"
+        ],
+        [
+          7367,
+          "anticipation"
+        ],
+        [
+          7467,
+          "recovery"
+        ],
+        [
+          7467,
+          "Interrupted"
+        ],
+        [
+          8083,
+          "Strike landed"
+        ],
+        [
+          8383,
+          "pursue"
+        ],
+        [
+          8400,
+          "anticipation"
+        ],
+        [
+          9150,
+          "lunge"
+        ],
+        [
+          9233,
+          "Wolf bite"
+        ],
+        [
+          9384,
+          "Strike landed"
+        ],
+        [
+          9450,
+          "recovery"
+        ],
+        [
+          10367,
+          "pursue"
+        ],
+        [
+          10383,
+          "anticipation"
+        ],
+        [
+          10683,
+          "defeat"
+        ],
+        [
+          10683,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 3,
+        "Blocking": 1,
+        "interrupt": 1,
+        "slash": 2,
+        "reverse": 2,
+        "finish": 1
+      },
+      "images": {},
+      "elapsed": 10.683299999999988,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 3,
+      "blocks": 1,
+      "evades": 1,
+      "interrupts": 1,
+      "finalHealth": 77,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "assault",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2567,
+          "investigate"
+        ],
+        [
+          2933,
+          "pursue"
+        ],
+        [
+          3283,
+          "anticipation"
+        ],
+        [
+          3367,
+          "Strike landed"
+        ],
+        [
+          4017,
+          "recovery"
+        ],
+        [
+          4017,
+          "Interrupted"
+        ],
+        [
+          4633,
+          "Strike landed"
+        ],
+        [
+          4933,
+          "pursue"
+        ],
+        [
+          4950,
+          "anticipation"
+        ],
+        [
+          5700,
+          "lunge"
+        ],
+        [
+          5700,
+          "Wolf bite"
+        ],
+        [
+          5950,
+          "Strike landed"
+        ],
+        [
+          6000,
+          "recovery"
+        ],
+        [
+          6917,
+          "pursue"
+        ],
+        [
+          6933,
+          "anticipation"
+        ],
+        [
+          7517,
+          "defeat"
+        ],
+        [
+          7517,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 3,
+        "gap": 1,
+        "interrupt": 2,
+        "slash": 2,
+        "reverse": 1
+      },
+      "images": {},
+      "elapsed": 7.516599999999976,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 1,
+      "blocks": 0,
+      "evades": 0,
+      "interrupts": 1,
+      "finalHealth": 82,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "assault",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2550,
+          "investigate"
+        ],
+        [
+          2933,
+          "pursue"
+        ],
+        [
+          3283,
+          "anticipation"
+        ],
+        [
+          3367,
+          "Strike landed"
+        ],
+        [
+          4017,
+          "recovery"
+        ],
+        [
+          4017,
+          "Interrupted"
+        ],
+        [
+          4633,
+          "Strike landed"
+        ],
+        [
+          4933,
+          "pursue"
+        ],
+        [
+          4950,
+          "anticipation"
+        ],
+        [
+          5700,
+          "lunge"
+        ],
+        [
+          5700,
+          "Wolf bite"
+        ],
+        [
+          5933,
+          "Strike landed"
+        ],
+        [
+          6000,
+          "recovery"
+        ],
+        [
+          6917,
+          "pursue"
+        ],
+        [
+          6933,
+          "anticipation"
+        ],
+        [
+          7217,
+          "defeat"
+        ],
+        [
+          7217,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 2,
+        "gap": 1,
+        "interrupt": 1,
+        "slash": 2,
+        "reverse": 1,
+        "finish": 1
+      },
+      "images": {},
+      "elapsed": 7.216599999999977,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 1,
+      "blocks": 0,
+      "evades": 0,
+      "interrupts": 1,
+      "finalHealth": 82,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "duel",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2567,
+          "investigate"
+        ],
+        [
+          2933,
+          "pursue"
+        ],
+        [
+          3367,
+          "anticipation"
+        ],
+        [
+          4117,
+          "lunge"
+        ],
+        [
+          4233,
+          "Blocked"
+        ],
+        [
+          4416,
+          "recovery"
+        ],
+        [
+          5333,
+          "pursue"
+        ],
+        [
+          5350,
+          "anticipation"
+        ],
+        [
+          6100,
+          "lunge"
+        ],
+        [
+          6100,
+          "Evaded"
+        ],
+        [
+          6400,
+          "recovery"
+        ],
+        [
+          7317,
+          "pursue"
+        ],
+        [
+          7350,
+          "anticipation"
+        ],
+        [
+          7450,
+          "recovery"
+        ],
+        [
+          7450,
+          "Interrupted"
+        ],
+        [
+          8083,
+          "Strike landed"
+        ],
+        [
+          8367,
+          "pursue"
+        ],
+        [
+          8383,
+          "anticipation"
+        ],
+        [
+          9133,
+          "lunge"
+        ],
+        [
+          9216,
+          "Wolf bite"
+        ],
+        [
+          9366,
+          "Strike landed"
+        ],
+        [
+          9433,
+          "recovery"
+        ],
+        [
+          10350,
+          "pursue"
+        ],
+        [
+          10367,
+          "anticipation"
+        ],
+        [
+          10667,
+          "defeat"
+        ],
+        [
+          10667,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 3,
+        "Blocking": 1,
+        "interrupt": 1,
+        "slash": 2,
+        "reverse": 2,
+        "finish": 1
+      },
+      "images": {},
+      "elapsed": 10.6665,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 3,
+      "blocks": 1,
+      "evades": 1,
+      "interrupts": 1,
+      "finalHealth": 77,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "assault",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2567,
+          "investigate"
+        ],
+        [
+          2933,
+          "pursue"
+        ],
+        [
+          3300,
+          "anticipation"
+        ],
+        [
+          3383,
+          "Strike landed"
+        ],
+        [
+          4033,
+          "recovery"
+        ],
+        [
+          4033,
+          "Interrupted"
+        ],
+        [
+          4650,
+          "Strike landed"
+        ],
+        [
+          4950,
+          "pursue"
+        ],
+        [
+          4967,
+          "anticipation"
+        ],
+        [
+          5717,
+          "lunge"
+        ],
+        [
+          5717,
+          "Wolf bite"
+        ],
+        [
+          5950,
+          "Strike landed"
+        ],
+        [
+          6017,
+          "recovery"
+        ],
+        [
+          6933,
+          "pursue"
+        ],
+        [
+          6950,
+          "anticipation"
+        ],
+        [
+          7234,
+          "defeat"
+        ],
+        [
+          7234,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 2,
+        "gap": 1,
+        "interrupt": 1,
+        "slash": 2,
+        "reverse": 1,
+        "finish": 1
+      },
+      "images": {},
+      "elapsed": 7.233799999999988,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 1,
+      "blocks": 0,
+      "evades": 0,
+      "interrupts": 1,
+      "finalHealth": 82,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "assault",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2568,
+          "investigate"
+        ],
+        [
+          2917,
+          "pursue"
+        ],
+        [
+          3300,
+          "anticipation"
+        ],
+        [
+          3383,
+          "Strike landed"
+        ],
+        [
+          4033,
+          "recovery"
+        ],
+        [
+          4033,
+          "Interrupted"
+        ],
+        [
+          4650,
+          "Strike landed"
+        ],
+        [
+          4950,
+          "pursue"
+        ],
+        [
+          4967,
+          "anticipation"
+        ],
+        [
+          5717,
+          "lunge"
+        ],
+        [
+          5717,
+          "Wolf bite"
+        ],
+        [
+          5917,
+          "Strike landed"
+        ],
+        [
+          6017,
+          "recovery"
+        ],
+        [
+          6933,
+          "pursue"
+        ],
+        [
+          6950,
+          "anticipation"
+        ],
+        [
+          7200,
+          "defeat"
+        ],
+        [
+          7200,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 2,
+        "gap": 1,
+        "interrupt": 1,
+        "slash": 2,
+        "reverse": 1,
+        "finish": 1
+      },
+      "images": {},
+      "elapsed": 7.199899999999994,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 1,
+      "blocks": 0,
+      "evades": 0,
+      "interrupts": 1,
+      "finalHealth": 82,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "duel",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2567,
+          "investigate"
+        ],
+        [
+          2933,
+          "pursue"
+        ],
+        [
+          3367,
+          "anticipation"
+        ],
+        [
+          4117,
+          "lunge"
+        ],
+        [
+          4233,
+          "Blocked"
+        ],
+        [
+          4417,
+          "recovery"
+        ],
+        [
+          5333,
+          "pursue"
+        ],
+        [
+          5350,
+          "anticipation"
+        ],
+        [
+          6100,
+          "lunge"
+        ],
+        [
+          6100,
+          "Evaded"
+        ],
+        [
+          6400,
+          "recovery"
+        ],
+        [
+          7317,
+          "pursue"
+        ],
+        [
+          7350,
+          "anticipation"
+        ],
+        [
+          7450,
+          "recovery"
+        ],
+        [
+          7450,
+          "Interrupted"
+        ],
+        [
+          8083,
+          "Strike landed"
+        ],
+        [
+          8366,
+          "pursue"
+        ],
+        [
+          8383,
+          "anticipation"
+        ],
+        [
+          9133,
+          "lunge"
+        ],
+        [
+          9217,
+          "Wolf bite"
+        ],
+        [
+          9367,
+          "Strike landed"
+        ],
+        [
+          9433,
+          "recovery"
+        ],
+        [
+          10333,
+          "pursue"
+        ],
+        [
+          10350,
+          "anticipation"
+        ],
+        [
+          10667,
+          "defeat"
+        ],
+        [
+          10667,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 3,
+        "Blocking": 1,
+        "interrupt": 1,
+        "slash": 2,
+        "reverse": 2,
+        "finish": 1
+      },
+      "images": {},
+      "elapsed": 10.6665,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 3,
+      "blocks": 1,
+      "evades": 1,
+      "interrupts": 1,
+      "finalHealth": 77,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "assault",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2567,
+          "investigate"
+        ],
+        [
+          2933,
+          "pursue"
+        ],
+        [
+          3300,
+          "anticipation"
+        ],
+        [
+          3383,
+          "Strike landed"
+        ],
+        [
+          4033,
+          "recovery"
+        ],
+        [
+          4033,
+          "Interrupted"
+        ],
+        [
+          4650,
+          "Strike landed"
+        ],
+        [
+          4950,
+          "pursue"
+        ],
+        [
+          4967,
+          "anticipation"
+        ],
+        [
+          5717,
+          "lunge"
+        ],
+        [
+          5717,
+          "Wolf bite"
+        ],
+        [
+          5950,
+          "Strike landed"
+        ],
+        [
+          6017,
+          "recovery"
+        ],
+        [
+          6933,
+          "pursue"
+        ],
+        [
+          6950,
+          "anticipation"
+        ],
+        [
+          7233,
+          "defeat"
+        ],
+        [
+          7233,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 2,
+        "gap": 1,
+        "interrupt": 1,
+        "slash": 2,
+        "reverse": 1,
+        "finish": 1
+      },
+      "images": {},
+      "elapsed": 7.233200000000012,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 1,
+      "blocks": 0,
+      "evades": 0,
+      "interrupts": 1,
+      "finalHealth": 82,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "assault",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2567,
+          "investigate"
+        ],
+        [
+          2933,
+          "pursue"
+        ],
+        [
+          3284,
+          "anticipation"
+        ],
+        [
+          3367,
+          "Strike landed"
+        ],
+        [
+          4017,
+          "recovery"
+        ],
+        [
+          4017,
+          "Interrupted"
+        ],
+        [
+          4634,
+          "Strike landed"
+        ],
+        [
+          4933,
+          "pursue"
+        ],
+        [
+          4950,
+          "anticipation"
+        ],
+        [
+          5700,
+          "lunge"
+        ],
+        [
+          5700,
+          "Wolf bite"
+        ],
+        [
+          5967,
+          "Strike landed"
+        ],
+        [
+          6000,
+          "recovery"
+        ],
+        [
+          6917,
+          "pursue"
+        ],
+        [
+          6933,
+          "anticipation"
+        ],
+        [
+          7283,
+          "defeat"
+        ],
+        [
+          7283,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 3,
+        "gap": 1,
+        "interrupt": 1,
+        "slash": 2,
+        "reverse": 1,
+        "finish": 1
+      },
+      "images": {},
+      "elapsed": 7.283200000000011,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 1,
+      "blocks": 0,
+      "evades": 0,
+      "interrupts": 1,
+      "finalHealth": 82,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "duel",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2567,
+          "investigate"
+        ],
+        [
+          2933,
+          "pursue"
+        ],
+        [
+          3367,
+          "anticipation"
+        ],
+        [
+          4117,
+          "lunge"
+        ],
+        [
+          4233,
+          "Blocked"
+        ],
+        [
+          4417,
+          "recovery"
+        ],
+        [
+          5333,
+          "pursue"
+        ],
+        [
+          5350,
+          "anticipation"
+        ],
+        [
+          6083,
+          "lunge"
+        ],
+        [
+          6083,
+          "Evaded"
+        ],
+        [
+          6400,
+          "recovery"
+        ],
+        [
+          7317,
+          "pursue"
+        ],
+        [
+          7350,
+          "anticipation"
+        ],
+        [
+          7450,
+          "recovery"
+        ],
+        [
+          7450,
+          "Interrupted"
+        ],
+        [
+          8083,
+          "Strike landed"
+        ],
+        [
+          8367,
+          "pursue"
+        ],
+        [
+          8383,
+          "anticipation"
+        ],
+        [
+          9133,
+          "lunge"
+        ],
+        [
+          9217,
+          "Wolf bite"
+        ],
+        [
+          9366,
+          "Strike landed"
+        ],
+        [
+          9434,
+          "recovery"
+        ],
+        [
+          10350,
+          "pursue"
+        ],
+        [
+          10367,
+          "anticipation"
+        ],
+        [
+          10650,
+          "defeat"
+        ],
+        [
+          10650,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 3,
+        "Blocking": 1,
+        "interrupt": 1,
+        "slash": 2,
+        "reverse": 2,
+        "finish": 1
+      },
+      "images": {},
+      "elapsed": 10.650200000000012,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 3,
+      "blocks": 1,
+      "evades": 1,
+      "interrupts": 1,
+      "finalHealth": 77,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "assault",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2583,
+          "investigate"
+        ],
+        [
+          2950,
+          "pursue"
+        ],
+        [
+          3300,
+          "anticipation"
+        ],
+        [
+          3383,
+          "Strike landed"
+        ],
+        [
+          4033,
+          "recovery"
+        ],
+        [
+          4033,
+          "Interrupted"
+        ],
+        [
+          4650,
+          "Strike landed"
+        ],
+        [
+          4950,
+          "pursue"
+        ],
+        [
+          4967,
+          "anticipation"
+        ],
+        [
+          5717,
+          "lunge"
+        ],
+        [
+          5717,
+          "Wolf bite"
+        ],
+        [
+          5950,
+          "Strike landed"
+        ],
+        [
+          6017,
+          "recovery"
+        ],
+        [
+          6933,
+          "pursue"
+        ],
+        [
+          6950,
+          "anticipation"
+        ],
+        [
+          7233,
+          "defeat"
+        ],
+        [
+          7233,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 2,
+        "gap": 1,
+        "interrupt": 1,
+        "slash": 2,
+        "reverse": 1,
+        "finish": 1
+      },
+      "images": {},
+      "elapsed": 7.233400000000024,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 1,
+      "blocks": 0,
+      "evades": 0,
+      "interrupts": 1,
+      "finalHealth": 82,
+      "wolfHP": 0
+    },
+    {
+      "strategy": "assault",
+      "activity": [
+        [
+          0,
+          "idle"
+        ],
+        [
+          2566,
+          "investigate"
+        ],
+        [
+          2933,
+          "pursue"
+        ],
+        [
+          3300,
+          "anticipation"
+        ],
+        [
+          3383,
+          "Strike landed"
+        ],
+        [
+          4033,
+          "recovery"
+        ],
+        [
+          4033,
+          "Interrupted"
+        ],
+        [
+          4650,
+          "Strike landed"
+        ],
+        [
+          4950,
+          "pursue"
+        ],
+        [
+          4966,
+          "anticipation"
+        ],
+        [
+          5716,
+          "lunge"
+        ],
+        [
+          5716,
+          "Wolf bite"
+        ],
+        [
+          5916,
+          "Strike landed"
+        ],
+        [
+          6016,
+          "recovery"
+        ],
+        [
+          6933,
+          "pursue"
+        ],
+        [
+          6950,
+          "anticipation"
+        ],
+        [
+          7200,
+          "defeat"
+        ],
+        [
+          7200,
+          "Forest Wolf defeated"
+        ]
+      ],
+      "counts": {
+        "Sheathed": 1,
+        "Drawing": 1,
+        "Armed": 2,
+        "gap": 1,
+        "interrupt": 1,
+        "slash": 2,
+        "reverse": 1,
+        "finish": 1
+      },
+      "images": {},
+      "elapsed": 7.1999000000000235,
+      "outcome": "victory",
+      "swings": 6,
+      "hits": 6,
+      "bites": 1,
+      "blocks": 0,
+      "evades": 0,
+      "interrupts": 1,
+      "finalHealth": 82,
+      "wolfHP": 0
+    }
+  ],
+  "memory": [
+    {
+      "second": 0,
+      "usedSize": 17000492,
+      "totalSize": 59015168,
+      "embedderHeapUsedSize": 2045544,
+      "backingStorageSize": 19615101,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 319848448
+    },
+    {
+      "second": 10.964975899999997,
+      "usedSize": 41540040,
+      "totalSize": 68714496,
+      "embedderHeapUsedSize": 4343192,
+      "backingStorageSize": 19615555,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 328949760
+    },
+    {
+      "second": 18.710805099999998,
+      "usedSize": 19591448,
+      "totalSize": 62709760,
+      "embedderHeapUsedSize": 2679704,
+      "backingStorageSize": 19613225,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 327778304
+    },
+    {
+      "second": 25.710073500000004,
+      "usedSize": 15883284,
+      "totalSize": 19456000,
+      "embedderHeapUsedSize": 2314104,
+      "backingStorageSize": 16449698,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 271667200
+    },
+    {
+      "second": 36.59231049999999,
+      "usedSize": 15369852,
+      "totalSize": 17883136,
+      "embedderHeapUsedSize": 2687144,
+      "backingStorageSize": 16449712,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 268976128
+    },
+    {
+      "second": 44.041616999999995,
+      "usedSize": 15813412,
+      "totalSize": 18407424,
+      "embedderHeapUsedSize": 4783704,
+      "backingStorageSize": 16450105,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 270311424
+    },
+    {
+      "second": 51.74224529999999,
+      "usedSize": 16268724,
+      "totalSize": 19718144,
+      "embedderHeapUsedSize": 6816752,
+      "backingStorageSize": 16450105,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 270024704
+    },
+    {
+      "second": 62.642774900000006,
+      "usedSize": 15555200,
+      "totalSize": 19193856,
+      "embedderHeapUsedSize": 3713624,
+      "backingStorageSize": 16449907,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 264372224
+    },
+    {
+      "second": 70.058515,
+      "usedSize": 15547184,
+      "totalSize": 18407424,
+      "embedderHeapUsedSize": 5600184,
+      "backingStorageSize": 16450105,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 264232960
+    },
+    {
+      "second": 77.4739579,
+      "usedSize": 16511792,
+      "totalSize": 20242432,
+      "embedderHeapUsedSize": 7459584,
+      "backingStorageSize": 16450105,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 264314880
+    },
+    {
+      "second": 88.32557770000001,
+      "usedSize": 15692228,
+      "totalSize": 19456000,
+      "embedderHeapUsedSize": 3283928,
+      "backingStorageSize": 16449715,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 245821440
+    },
+    {
+      "second": 95.7582518,
+      "usedSize": 15714472,
+      "totalSize": 18407424,
+      "embedderHeapUsedSize": 5112600,
+      "backingStorageSize": 16450105,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 238989312
+    },
+    {
+      "second": 103.1723984,
+      "usedSize": 15738920,
+      "totalSize": 18407424,
+      "embedderHeapUsedSize": 6915128,
+      "backingStorageSize": 16450105,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 202510336
+    },
+    {
+      "second": 114.07469090000001,
+      "usedSize": 15831796,
+      "totalSize": 18407424,
+      "embedderHeapUsedSize": 9307160,
+      "backingStorageSize": 16450105,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 206901248
+    },
+    {
+      "second": 121.4722498,
+      "usedSize": 15745492,
+      "totalSize": 18407424,
+      "embedderHeapUsedSize": 3018592,
+      "backingStorageSize": 16449701,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 207028224
+    },
+    {
+      "second": 129.19021080000002,
+      "usedSize": 15549452,
+      "totalSize": 17620992,
+      "embedderHeapUsedSize": 4824464,
+      "backingStorageSize": 16450090,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 207446016
+    },
+    {
+      "second": 140.0558151,
+      "usedSize": 16088396,
+      "totalSize": 21028864,
+      "embedderHeapUsedSize": 7130960,
+      "backingStorageSize": 16450105,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 208347136
+    },
+    {
+      "second": 147.7747384,
+      "usedSize": 15799180,
+      "totalSize": 18407424,
+      "embedderHeapUsedSize": 1905232,
+      "backingStorageSize": 16449690,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 208224256
+    },
+    {
+      "second": 155.5070139,
+      "usedSize": 16085592,
+      "totalSize": 18407424,
+      "embedderHeapUsedSize": 3738528,
+      "backingStorageSize": 16450087,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 205217792
+    },
+    {
+      "second": 166.42347259999997,
+      "usedSize": 16715436,
+      "totalSize": 21028864,
+      "embedderHeapUsedSize": 6051344,
+      "backingStorageSize": 16450102,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 205496320
+    },
+    {
+      "second": 174.1636567,
+      "usedSize": 16497320,
+      "totalSize": 20504576,
+      "embedderHeapUsedSize": 2306800,
+      "backingStorageSize": 16449693,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 206483456
+    },
+    {
+      "second": 181.923008,
+      "usedSize": 15783256,
+      "totalSize": 17883136,
+      "embedderHeapUsedSize": 4064512,
+      "backingStorageSize": 16450090,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 203739136
+    },
+    {
+      "second": 192.78639299999998,
+      "usedSize": 16117616,
+      "totalSize": 20504576,
+      "embedderHeapUsedSize": 6257056,
+      "backingStorageSize": 16450105,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 205004800
+    },
+    {
+      "second": 199.65318059999998,
+      "usedSize": 16381208,
+      "totalSize": 20504576,
+      "embedderHeapUsedSize": 8050888,
+      "backingStorageSize": 16450105,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 205336576
+    },
+    {
+      "second": 207.2859111,
+      "usedSize": 11226176,
+      "totalSize": 14032896,
+      "embedderHeapUsedSize": 2678640,
+      "backingStorageSize": 16449467,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 205795328
+    },
+    {
+      "second": 218.1031237,
+      "usedSize": 11811200,
+      "totalSize": 15081472,
+      "embedderHeapUsedSize": 4997456,
+      "backingStorageSize": 16449871,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 201691136
+    },
+    {
+      "second": 225.75481159999998,
+      "usedSize": 12444224,
+      "totalSize": 16654336,
+      "embedderHeapUsedSize": 7222000,
+      "backingStorageSize": 16449871,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 201322496
+    },
+    {
+      "second": 233.17257739999997,
+      "usedSize": 12216992,
+      "totalSize": 14032896,
+      "embedderHeapUsedSize": 9170080,
+      "backingStorageSize": 16449871,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 200867840
+    },
+    {
+      "second": 244.02318389999996,
+      "usedSize": 11443820,
+      "totalSize": 15081472,
+      "embedderHeapUsedSize": 3148328,
+      "backingStorageSize": 16449481,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 201420800
+    },
+    {
+      "second": 251.4710513,
+      "usedSize": 12135928,
+      "totalSize": 15265792,
+      "embedderHeapUsedSize": 4970640,
+      "backingStorageSize": 16449871,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 201359360
+    },
+    {
+      "second": 258.87000520000004,
+      "usedSize": 11810476,
+      "totalSize": 14217216,
+      "embedderHeapUsedSize": 6910272,
+      "backingStorageSize": 16449871,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 201838592
+    },
+    {
+      "second": 269.7398646,
+      "usedSize": 11652352,
+      "totalSize": 15265792,
+      "embedderHeapUsedSize": 2020216,
+      "backingStorageSize": 16449460,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 201605120
+    },
+    {
+      "second": 277.16960320000004,
+      "usedSize": 11487204,
+      "totalSize": 14479360,
+      "embedderHeapUsedSize": 3757584,
+      "backingStorageSize": 16449853,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 203603968
+    },
+    {
+      "second": 284.62010749999996,
+      "usedSize": 12075900,
+      "totalSize": 14479360,
+      "embedderHeapUsedSize": 5662096,
+      "backingStorageSize": 16449853,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 203128832
+    },
+    {
+      "second": 295.4590497,
+      "usedSize": 11950308,
+      "totalSize": 15527936,
+      "embedderHeapUsedSize": 8073616,
+      "backingStorageSize": 16449868,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 203632640
+    },
+    {
+      "second": 303.0043775,
+      "usedSize": 11880292,
+      "totalSize": 15003648,
+      "embedderHeapUsedSize": 2871648,
+      "backingStorageSize": 16449467,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 204947456
+    },
+    {
+      "second": 310.4055368,
+      "usedSize": 11598144,
+      "totalSize": 13955072,
+      "embedderHeapUsedSize": 4637152,
+      "backingStorageSize": 16449856,
+      "rendererCount": 3,
+      "rendererWorkingSetBytes": 135974912
+    }
+  ],
+  "summary": {
+    "seconds": 310.4279,
+    "frames": 18615,
+    "fps": 59.96561520404577,
+    "p95": 16.800000000017462,
+    "p99": 17.099999999998545,
+    "max": 83.40000000000146,
+    "over50": 1
+  },
+  "draws": {
+    "Sheathed": {
+      "min": 25,
+      "max": 29,
+      "frames": 255
+    },
+    "Drawing": {
+      "min": 24,
+      "max": 25,
+      "frames": 935
+    },
+    "Armed": {
+      "min": 21,
+      "max": 25,
+      "frames": 9427
+    },
+    "Blocking": {
+      "min": 22,
+      "max": 22,
+      "frames": 738
+    },
+    "interrupt": {
+      "min": 21,
+      "max": 24,
+      "frames": 1246
+    },
+    "slash": {
+      "min": 21,
+      "max": 24,
+      "frames": 2339
+    },
+    "reverse": {
+      "min": 21,
+      "max": 24,
+      "frames": 1554
+    },
+    "finish": {
+      "min": 21,
+      "max": 24,
+      "frames": 994
+    },
+    "gap": {
+      "min": 22,
+      "max": 24,
+      "frames": 1128
+    }
+  },
+  "resources": [
+    {
+      "geometries": 16,
+      "textures": 8,
+      "programs": 9
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    },
+    {
+      "geometries": 17,
+      "textures": 8,
+      "programs": 11
+    }
+  ],
+  "minutes": [
+    {
+      "seconds": 60.0156,
+      "frames": 3593,
+      "fps": 59.867767713727766,
+      "p95": 16.80000000000291,
+      "p99": 17,
+      "max": 83.40000000000146,
+      "over50": 1
+    },
+    {
+      "seconds": 59.999,
+      "frames": 3600,
+      "fps": 60.00100001666694,
+      "p95": 16.80000000000291,
+      "p99": 17,
+      "max": 17.80000000000291,
+      "over50": 0
+    },
+    {
+      "seconds": 59.998900000000006,
+      "frames": 3598,
+      "fps": 59.96776607571138,
+      "p95": 16.800000000017462,
+      "p99": 17.099999999976717,
+      "max": 33.70000000001164,
+      "over50": 0
+    },
+    {
+      "seconds": 59.999100000000006,
+      "frames": 3600,
+      "fps": 60.0009000135002,
+      "p95": 16.800000000017462,
+      "p99": 17,
+      "max": 20.400000000023283,
+      "over50": 0
+    },
+    {
+      "seconds": 59.99879999999999,
+      "frames": 3599,
+      "fps": 59.984533023993826,
+      "p95": 16.89999999999418,
+      "p99": 17.20000000001164,
+      "max": 33.399999999965075,
+      "over50": 0
+    },
+    {
+      "seconds": 10.4165,
+      "frames": 625,
+      "fps": 60.00096001536025,
+      "p95": 16.800000000046566,
+      "p99": 17.199999999953434,
+      "max": 19.20000000001164,
+      "over50": 0
+    }
+  ],
+  "totals": {
+    "swings": 216,
+    "hits": 216,
+    "bites": 60,
+    "blocks": 12,
+    "evades": 12,
+    "interrupts": 36
+  }
+}

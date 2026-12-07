@@ -1,0 +1,379 @@
+{
+  "channel": "msedge",
+  "version": "158.0.4370.61",
+  "os": "10.0.26300",
+  "cpu": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+  "ramBytes": 8362713088,
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "dpr": 1,
+  "errors": [],
+  "warmup": 5,
+  "samples": [
+    {
+      "count": 0,
+      "resources": {
+        "geometries": 17,
+        "textures": 8,
+        "programs": 11,
+        "skeleton": "5dfd40c6-e3a5-4a3b-a819-e3a7c2082e8a",
+        "skinnedMeshes": 4,
+        "wolf": "9bbdc795-e85a-4b22-af93-adc21795902c",
+        "trail": "06e5a0b6-7a5d-40aa-a75d-fe7790e1aa80",
+        "heroAttached": true,
+        "canvases": 1
+      },
+      "listeners": [
+        {
+          "resize": 1,
+          "__playwright_global_listeners_check__": 1,
+          "mousemove": 2,
+          "pointerdown": 1,
+          "pointerup": 1,
+          "touchstart": 1,
+          "touchend": 1,
+          "touchcancel": 1,
+          "mousedown": 1,
+          "mouseup": 1,
+          "click": 1,
+          "auxclick": 1,
+          "dblclick": 1,
+          "contextmenu": 1,
+          "scroll": 1,
+          "blur": 1,
+          "keydown": 1,
+          "keyup": 1
+        },
+        {
+          "selectionchange": 1,
+          "pointerlockchange": 1,
+          "visibilitychange": 1
+        },
+        {
+          "webglcontextlost": 1,
+          "webglcontextrestored": 1,
+          "webglcontextcreationerror": 1,
+          "mousedown": 1,
+          "click": 1,
+          "contextmenu": 1,
+          "wheel": 1
+        }
+      ],
+      "dom": {
+        "documents": 1,
+        "nodes": 170,
+        "jsEventListeners": 199
+      },
+      "memory": {
+        "usedSize": 13914700,
+        "totalSize": 15261696,
+        "embedderHeapUsedSize": 1265072,
+        "backingStorageSize": 16443903
+      }
+    },
+    {
+      "count": 5,
+      "resources": {
+        "geometries": 17,
+        "textures": 8,
+        "programs": 11,
+        "skeleton": "5dfd40c6-e3a5-4a3b-a819-e3a7c2082e8a",
+        "skinnedMeshes": 4,
+        "wolf": "9bbdc795-e85a-4b22-af93-adc21795902c",
+        "trail": "06e5a0b6-7a5d-40aa-a75d-fe7790e1aa80",
+        "heroAttached": true,
+        "canvases": 1
+      },
+      "listeners": [
+        {
+          "resize": 1,
+          "__playwright_global_listeners_check__": 1,
+          "mousemove": 2,
+          "pointerdown": 1,
+          "pointerup": 1,
+          "touchstart": 1,
+          "touchend": 1,
+          "touchcancel": 1,
+          "mousedown": 1,
+          "mouseup": 1,
+          "click": 1,
+          "auxclick": 1,
+          "dblclick": 1,
+          "contextmenu": 1,
+          "scroll": 1,
+          "blur": 1,
+          "keydown": 1,
+          "keyup": 1
+        },
+        {
+          "selectionchange": 1,
+          "pointerlockchange": 1,
+          "visibilitychange": 1
+        },
+        {
+          "webglcontextlost": 1,
+          "webglcontextrestored": 1,
+          "webglcontextcreationerror": 1,
+          "mousedown": 1,
+          "click": 1,
+          "contextmenu": 1,
+          "wheel": 1
+        }
+      ],
+      "dom": {
+        "documents": 1,
+        "nodes": 170,
+        "jsEventListeners": 199
+      },
+      "memory": {
+        "usedSize": 14066828,
+        "totalSize": 14999552,
+        "embedderHeapUsedSize": 1115288,
+        "backingStorageSize": 16443903
+      }
+    },
+    {
+      "count": 10,
+      "resources": {
+        "geometries": 17,
+        "textures": 8,
+        "programs": 11,
+        "skeleton": "5dfd40c6-e3a5-4a3b-a819-e3a7c2082e8a",
+        "skinnedMeshes": 4,
+        "wolf": "9bbdc795-e85a-4b22-af93-adc21795902c",
+        "trail": "06e5a0b6-7a5d-40aa-a75d-fe7790e1aa80",
+        "heroAttached": true,
+        "canvases": 1
+      },
+      "listeners": [
+        {
+          "resize": 1,
+          "__playwright_global_listeners_check__": 1,
+          "mousemove": 2,
+          "pointerdown": 1,
+          "pointerup": 1,
+          "touchstart": 1,
+          "touchend": 1,
+          "touchcancel": 1,
+          "mousedown": 1,
+          "mouseup": 1,
+          "click": 1,
+          "auxclick": 1,
+          "dblclick": 1,
+          "contextmenu": 1,
+          "scroll": 1,
+          "blur": 1,
+          "keydown": 1,
+          "keyup": 1
+        },
+        {
+          "selectionchange": 1,
+          "pointerlockchange": 1,
+          "visibilitychange": 1
+        },
+        {
+          "webglcontextlost": 1,
+          "webglcontextrestored": 1,
+          "webglcontextcreationerror": 1,
+          "mousedown": 1,
+          "click": 1,
+          "contextmenu": 1,
+          "wheel": 1
+        }
+      ],
+      "dom": {
+        "documents": 1,
+        "nodes": 170,
+        "jsEventListeners": 199
+      },
+      "memory": {
+        "usedSize": 14119712,
+        "totalSize": 14999552,
+        "embedderHeapUsedSize": 1126960,
+        "backingStorageSize": 16443903
+      }
+    },
+    {
+      "count": 15,
+      "resources": {
+        "geometries": 17,
+        "textures": 8,
+        "programs": 11,
+        "skeleton": "5dfd40c6-e3a5-4a3b-a819-e3a7c2082e8a",
+        "skinnedMeshes": 4,
+        "wolf": "9bbdc795-e85a-4b22-af93-adc21795902c",
+        "trail": "06e5a0b6-7a5d-40aa-a75d-fe7790e1aa80",
+        "heroAttached": true,
+        "canvases": 1
+      },
+      "listeners": [
+        {
+          "resize": 1,
+          "__playwright_global_listeners_check__": 1,
+          "mousemove": 2,
+          "pointerdown": 1,
+          "pointerup": 1,
+          "touchstart": 1,
+          "touchend": 1,
+          "touchcancel": 1,
+          "mousedown": 1,
+          "mouseup": 1,
+          "click": 1,
+          "auxclick": 1,
+          "dblclick": 1,
+          "contextmenu": 1,
+          "scroll": 1,
+          "blur": 1,
+          "keydown": 1,
+          "keyup": 1
+        },
+        {
+          "selectionchange": 1,
+          "pointerlockchange": 1,
+          "visibilitychange": 1
+        },
+        {
+          "webglcontextlost": 1,
+          "webglcontextrestored": 1,
+          "webglcontextcreationerror": 1,
+          "mousedown": 1,
+          "click": 1,
+          "contextmenu": 1,
+          "wheel": 1
+        }
+      ],
+      "dom": {
+        "documents": 1,
+        "nodes": 170,
+        "jsEventListeners": 199
+      },
+      "memory": {
+        "usedSize": 14188756,
+        "totalSize": 15261696,
+        "embedderHeapUsedSize": 1247064,
+        "backingStorageSize": 16443903
+      }
+    },
+    {
+      "count": 20,
+      "resources": {
+        "geometries": 17,
+        "textures": 8,
+        "programs": 11,
+        "skeleton": "5dfd40c6-e3a5-4a3b-a819-e3a7c2082e8a",
+        "skinnedMeshes": 4,
+        "wolf": "9bbdc795-e85a-4b22-af93-adc21795902c",
+        "trail": "06e5a0b6-7a5d-40aa-a75d-fe7790e1aa80",
+        "heroAttached": true,
+        "canvases": 1
+      },
+      "listeners": [
+        {
+          "resize": 1,
+          "__playwright_global_listeners_check__": 1,
+          "mousemove": 2,
+          "pointerdown": 1,
+          "pointerup": 1,
+          "touchstart": 1,
+          "touchend": 1,
+          "touchcancel": 1,
+          "mousedown": 1,
+          "mouseup": 1,
+          "click": 1,
+          "auxclick": 1,
+          "dblclick": 1,
+          "contextmenu": 1,
+          "scroll": 1,
+          "blur": 1,
+          "keydown": 1,
+          "keyup": 1
+        },
+        {
+          "selectionchange": 1,
+          "pointerlockchange": 1,
+          "visibilitychange": 1
+        },
+        {
+          "webglcontextlost": 1,
+          "webglcontextrestored": 1,
+          "webglcontextcreationerror": 1,
+          "mousedown": 1,
+          "click": 1,
+          "contextmenu": 1,
+          "wheel": 1
+        }
+      ],
+      "dom": {
+        "documents": 1,
+        "nodes": 170,
+        "jsEventListeners": 199
+      },
+      "memory": {
+        "usedSize": 14231684,
+        "totalSize": 15261696,
+        "embedderHeapUsedSize": 1132096,
+        "backingStorageSize": 16443903
+      }
+    },
+    {
+      "count": 25,
+      "resources": {
+        "geometries": 17,
+        "textures": 8,
+        "programs": 11,
+        "skeleton": "5dfd40c6-e3a5-4a3b-a819-e3a7c2082e8a",
+        "skinnedMeshes": 4,
+        "wolf": "9bbdc795-e85a-4b22-af93-adc21795902c",
+        "trail": "06e5a0b6-7a5d-40aa-a75d-fe7790e1aa80",
+        "heroAttached": true,
+        "canvases": 1
+      },
+      "listeners": [
+        {
+          "resize": 1,
+          "__playwright_global_listeners_check__": 1,
+          "mousemove": 2,
+          "pointerdown": 1,
+          "pointerup": 1,
+          "touchstart": 1,
+          "touchend": 1,
+          "touchcancel": 1,
+          "mousedown": 1,
+          "mouseup": 1,
+          "click": 1,
+          "auxclick": 1,
+          "dblclick": 1,
+          "contextmenu": 1,
+          "scroll": 1,
+          "blur": 1,
+          "keydown": 1,
+          "keyup": 1
+        },
+        {
+          "selectionchange": 1,
+          "pointerlockchange": 1,
+          "visibilitychange": 1
+        },
+        {
+          "webglcontextlost": 1,
+          "webglcontextrestored": 1,
+          "webglcontextcreationerror": 1,
+          "mousedown": 1,
+          "click": 1,
+          "contextmenu": 1,
+          "wheel": 1
+        }
+      ],
+      "dom": {
+        "documents": 1,
+        "nodes": 170,
+        "jsEventListeners": 199
+      },
+      "memory": {
+        "usedSize": 14264160,
+        "totalSize": 15261696,
+        "embedderHeapUsedSize": 1135264,
+        "backingStorageSize": 16443903
+      }
+    }
+  ]
+}

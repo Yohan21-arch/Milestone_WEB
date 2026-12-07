@@ -1,0 +1,28 @@
+158.0.8127.108 ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11) {
+  pos: { x: 0, y: 3.247199058532715, z: 24 },
+  ground: true,
+  roll: 0,
+  distance: 4.45651481628418,
+  view: { yaw: 0, pitch: -0.018, range: 4.55, jump: false, dodge: false },
+  far: 160,
+  map: 2048,
+  draws: 55,
+  geos: 16
+}
+60 FPS 29 draws · 16 geometries · 8 textures
+Low FPS 55.34411407867837 p95 ms 33.29999999999927 {
+  pos: {
+    x: 0.027875714004039764,
+    y: 1.9485307931900024,
+    z: -20.044301986694336
+  },
+  ground: true,
+  roll: 0,
+  distance: 4.55,
+  view: { yaw: 0, pitch: -0.018, range: 4.55, jump: false, dodge: false },
+  far: 125,
+  map: 1024,
+  draws: 19,
+  geos: 16
+}
+Browser checks passed

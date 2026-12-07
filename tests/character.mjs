@@ -72,6 +72,14 @@ await check("character", async ({ page, result, restart }) => {
         window.rig.hero.visible && window.rig.hero.getObjectsByProperty("isInstancedMesh", true).length > 0,
     ),
   );
+  if (process.env.MILESTONE === "b1-b") {
+    const { playEncounter } = await import("./combat-play.mjs");
+    await page.locator("canvas").click({ position: { x: 600, y: 350 } });
+    await page.waitForFunction(() => !!document.pointerLockElement);
+    result.fallbackCombat = await page.evaluate(playEncounter, { strategy: "assault" });
+    assert.equal(result.fallbackCombat.outcome, "victory");
+    assert.ok(result.fallbackCombat.hits > 0);
+  }
   result.fallback = "passed";
   console.log(result);
 });

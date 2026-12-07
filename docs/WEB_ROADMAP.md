@@ -5,8 +5,8 @@ The browser adaptation follows this sequence. The original design remains the re
 | Milestone | Scope | Validation focus |
 |---|---|---|
 | B0 · Completed | Browser foundation | [Validated movement, camera, settings and performance](MILESTONE_B0.md) |
-| B1-A | Character realism and skeletal animation | [Visual review, motion, fallback and performance](MILESTONE_B1_A.md) |
-| B1-B | Sword combat and first enemy | Readable attacks, dodge timing, wolf lunge and recovery |
+| B1-A · Accepted | Character realism and skeletal animation | [Visual review, motion, fallback and performance](MILESTONE_B1_A.md) |
+| B1-B | Sword combat and first enemy | [Sword timing, defence, wolf behaviour and performance](MILESTONE_B1_B.md) |
 | B1-C | Architecture and terrain realism | Believable scale, navigable routes and accurate collisions |
 | B1-D | Lighting, vegetation and atmosphere | Readability across presets and performance on Iris Xe |
 | B2 | Advanced combat and AI | Role kits, counters, threat, navigation and leash rules |

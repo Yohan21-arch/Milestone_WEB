@@ -327,7 +327,7 @@ export function dress(t: Tailor, r: Rig) {
     [-0.766, 0.031, 0.018],
   ]);
   for (const y of [-0.16, -0.032]) band(sheath, "metal", bronze, y, 0.044, 0.024, 0.032);
-  // Full diamond-section blade stays sheathed. Sword has its own socket.
+  // Blade, guard and hilt use the same rigidly weighted Sword bone.
   loft(
     sword,
     "metal",

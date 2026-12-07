@@ -1,0 +1,15 @@
+Headless Edge diagnostics from the B1-B follow-up
+
+The Playwright persistent-context handshake timed out after 20 seconds with about:blank as the startup page. No game navigation had been requested.
+
+Browser stderr, isolated-profile launcher before game readiness
+CreateAppContainerProfile failed for AppContainer profile 201922 with HRESULT 0x80070057 (The parameter is incorrect. (0x57))
+
+Browser stderr and process exit, separate run during navigation
+crashpad_client_win.cc:159] crash server failed to launch
+Edge process closed (code=3765269347, signal=null)
+
+Playwright result from that run
+page.goto: Target page, context or browser has been closed
+
+Desktop Edge completed 35 consecutive restarts of the same production build.

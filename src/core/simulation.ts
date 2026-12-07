@@ -53,7 +53,7 @@ export function simulate(solids: Solid[]) {
     body.setNextKinematicTranslation(spawn);
     world.step();
   }
-  function tick(a: Action) {
+  function tick(a: Action, drive = 0) {
     const size = Math.hypot(a.forward, a.right);
     const angle = size ? a.yaw + Math.atan2(-a.right, a.forward) : p.facing;
     p.cooldown = Math.max(0, p.cooldown - 1);
@@ -87,6 +87,10 @@ export function simulate(solids: Solid[]) {
       p.vx += (-Math.sin(angle) * speed - p.vx) * gain;
       p.vz += (-Math.cos(angle) * speed - p.vz) * gain;
       if (size) p.facing += Math.atan2(Math.sin(angle - p.facing), Math.cos(angle - p.facing)) * 0.24;
+    }
+    if (drive > 0) {
+      p.vx = -Math.sin(p.facing) * drive;
+      p.vz = -Math.cos(p.facing) * drive;
     }
     if (p.ground && !size && !p.roll && Math.hypot(p.vx, p.vz) < 0.015) {
       p.prev = p.pos;

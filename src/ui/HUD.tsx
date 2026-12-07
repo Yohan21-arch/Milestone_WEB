@@ -72,6 +72,8 @@ const help = [
   ["SHIFT", "Sprint"],
   ["SPACE", "Jump"],
   ["CTRL", "Dodge"],
+  ["X / LMB", "Draw · Strike"],
+  ["F", "Block"],
 ];
 function Settings() {
   const s = useGame();
@@ -153,6 +155,56 @@ function Settings() {
     </dialog>
   );
 }
+function EncounterHUD() {
+  const mode = useGame((s) => s.wolfMode),
+    hp = useGame((s) => s.wolfHealth),
+    combat = useGame((s) => s.combatState);
+  const gap = useGame((s) => s.gap),
+    interrupt = useGame((s) => s.interrupt),
+    feedback = useGame((s) => s.feedback);
+  return (
+    <aside>
+      <header>{mode === "idle" ? "Objective" : "Forest Wolf"}</header>
+      {mode === "idle" ? (
+        "Find the wolf on the eastern trail ↗"
+      ) : mode === "defeat" ? (
+        "Wolf defeated"
+      ) : (
+        <>
+          <meter aria-label="Wolf health" min="0" max="100" value={hp} />
+          <small>
+            {hp} / 100 · {mode === "anticipation" ? "Preparing to lunge" : mode}
+          </small>
+        </>
+      )}
+      <div className="combat-state">{combat}</div>
+      {combat !== "Sheathed" && (
+        <small>
+          <kbd>Q</kbd> Interrupt {interrupt ? `${interrupt}s` : "✓"} &nbsp; <kbd>E</kbd> Slash{" "}
+          {gap ? `${gap}s` : "✓"}
+        </small>
+      )}
+      {feedback && <strong className="feedback">{feedback}</strong>}
+    </aside>
+  );
+}
+function Retry() {
+  const health = useGame((s) => s.health);
+  if (health) return null;
+  return (
+    <section className="defeat" aria-label="Defeat">
+      <header>Alderfall Valley</header>
+      <h1>You fell in battle</h1>
+      <button
+        className="primary"
+        type="button"
+        onClick={() => useGame.setState((s) => ({ restart: s.restart + 1, paused: false, health: 100 }))}
+      >
+        Retry encounter
+      </button>
+    </section>
+  );
+}
 function Stats() {
   const fps = useGame((s) => s.fps),
     stats = useGame((s) => s.stats);
@@ -175,9 +227,7 @@ export function HUD() {
         <button type="button" className="menu" onClick={pause}>
           <kbd>ESC</kbd> Settings
         </button>
-        <aside>
-          <header>Objective &nbsp; ◈</header>Explore Alderfall Valley
-        </aside>
+        <EncounterHUD />
         {fps && <Stats />}
         {guide && (
           <div className="controls">
@@ -196,7 +246,7 @@ export function HUD() {
           </div>
         )}
       </div>
-      {paused && <Settings />}
+      {paused ? <Settings /> : <Retry />}
     </>
   );
 }

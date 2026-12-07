@@ -1,0 +1,596 @@
+{
+  "channel": "chrome",
+  "version": "158.0.8127.108",
+  "os": "10.0.26300",
+  "cpu": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+  "ramBytes": 8362713088,
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "dpr": 1,
+  "errors": [],
+  "Low": {
+    "settings": {
+      "width": 921,
+      "height": 518,
+      "map": 1024,
+      "layers": 1,
+      "fog": 0.012,
+      "draws": 29,
+      "geometries": 16,
+      "textures": 8
+    },
+    "activity": {
+      "elapsed": 310.0116,
+      "frames": 18587,
+      "turns": 29,
+      "jumps": 35,
+      "dodges": 35,
+      "travel": 1374.573200264137,
+      "sprintFrames": 3968,
+      "minStamina": 52
+    },
+    "summary": {
+      "seconds": 310.0116,
+      "frames": 18587,
+      "fps": 59.95582100798809,
+      "meanMs": 16.67894765158444,
+      "p50": 16.699999999982538,
+      "p95": 16.800000000017462,
+      "p99": 17.099999999998545,
+      "max": 83.40000000000873,
+      "over50": 2
+    },
+    "minutes": [
+      {
+        "seconds": 60.015699999999995,
+        "frames": 3594,
+        "fps": 59.884330266913494,
+        "meanMs": 16.6988592097941,
+        "p50": 16.69999999999709,
+        "p95": 16.80000000000291,
+        "p99": 17.200000000004366,
+        "max": 77.90000000000873,
+        "over50": 1
+      },
+      {
+        "seconds": 59.99900000000002,
+        "frames": 3594,
+        "fps": 59.90099834997248,
+        "meanMs": 16.69421257651642,
+        "p50": 16.69999999999709,
+        "p95": 16.80000000000291,
+        "p99": 17.20000000001164,
+        "max": 83.40000000000873,
+        "over50": 1
+      },
+      {
+        "seconds": 59.99909999999998,
+        "frames": 3600,
+        "fps": 60.00090001350023,
+        "meanMs": 16.66641666666666,
+        "p50": 16.699999999982538,
+        "p95": 16.800000000017462,
+        "p99": 17.10000000000582,
+        "max": 18.199999999982538,
+        "over50": 0
+      },
+      {
+        "seconds": 59.99890000000002,
+        "frames": 3599,
+        "fps": 59.98443304793919,
+        "meanMs": 16.670991942206175,
+        "p50": 16.699999999982538,
+        "p95": 16.800000000017462,
+        "p99": 17,
+        "max": 33.09999999997672,
+        "over50": 0
+      },
+      {
+        "seconds": 59.99889999999996,
+        "frames": 3600,
+        "fps": 60.00110002016707,
+        "meanMs": 16.6663611111111,
+        "p50": 16.699999999982538,
+        "p95": 16.79999999998836,
+        "p99": 16.900000000023283,
+        "max": 17.300000000046566,
+        "over50": 0
+      },
+      {
+        "seconds": 10,
+        "frames": 600,
+        "fps": 60,
+        "meanMs": 16.666666666666668,
+        "p50": 16.70000000001164,
+        "p95": 16.79999999998836,
+        "p99": 16.899999999965075,
+        "max": 16.900000000023283,
+        "over50": 0
+      }
+    ],
+    "memory": [
+      {
+        "second": 0,
+        "usedSize": 17729212,
+        "totalSize": 56131584,
+        "embedderHeapUsedSize": 2092504,
+        "backingStorageSize": 19615138,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 324448256
+      },
+      {
+        "second": 10.014220400000003,
+        "usedSize": 29121184,
+        "totalSize": 56393728,
+        "embedderHeapUsedSize": 4314816,
+        "backingStorageSize": 19613826,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 295178240
+      },
+      {
+        "second": 20.0201614,
+        "usedSize": 21138812,
+        "totalSize": 56393728,
+        "embedderHeapUsedSize": 6627248,
+        "backingStorageSize": 19613826,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 234348544
+      },
+      {
+        "second": 30.033879199999998,
+        "usedSize": 26304844,
+        "totalSize": 56393728,
+        "embedderHeapUsedSize": 8376496,
+        "backingStorageSize": 19613826,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 236531712
+      },
+      {
+        "second": 40.042181400000004,
+        "usedSize": 17959776,
+        "totalSize": 56393728,
+        "embedderHeapUsedSize": 10114704,
+        "backingStorageSize": 19613826,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 213766144
+      },
+      {
+        "second": 50.05561959999999,
+        "usedSize": 23270288,
+        "totalSize": 56393728,
+        "embedderHeapUsedSize": 12008888,
+        "backingStorageSize": 19613826,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 217645056
+      },
+      {
+        "second": 60.063495599999996,
+        "usedSize": 28542992,
+        "totalSize": 56393728,
+        "embedderHeapUsedSize": 14002768,
+        "backingStorageSize": 19613834,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 217448448
+      },
+      {
+        "second": 70.0870113,
+        "usedSize": 20487860,
+        "totalSize": 56393728,
+        "embedderHeapUsedSize": 15737648,
+        "backingStorageSize": 19613834,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 219844608
+      },
+      {
+        "second": 80.0974884,
+        "usedSize": 25191064,
+        "totalSize": 56393728,
+        "embedderHeapUsedSize": 17621088,
+        "backingStorageSize": 19613834,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 220176384
+      },
+      {
+        "second": 90.1097948,
+        "usedSize": 30387064,
+        "totalSize": 56393728,
+        "embedderHeapUsedSize": 19190256,
+        "backingStorageSize": 19613834,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 218275840
+      },
+      {
+        "second": 100.11425849999999,
+        "usedSize": 22482156,
+        "totalSize": 51175424,
+        "embedderHeapUsedSize": 2096352,
+        "backingStorageSize": 19612997,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 241164288
+      },
+      {
+        "second": 110.1191128,
+        "usedSize": 27760468,
+        "totalSize": 51175424,
+        "embedderHeapUsedSize": 3923616,
+        "backingStorageSize": 16449488,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 240107520
+      },
+      {
+        "second": 120.12332119999999,
+        "usedSize": 19214872,
+        "totalSize": 51175424,
+        "embedderHeapUsedSize": 5820960,
+        "backingStorageSize": 16449491,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 240992256
+      },
+      {
+        "second": 130.13329,
+        "usedSize": 24578840,
+        "totalSize": 51175424,
+        "embedderHeapUsedSize": 7422904,
+        "backingStorageSize": 16449491,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 239505408
+      },
+      {
+        "second": 140.136214,
+        "usedSize": 15892420,
+        "totalSize": 51175424,
+        "embedderHeapUsedSize": 9394344,
+        "backingStorageSize": 16449491,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 240054272
+      },
+      {
+        "second": 150.1491999,
+        "usedSize": 21136888,
+        "totalSize": 51175424,
+        "embedderHeapUsedSize": 11463496,
+        "backingStorageSize": 16449491,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 239464448
+      },
+      {
+        "second": 160.1513799,
+        "usedSize": 25714812,
+        "totalSize": 51175424,
+        "embedderHeapUsedSize": 13273408,
+        "backingStorageSize": 16449491,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 240500736
+      },
+      {
+        "second": 170.1611971,
+        "usedSize": 17812808,
+        "totalSize": 51175424,
+        "embedderHeapUsedSize": 14862912,
+        "backingStorageSize": 16449491,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 237584384
+      },
+      {
+        "second": 180.1750222,
+        "usedSize": 22210356,
+        "totalSize": 51437568,
+        "embedderHeapUsedSize": 1995872,
+        "backingStorageSize": 16449476,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 239595520
+      },
+      {
+        "second": 190.18229220000003,
+        "usedSize": 27023180,
+        "totalSize": 51437568,
+        "embedderHeapUsedSize": 3890032,
+        "backingStorageSize": 16449481,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 236204032
+      },
+      {
+        "second": 200.18538990000002,
+        "usedSize": 18326788,
+        "totalSize": 51437568,
+        "embedderHeapUsedSize": 5817336,
+        "backingStorageSize": 16449484,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 232947712
+      },
+      {
+        "second": 210.19688410000003,
+        "usedSize": 22958500,
+        "totalSize": 51437568,
+        "embedderHeapUsedSize": 7621528,
+        "backingStorageSize": 16449484,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 233197568
+      },
+      {
+        "second": 220.20540210000001,
+        "usedSize": 16816368,
+        "totalSize": 51437568,
+        "embedderHeapUsedSize": 1606016,
+        "backingStorageSize": 16449474,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 234385408
+      },
+      {
+        "second": 230.2192526,
+        "usedSize": 21501640,
+        "totalSize": 51437568,
+        "embedderHeapUsedSize": 2048848,
+        "backingStorageSize": 16449476,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 233873408
+      },
+      {
+        "second": 240.2226268,
+        "usedSize": 39805048,
+        "totalSize": 59826176,
+        "embedderHeapUsedSize": 3892856,
+        "backingStorageSize": 16449484,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 169607168
+      },
+      {
+        "second": 250.2317897,
+        "usedSize": 30838804,
+        "totalSize": 61661184,
+        "embedderHeapUsedSize": 5783736,
+        "backingStorageSize": 16449484,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 169361408
+      },
+      {
+        "second": 260.23694250000005,
+        "usedSize": 22324252,
+        "totalSize": 72069120,
+        "embedderHeapUsedSize": 7313032,
+        "backingStorageSize": 16449487,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 182292480
+      },
+      {
+        "second": 270.2445041,
+        "usedSize": 19504016,
+        "totalSize": 72069120,
+        "embedderHeapUsedSize": 1468000,
+        "backingStorageSize": 16449464,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 182652928
+      },
+      {
+        "second": 280.249327,
+        "usedSize": 37539312,
+        "totalSize": 72069120,
+        "embedderHeapUsedSize": 3434888,
+        "backingStorageSize": 16449477,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 180731904
+      },
+      {
+        "second": 290.25828469999993,
+        "usedSize": 28177392,
+        "totalSize": 72069120,
+        "embedderHeapUsedSize": 5230640,
+        "backingStorageSize": 16449481,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 96112640
+      },
+      {
+        "second": 300.2646536,
+        "usedSize": 19432340,
+        "totalSize": 72069120,
+        "embedderHeapUsedSize": 7152512,
+        "backingStorageSize": 16449481,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 119250944
+      },
+      {
+        "second": 310.3874838,
+        "usedSize": 38594648,
+        "totalSize": 72253440,
+        "embedderHeapUsedSize": 8985352,
+        "backingStorageSize": 16449484,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 142737408
+      },
+      {
+        "second": 310.59588169999995,
+        "usedSize": 38612440,
+        "totalSize": 72253440,
+        "embedderHeapUsedSize": 8985352,
+        "backingStorageSize": 16449484,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 142757888
+      }
+    ]
+  },
+  "Medium": {
+    "settings": {
+      "width": 1280,
+      "height": 720,
+      "map": 2048,
+      "layers": 2,
+      "fog": 0.0105,
+      "draws": 55,
+      "geometries": 16,
+      "textures": 8
+    },
+    "activity": {
+      "elapsed": 30.016,
+      "frames": 1801,
+      "turns": 2,
+      "jumps": 4,
+      "dodges": 3,
+      "travel": 136.1859003144403,
+      "sprintFrames": 447,
+      "minStamina": 53
+    },
+    "summary": {
+      "seconds": 30.016,
+      "frames": 1801,
+      "fps": 60.00133262260128,
+      "meanMs": 16.666296501943364,
+      "p50": 16.70000000001164,
+      "p95": 16.79999999998836,
+      "p99": 17,
+      "max": 18.70000000001164,
+      "over50": 0
+    },
+    "minutes": [
+      {
+        "seconds": 30.016,
+        "frames": 1801,
+        "fps": 60.00133262260128,
+        "meanMs": 16.666296501943364,
+        "p50": 16.70000000001164,
+        "p95": 16.79999999998836,
+        "p99": 17,
+        "max": 18.70000000001164,
+        "over50": 0
+      }
+    ],
+    "memory": [
+      {
+        "second": 0,
+        "usedSize": 11982628,
+        "totalSize": 68820992,
+        "embedderHeapUsedSize": 1768192,
+        "backingStorageSize": 16449487,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 162979840
+      },
+      {
+        "second": 10.005391199999954,
+        "usedSize": 30241536,
+        "totalSize": 68820992,
+        "embedderHeapUsedSize": 3486136,
+        "backingStorageSize": 16449536,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 161910784
+      },
+      {
+        "second": 20.01625469999999,
+        "usedSize": 21702672,
+        "totalSize": 68820992,
+        "embedderHeapUsedSize": 5433032,
+        "backingStorageSize": 16449536,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 162275328
+      },
+      {
+        "second": 30.017522799999977,
+        "usedSize": 13006092,
+        "totalSize": 68296704,
+        "embedderHeapUsedSize": 1483736,
+        "backingStorageSize": 16449227,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 166137856
+      },
+      {
+        "second": 30.108630799999986,
+        "usedSize": 13348672,
+        "totalSize": 68296704,
+        "embedderHeapUsedSize": 1483736,
+        "backingStorageSize": 16449231,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 167452672
+      }
+    ]
+  },
+  "High": {
+    "settings": {
+      "width": 1280,
+      "height": 720,
+      "map": 4096,
+      "layers": 3,
+      "fog": 0.0105,
+      "draws": 81,
+      "geometries": 16,
+      "textures": 8
+    },
+    "activity": {
+      "elapsed": 30.016100000000034,
+      "frames": 1796,
+      "turns": 2,
+      "jumps": 4,
+      "dodges": 3,
+      "travel": 136.15712474812256,
+      "sprintFrames": 440,
+      "minStamina": 52
+    },
+    "summary": {
+      "seconds": 30.016100000000034,
+      "frames": 1796,
+      "fps": 59.83455545523895,
+      "meanMs": 16.712750556792894,
+      "p50": 16.70000000001164,
+      "p95": 16.899999999965075,
+      "p99": 18.5,
+      "max": 33.40000000002328,
+      "over50": 0
+    },
+    "minutes": [
+      {
+        "seconds": 30.016100000000034,
+        "frames": 1796,
+        "fps": 59.83455545523895,
+        "meanMs": 16.712750556792894,
+        "p50": 16.70000000001164,
+        "p95": 16.899999999965075,
+        "p99": 18.5,
+        "max": 33.40000000002328,
+        "over50": 0
+      }
+    ],
+    "memory": [
+      {
+        "second": 0,
+        "usedSize": 15607492,
+        "totalSize": 68296704,
+        "embedderHeapUsedSize": 2257728,
+        "backingStorageSize": 16449533,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 112947200
+      },
+      {
+        "second": 10.00847570000001,
+        "usedSize": 34559780,
+        "totalSize": 68296704,
+        "embedderHeapUsedSize": 4182440,
+        "backingStorageSize": 16449548,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 129372160
+      },
+      {
+        "second": 20.017324399999982,
+        "usedSize": 26633496,
+        "totalSize": 68296704,
+        "embedderHeapUsedSize": 6137912,
+        "backingStorageSize": 16449548,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 126058496
+      },
+      {
+        "second": 30.031469899999966,
+        "usedSize": 19435360,
+        "totalSize": 68296704,
+        "embedderHeapUsedSize": 7936264,
+        "backingStorageSize": 16449548,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 143863808
+      },
+      {
+        "second": 30.13976039999997,
+        "usedSize": 19525712,
+        "totalSize": 68296704,
+        "embedderHeapUsedSize": 7936264,
+        "backingStorageSize": 16449548,
+        "rendererCount": 3,
+        "rendererWorkingSetBytes": 143867904
+      }
+    ]
+  }
+}

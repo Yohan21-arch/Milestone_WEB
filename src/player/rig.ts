@@ -24,11 +24,11 @@ export function rig() {
     const arm = joint(`${side}Arm`, spine, s * 0.217, 0.452);
     const elbow = joint(`${side}Forearm`, arm, 0, -0.301);
     const hand = joint(`${side}Hand`, elbow, 0, -0.261);
-    joint(`${side}Grip`, hand, 0, -0.087);
+    const grip = joint(`${side}Grip`, hand, 0, -0.087);
     const thigh = joint(`${side}Thigh`, hips, s * 0.099);
     const knee = joint(`${side}Shin`, thigh, 0, -0.868 / 2);
     const foot = joint(`${side}Foot`, knee, 0, -0.868 / 2);
-    return { s, arm, elbow, hand, thigh, knee, foot };
+    return { s, arm, elbow, hand, grip, thigh, knee, foot };
   });
   return { root, bones, hips, spine, head, cloak, hem, sheath, sword, sides };
 }

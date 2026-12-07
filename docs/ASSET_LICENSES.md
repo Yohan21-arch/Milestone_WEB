@@ -13,6 +13,10 @@ The B1-A Rookie Swordsman is an original code-authored model created in this pro
 
 **Selection.** The B0 checkout contained no GLB or glTF. A [CC0 base character pack](https://quaternius.com/packs/universalbasecharacters.html) was considered. Authoring the clothed mesh and skeleton together allowed direct control over armour articulation, equipment scale and the existing capsule. No third-party model was modified or redistributed.
 
+## B1-B Forest Wolf and sword motion
+
+The Forest Wolf was authored for this project in [wolfModel.ts](../src/combat/wolfModel.ts). Its body, ruff, skull, muzzle, ears, eyes, brush and jointed limbs are generated from original profiles. One shared vertex-coloured skin supplies its coat markings. The rig, gait and encounter poses are original procedural work. The sword geometry and fittings are the accepted B1-A asset. [Combat poses and trail](../src/player/combatPose.ts) are original curves and a reusable two-triangle ribbon. B1-B adds no downloaded models, images, motion capture, audio or asset dependencies.
+
 ## Validation audit
 
 The character loader imports the local Swordsman module. Its model, animation and textures come from source in this repository. The validation build adds one JavaScript chunk for the character and ships no external model, clip or texture file. No unlicensed third-party character assets were found in the integration.

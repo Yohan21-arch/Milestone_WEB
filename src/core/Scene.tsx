@@ -4,6 +4,8 @@ import * as T from "three";
 import { valley } from "../world/valley";
 import { dispose } from "../world/batch";
 import { height } from "../world/land";
+import { encounter } from "../combat/encounter";
+import { wolfModel } from "../combat/wolfModel";
 import { character } from "../player/character";
 import { follow } from "../player/camera";
 import { controls } from "./input";
@@ -14,6 +16,11 @@ function session({ scene, camera, gl }: RootState) {
   const env = valley(),
     sim = simulate(env.solids),
     hero = character();
+  const fight = encounter(sim, env.solids),
+    wolf = wolfModel();
+  const stop = useGame.subscribe((s, prev) => {
+    if (s.paused && !prev.paused) fight.clear();
+  });
   const actions = controls(gl.domElement),
     orbit = follow(sim, camera);
   const sun = new T.DirectionalLight("#ffe0ae", 2.28);
@@ -34,7 +41,7 @@ function session({ scene, camera, gl }: RootState) {
   env.group.name = "Valley";
   sun.name = "Sun";
   shade.name = "GroundShadow";
-  scene.add(env.group, hero.root, sun, fill, shade);
+  scene.add(env.group, hero.root, sun, fill, shade, wolf.root);
   let quality: Quality | undefined;
   let revision = -1,
     balance = 0,
@@ -59,6 +66,8 @@ function session({ scene, camera, gl }: RootState) {
     if (snap) {
       sim.reset();
       hero.reset();
+      fight.reset();
+      wolf.reset();
       for (let i = 0; i < 10; i++)
         sim.tick({ forward: 0, right: 0, jump: false, dodge: false, sprint: false, yaw: 0 });
       revision = s.restart;
@@ -67,14 +76,59 @@ function session({ scene, camera, gl }: RootState) {
     const dt = s.paused || snap ? 0 : Math.min(0.12, delta);
     balance += dt;
     while (balance >= DT) {
-      sim.tick(actions.read());
+      fight.tick(actions.read());
       balance -= DT;
     }
     const alpha = balance / DT;
     const pos = hero.root.position;
     pos.lerpVectors(p.prev, p.pos, alpha);
     pos.y -= center;
-    hero.pose(p, dt, alpha);
+    const { c, w } = fight;
+    hero.pose(p, dt, alpha, c);
+    wolf.pose(w, dt);
+    const combatState = !c.health
+      ? "Defeated"
+      : c.broken
+        ? "Guard broken"
+        : c.equip
+          ? c.armed
+            ? "Sheathing"
+            : "Drawing"
+          : (c.attack ?? (c.guard ? "Blocking" : c.armed ? "Armed" : "Sheathed"));
+    Object.assign(hero.root.userData, {
+      combat: combatState,
+      age: c.age,
+      feedback: c.notice ? c.feedback : "",
+      swings: c.swings,
+      hits: c.hits,
+      bites: c.bites,
+      blocks: c.blocks,
+      evades: c.evades,
+      interrupts: c.interrupts,
+    });
+    const gap = Math.ceil(c.gap / 60),
+      interrupt = Math.ceil(c.interrupt / 60),
+      feedback = c.notice ? c.feedback : "";
+    if (
+      s.health !== c.health ||
+      s.wolfHealth !== w.health ||
+      s.wolfMode !== w.mode ||
+      s.combatState !== combatState ||
+      s.gap !== gap ||
+      s.interrupt !== interrupt ||
+      s.feedback !== feedback
+    ) {
+      useGame.setState({
+        health: c.health,
+        wolfHealth: w.health,
+        wolfMode: w.mode,
+        combatState,
+        gap,
+        interrupt,
+        feedback,
+      });
+      if (!c.health && document.pointerLockElement) document.exitPointerLock();
+    }
     const floor = height(pos.x, pos.z);
     normal
       .set((floor - height(pos.x + 0.1, pos.z)) * 10, 1, (floor - height(pos.x, pos.z + 0.1)) * 10)
@@ -120,9 +174,11 @@ function session({ scene, camera, gl }: RootState) {
   return {
     frame,
     close() {
+      stop();
       actions.dispose();
+      wolf.close();
       sim.dispose();
-      scene.remove(env.group, hero.root, sun, fill, shade);
+      scene.remove(env.group, hero.root, sun, fill, shade, wolf.root);
       scene.fog = null;
       dispose(env.group);
       hero.close();

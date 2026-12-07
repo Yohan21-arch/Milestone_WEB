@@ -3,9 +3,11 @@ import { warrior } from "./warrior";
 import { dispose } from "../world/batch";
 import type { Simulation } from "../core/simulation";
 
+import type { CombatState } from "../combat/encounter";
+
 type Model = {
   root: Group;
-  pose(p: Simulation["p"], dt: number, alpha: number): string;
+  pose(p: Simulation["p"], dt: number, alpha: number, combat?: CombatState): string;
   reset(): void;
   close(): void;
 };
@@ -45,8 +47,8 @@ export function character() {
   return {
     root,
     reset: () => model.reset(),
-    pose(p: Simulation["p"], dt: number, alpha: number) {
-      root.userData.animation = model.pose(p, dt, alpha);
+    pose(p: Simulation["p"], dt: number, alpha: number, combat?: CombatState) {
+      root.userData.animation = model.pose(p, dt, alpha, combat);
       model.root.rotation.y = p.facing;
     },
     close() {

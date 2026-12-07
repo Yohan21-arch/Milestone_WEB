@@ -20,6 +20,9 @@ export async function launch(channel) {
       "--headless",
       "--enable-gpu",
       "--disable-extensions",
+      "--disable-breakpad",
+      "--edge-skip-compat-layer-relaunch",
+      "--do-not-de-elevate",
       "--disable-background-networking",
       "--no-first-run",
       "--no-default-browser-check",
@@ -51,8 +54,8 @@ export async function launch(channel) {
           browser,
           async close() {
             try {
-              const session = await browser.newBrowserCDPSession();
-              await session.send("Browser.close").catch(() => {});
+              const session = await browser.newBrowserCDPSession().catch(() => null);
+              await session?.send("Browser.close").catch(() => {});
               await browser.close();
               await sleep(800);
             } finally {

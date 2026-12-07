@@ -1,6 +1,6 @@
 # Alderfall Valley
 
-Milestone B1-A of a separate desktop browser adaptation of the [fantasy RPG design](GAME_DESIGN.md). Start on the southern rise, descend through the village and follow the outer trail or approach the keep. This build focuses on solo exploration. There are no missions, enemies, accounts, online services or Unreal assets.
+Alderfall Valley is a solo third-person browser adaptation of the [fantasy RPG design](GAME_DESIGN.md). In B1-B, leave the southern rise diagonally forward and right toward the eastern trail. Draw with X and face the Forest Wolf. Click once to capture the mouse, then click to strike. F guards, Ctrl rolls, Q interrupts the wolf's crouch and E closes distance. Retry after defeat or restart from Settings. The existing village and keep remain open for exploration.
 
 ## Run locally
 
@@ -55,4 +55,24 @@ Close that terminal or remove the two variables to return to Chrome.
 - [B0 validation and limitations](docs/MILESTONE_B0.md)
 - [B1-A character, evidence and acceptance](docs/MILESTONE_B1_A.md)
 - [Character asset provenance](docs/ASSET_LICENSES.md)
+- [Sword combat, first enemy and B1-B evidence](docs/MILESTONE_B1_B.md)
+- [Combat rules and wolf behaviour](docs/COMBAT_SYSTEM.md)
 - [Browser roadmap through B7](docs/WEB_ROADMAP.md)
+
+### B1-B validation
+
+Use the production preview for the encounter, soak and restart scripts. Set the output milestone so B1-A evidence stays in its own folder. These commands use the standard ports documented above.
+
+```powershell
+$env:MILESTONE = "b1-b"
+$env:URL = "http://127.0.0.1:4173"
+node tests/encounter.mjs
+node tests/character.mjs
+node tests/restarts.mjs
+node tests/soak.mjs
+node tests/combat-soak.mjs
+```
+
+For an isolated Low route, set `$env:LOW_ONLY = "1"` before running the exploration soak. Run `node tests/browser.mjs` and `node tests/combat-cleanup.mjs` against the development server by switching `URL` to port 5173. Use the Edge settings above to run the browser regressions there.
+
+If headless Edge cannot hold an automation session, run `node tests/edge-restart-desktop.mjs` after the production build. Open the [local restart harness](http://127.0.0.1:4177/) in desktop Edge and select **Click here to start 35 Edge restart cycles**. Keep the tab visible. The harness records the checkpoints under `test-results/b1-b/msedge/`.

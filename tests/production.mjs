@@ -8,10 +8,11 @@ export async function check(name, run) {
   const channel = process.env.BROWSER || "chrome";
   const { browser, close } = await launch(channel);
   let working;
-  const out = `test-results/b1-a/${channel}`;
+  const out = `test-results/${process.env.MILESTONE || 'b1-a'}/${channel}`;
   mkdirSync(out, { recursive: true });
   try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+    page.setDefaultNavigationTimeout(60000);
     const cdp = await page.context().newCDPSession(page);
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
@@ -29,6 +30,14 @@ export async function check(name, run) {
         if (o.isScene) rig.scene = o;
       });
     });
+    if (process.env.LOOPBACK_RESPONSE === "1") {
+      const origin = new URL(process.env.URL).origin;
+      if (new URL(origin).hostname !== "127.0.0.1") throw Error("Expected loopback preview");
+      await page.route(`${origin}/**`, async route => {
+        const response = await fetch(route.request().url());
+        await route.fulfill({status:response.status,contentType:response.headers.get("content-type") || "application/octet-stream",body:Buffer.from(await response.arrayBuffer())});
+      });
+    }
     await page.goto(process.env.URL || "http://127.0.0.1:4173");
     await page.waitForFunction(
       () => window.rig.scene?.children.length >= 5 && window.rig.renderer?.info.render.calls > 5,
@@ -69,7 +78,7 @@ export async function check(name, run) {
         () => !document.querySelector("dialog") && Math.abs(window.rig.hero.position.z - 24) < 0.03,
       );
     };
-    if (name === "soak") working = await workingSet(browser);
+    if (name === "soak" || name === "soak-low" || name === "combat-soak") working = await workingSet(browser);
     const heap = async () => ({ ...(await cdp.send("Runtime.getHeapUsage")), ...(await working?.read()) });
     const save = () => writeFileSync(`${out}/${name}.json`, `${JSON.stringify(result, null, 2)}\n`);
     console.log(result);

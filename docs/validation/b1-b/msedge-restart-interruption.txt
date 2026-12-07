@@ -1,0 +1,89 @@
+{
+  channel: 'msedge',
+  version: '158.0.4370.61',
+  os: '10.0.26300',
+  cpu: '11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz',
+  ramBytes: 8362713088,
+  gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  dpr: 1,
+  errors: []
+}
+0 {
+  geometries: 17,
+  textures: 8,
+  programs: 11,
+  skeleton: '5dfd40c6-e3a5-4a3b-a819-e3a7c2082e8a',
+  skinnedMeshes: 4,
+  wolf: '9bbdc795-e85a-4b22-af93-adc21795902c',
+  trail: '06e5a0b6-7a5d-40aa-a75d-fe7790e1aa80',
+  heroAttached: true,
+  canvases: 1
+} { documents: 1, nodes: 170, jsEventListeners: 199 } 13914700
+5 {
+  geometries: 17,
+  textures: 8,
+  programs: 11,
+  skeleton: '5dfd40c6-e3a5-4a3b-a819-e3a7c2082e8a',
+  skinnedMeshes: 4,
+  wolf: '9bbdc795-e85a-4b22-af93-adc21795902c',
+  trail: '06e5a0b6-7a5d-40aa-a75d-fe7790e1aa80',
+  heroAttached: true,
+  canvases: 1
+} { documents: 1, nodes: 170, jsEventListeners: 199 } 14066828
+10 {
+  geometries: 17,
+  textures: 8,
+  programs: 11,
+  skeleton: '5dfd40c6-e3a5-4a3b-a819-e3a7c2082e8a',
+  skinnedMeshes: 4,
+  wolf: '9bbdc795-e85a-4b22-af93-adc21795902c',
+  trail: '06e5a0b6-7a5d-40aa-a75d-fe7790e1aa80',
+  heroAttached: true,
+  canvases: 1
+} { documents: 1, nodes: 170, jsEventListeners: 199 } 14119712
+15 {
+  geometries: 17,
+  textures: 8,
+  programs: 11,
+  skeleton: '5dfd40c6-e3a5-4a3b-a819-e3a7c2082e8a',
+  skinnedMeshes: 4,
+  wolf: '9bbdc795-e85a-4b22-af93-adc21795902c',
+  trail: '06e5a0b6-7a5d-40aa-a75d-fe7790e1aa80',
+  heroAttached: true,
+  canvases: 1
+} { documents: 1, nodes: 170, jsEventListeners: 199 } 14188756
+20 {
+  geometries: 17,
+  textures: 8,
+  programs: 11,
+  skeleton: '5dfd40c6-e3a5-4a3b-a819-e3a7c2082e8a',
+  skinnedMeshes: 4,
+  wolf: '9bbdc795-e85a-4b22-af93-adc21795902c',
+  trail: '06e5a0b6-7a5d-40aa-a75d-fe7790e1aa80',
+  heroAttached: true,
+  canvases: 1
+} { documents: 1, nodes: 170, jsEventListeners: 199 } 14231684
+25 {
+  geometries: 17,
+  textures: 8,
+  programs: 11,
+  skeleton: '5dfd40c6-e3a5-4a3b-a819-e3a7c2082e8a',
+  skinnedMeshes: 4,
+  wolf: '9bbdc795-e85a-4b22-af93-adc21795902c',
+  trail: '06e5a0b6-7a5d-40aa-a75d-fe7790e1aa80',
+  heroAttached: true,
+  canvases: 1
+} { documents: 1, nodes: 170, jsEventListeners: 199 } 14264160
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Target page, context or browser has been closed
+    at exercise (tests\restarts.mjs:11:18)
+    at async tests/restarts.mjs:90:5
+    at async check (tests\production.mjs:77:5)
+    at async tests/restarts.mjs:4:1 {
+  log: []
+}
+
+Node.js v24.20.0

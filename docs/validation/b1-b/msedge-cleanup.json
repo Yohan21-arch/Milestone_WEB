@@ -1,0 +1,12 @@
+{
+  "wolf": {
+    "resources": 3,
+    "disposedOnce": 3,
+    "skeletons": 1
+  },
+  "hero": {
+    "resources": 13,
+    "disposedOnce": 13,
+    "skeletons": 1
+  }
+}

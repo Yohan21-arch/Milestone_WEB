@@ -1,0 +1,166 @@
+{
+  "channel": "msedge",
+  "version": "158.0.4370.61",
+  "os": "10.0.26300",
+  "cpu": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+  "ramBytes": 8362713088,
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "dpr": 1,
+  "errors": [],
+  "model": {
+    "triangles": 17592,
+    "meshes": 4,
+    "skeletons": 1,
+    "bones": [
+      "Hips",
+      "Spine",
+      "Head",
+      "Mantle",
+      "Hem",
+      "Scabbard",
+      "Sword",
+      "BackSocket",
+      "LeftArm",
+      "LeftForearm",
+      "LeftHand",
+      "LeftGrip",
+      "LeftThigh",
+      "LeftShin",
+      "LeftFoot",
+      "RightArm",
+      "RightForearm",
+      "RightHand",
+      "RightGrip",
+      "RightThigh",
+      "RightShin",
+      "RightFoot"
+    ]
+  },
+  "observed": {
+    "states": [
+      "idle",
+      "walk",
+      "run",
+      "sprint",
+      "takeoff",
+      "airborne",
+      "landing",
+      "dodge"
+    ],
+    "bones": [
+      "Scabbard",
+      "LeftForearm",
+      "LeftShin",
+      "RightForearm",
+      "RightShin",
+      "RightThigh",
+      "LeftFoot",
+      "Mantle",
+      "RightArm",
+      "RightFoot",
+      "LeftThigh",
+      "LeftArm",
+      "Spine",
+      "Hips",
+      "Head"
+    ]
+  },
+  "fallbackCombat": {
+    "activity": [
+      [
+        0,
+        "idle"
+      ],
+      [
+        2583,
+        "investigate"
+      ],
+      [
+        2950,
+        "pursue"
+      ],
+      [
+        3300,
+        "anticipation"
+      ],
+      [
+        3383,
+        "Strike landed"
+      ],
+      [
+        4033,
+        "recovery"
+      ],
+      [
+        4033,
+        "Interrupted"
+      ],
+      [
+        4650,
+        "Strike landed"
+      ],
+      [
+        4950,
+        "pursue"
+      ],
+      [
+        4967,
+        "anticipation"
+      ],
+      [
+        5717,
+        "lunge"
+      ],
+      [
+        5717,
+        "Wolf bite"
+      ],
+      [
+        5950,
+        "Strike landed"
+      ],
+      [
+        6017,
+        "recovery"
+      ],
+      [
+        6933,
+        "pursue"
+      ],
+      [
+        6950,
+        "anticipation"
+      ],
+      [
+        7233,
+        "defeat"
+      ],
+      [
+        7233,
+        "Forest Wolf defeated"
+      ]
+    ],
+    "counts": {
+      "Sheathed": 1,
+      "Drawing": 1,
+      "Armed": 2,
+      "gap": 1,
+      "interrupt": 1,
+      "slash": 2,
+      "reverse": 1,
+      "finish": 1
+    },
+    "images": {},
+    "elapsed": 7.233299999999999,
+    "outcome": "victory",
+    "swings": 6,
+    "hits": 6,
+    "bites": 1,
+    "blocks": 0,
+    "evades": 0,
+    "interrupts": 1,
+    "finalHealth": 82,
+    "wolfHP": 0
+  },
+  "fallback": "passed"
+}

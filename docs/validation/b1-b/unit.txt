@@ -1,0 +1,26 @@
+✔ all attacks have non-overlapping windup, active and recovery steps (3.1068ms)
+✔ single hit and bounded combo input; a premature click cannot skip recovery (966.5904ms)
+✔ stamina gates attacks and each ability spends its own cooldown (491.4898ms)
+✔ frontal block absorbs damage and stamina, rear bite bypasses guard (126.2496ms)
+✔ depleting guard leaves the player vulnerable for a bounded period (99.3661ms)
+✔ only the specified roll steps evade a committed bite (113.2069ms)
+✔ only anticipation is interruptible; defeat terminates the AI (16.1766ms)
+✔ telegraph, committed lunge direction, full recovery and home leash (3.5304ms)
+✔ pursuit detours around an intervening solid without crossing its footprint (56.8441ms)
+✔ player defeat, retry, and pause clearing discard pending combat (117.1439ms)
+✔ gap slash uses the player motor and cannot pass a wall (148.5636ms)
+✔ speed determines gait, with no pose drift while paused or after reset (43.1846ms)
+✔ stance offsets forward travel during straight, steady locomotion (42.0327ms)
+✔ four directions, camera yaw and diagonal speed (1064.5101ms)
+✔ sprint downhill, brake, jump once, land and recover (332.7486ms)
+✔ dodge locks direction, costs stamina and respects cooldown, reset clears state (54.651ms)
+✔ body and camera stop at building (141.4612ms)
+✔ body and camera stop at rock (70.8557ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5037.8039

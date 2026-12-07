@@ -4,12 +4,41 @@ import { check } from "./production.mjs";
 await check("restarts", async ({ page, cdp, restart, result, heap, save }) => {
   const keyboard = page.keyboard;
   async function exercise() {
+    if (process.env.MILESTONE === "b1-b") {
+      await page.locator("canvas").click({ position: { x: 600, y: 350 } });
+      await page.waitForFunction(() => !!document.pointerLockElement);
+      await keyboard.press("x");
+      await page.waitForFunction(() => window.rig.hero.userData.combat === "Armed");
+      await page.mouse.down();
+      await page.mouse.up();
+      await page.waitForFunction(() => window.rig.hero.getObjectByName("Sword trail").visible);
+    }
     await keyboard.down("w");
     await page.waitForFunction(() => window.rig.hero.position.z < 23.6);
+    if (process.env.MILESTONE === "b1-b") {
+      await keyboard.down("f");
+      await page.waitForFunction(() => window.rig.hero.userData.combat === "Blocking");
+    }
     await restart();
     // No keyup before restart. Verify the old key state was discarded.
     await page.waitForTimeout(140);
     await keyboard.up("w");
+    if (process.env.MILESTONE === "b1-b") {
+      await keyboard.up("f");
+      assert.deepEqual(
+        await page.evaluate(() => {
+          const { scene, hero } = window.rig;
+          return [
+            hero.userData.combat,
+            hero.userData.swings,
+            hero.getObjectByName("Sword").parent.name,
+            hero.getObjectByName("Sword trail").visible,
+            scene.getObjectByName("Forest Wolf").userData.state,
+          ];
+        }),
+        ["Sheathed", 0, "Scabbard", false, "idle"],
+      );
+    }
     assert.ok(await page.evaluate(() => Math.abs(window.rig.hero.position.z - 24) < 0.03));
     await keyboard.press("h");
     await page.locator(".controls").waitFor({ state: "hidden" });
@@ -31,6 +60,8 @@ await check("restarts", async ({ page, cdp, restart, result, heap, save }) => {
         programs: renderer.info.programs.length,
         skeleton: hero.getObjectByName("Hips").uuid,
         skinnedMeshes: hero.getObjectsByProperty("isSkinnedMesh", true).length,
+        wolf: scene.getObjectByName("Forest Wolf")?.uuid,
+        trail: hero.getObjectByName("Sword trail")?.uuid,
         heroAttached: scene.children.includes(hero),
         canvases: document.querySelectorAll("canvas").length,
       };

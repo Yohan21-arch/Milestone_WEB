@@ -1,0 +1,287 @@
+{
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "warmup": 5,
+  "samples": [
+    {
+      "count": 0,
+      "resources": {
+        "geometries": 17,
+        "textures": 8,
+        "programs": 11,
+        "skeleton": "35e06a3b-dbef-488c-a9b7-e355b57f1bb0",
+        "wolf": "34a99ab2-962c-441a-9ba9-0fc8fd141862",
+        "trail": "6e83d226-90ae-4cc7-9e78-3e59d5319db6",
+        "canvases": 1
+      },
+      "listeners": [
+        {
+          "error": 1,
+          "unhandledrejection": 1,
+          "scroll": 1,
+          "resize": 1,
+          "blur": 1,
+          "keydown": 1,
+          "keyup": 1,
+          "mousemove": 1
+        },
+        {
+          "DOMContentLoaded": 1,
+          "selectionchange": 1,
+          "pointerlockchange": 1,
+          "visibilitychange": 1
+        },
+        {
+          "webglcontextlost": 2,
+          "webglcontextrestored": 1,
+          "webglcontextcreationerror": 1,
+          "mousedown": 1,
+          "click": 1,
+          "contextmenu": 1,
+          "wheel": 1
+        }
+      ]
+    },
+    {
+      "count": 5,
+      "resources": {
+        "geometries": 17,
+        "textures": 8,
+        "programs": 11,
+        "skeleton": "35e06a3b-dbef-488c-a9b7-e355b57f1bb0",
+        "wolf": "34a99ab2-962c-441a-9ba9-0fc8fd141862",
+        "trail": "6e83d226-90ae-4cc7-9e78-3e59d5319db6",
+        "canvases": 1
+      },
+      "listeners": [
+        {
+          "error": 1,
+          "unhandledrejection": 1,
+          "scroll": 1,
+          "resize": 1,
+          "blur": 1,
+          "keydown": 1,
+          "keyup": 1,
+          "mousemove": 1
+        },
+        {
+          "DOMContentLoaded": 1,
+          "selectionchange": 1,
+          "pointerlockchange": 1,
+          "visibilitychange": 1
+        },
+        {
+          "webglcontextlost": 2,
+          "webglcontextrestored": 1,
+          "webglcontextcreationerror": 1,
+          "mousedown": 1,
+          "click": 1,
+          "contextmenu": 1,
+          "wheel": 1
+        }
+      ]
+    },
+    {
+      "count": 10,
+      "resources": {
+        "geometries": 17,
+        "textures": 8,
+        "programs": 11,
+        "skeleton": "35e06a3b-dbef-488c-a9b7-e355b57f1bb0",
+        "wolf": "34a99ab2-962c-441a-9ba9-0fc8fd141862",
+        "trail": "6e83d226-90ae-4cc7-9e78-3e59d5319db6",
+        "canvases": 1
+      },
+      "listeners": [
+        {
+          "error": 1,
+          "unhandledrejection": 1,
+          "scroll": 1,
+          "resize": 1,
+          "blur": 1,
+          "keydown": 1,
+          "keyup": 1,
+          "mousemove": 1
+        },
+        {
+          "DOMContentLoaded": 1,
+          "selectionchange": 1,
+          "pointerlockchange": 1,
+          "visibilitychange": 1
+        },
+        {
+          "webglcontextlost": 2,
+          "webglcontextrestored": 1,
+          "webglcontextcreationerror": 1,
+          "mousedown": 1,
+          "click": 1,
+          "contextmenu": 1,
+          "wheel": 1
+        }
+      ]
+    },
+    {
+      "count": 15,
+      "resources": {
+        "geometries": 17,
+        "textures": 8,
+        "programs": 11,
+        "skeleton": "35e06a3b-dbef-488c-a9b7-e355b57f1bb0",
+        "wolf": "34a99ab2-962c-441a-9ba9-0fc8fd141862",
+        "trail": "6e83d226-90ae-4cc7-9e78-3e59d5319db6",
+        "canvases": 1
+      },
+      "listeners": [
+        {
+          "error": 1,
+          "unhandledrejection": 1,
+          "scroll": 1,
+          "resize": 1,
+          "blur": 1,
+          "keydown": 1,
+          "keyup": 1,
+          "mousemove": 1
+        },
+        {
+          "DOMContentLoaded": 1,
+          "selectionchange": 1,
+          "pointerlockchange": 1,
+          "visibilitychange": 1
+        },
+        {
+          "webglcontextlost": 2,
+          "webglcontextrestored": 1,
+          "webglcontextcreationerror": 1,
+          "mousedown": 1,
+          "click": 1,
+          "contextmenu": 1,
+          "wheel": 1
+        }
+      ]
+    },
+    {
+      "count": 20,
+      "resources": {
+        "geometries": 17,
+        "textures": 8,
+        "programs": 11,
+        "skeleton": "35e06a3b-dbef-488c-a9b7-e355b57f1bb0",
+        "wolf": "34a99ab2-962c-441a-9ba9-0fc8fd141862",
+        "trail": "6e83d226-90ae-4cc7-9e78-3e59d5319db6",
+        "canvases": 1
+      },
+      "listeners": [
+        {
+          "error": 1,
+          "unhandledrejection": 1,
+          "scroll": 1,
+          "resize": 1,
+          "blur": 1,
+          "keydown": 1,
+          "keyup": 1,
+          "mousemove": 1
+        },
+        {
+          "DOMContentLoaded": 1,
+          "selectionchange": 1,
+          "pointerlockchange": 1,
+          "visibilitychange": 1
+        },
+        {
+          "webglcontextlost": 2,
+          "webglcontextrestored": 1,
+          "webglcontextcreationerror": 1,
+          "mousedown": 1,
+          "click": 1,
+          "contextmenu": 1,
+          "wheel": 1
+        }
+      ]
+    },
+    {
+      "count": 25,
+      "resources": {
+        "geometries": 17,
+        "textures": 8,
+        "programs": 11,
+        "skeleton": "35e06a3b-dbef-488c-a9b7-e355b57f1bb0",
+        "wolf": "34a99ab2-962c-441a-9ba9-0fc8fd141862",
+        "trail": "6e83d226-90ae-4cc7-9e78-3e59d5319db6",
+        "canvases": 1
+      },
+      "listeners": [
+        {
+          "error": 1,
+          "unhandledrejection": 1,
+          "scroll": 1,
+          "resize": 1,
+          "blur": 1,
+          "keydown": 1,
+          "keyup": 1,
+          "mousemove": 1
+        },
+        {
+          "DOMContentLoaded": 1,
+          "selectionchange": 1,
+          "pointerlockchange": 1,
+          "visibilitychange": 1
+        },
+        {
+          "webglcontextlost": 2,
+          "webglcontextrestored": 1,
+          "webglcontextcreationerror": 1,
+          "mousedown": 1,
+          "click": 1,
+          "contextmenu": 1,
+          "wheel": 1
+        }
+      ]
+    },
+    {
+      "count": 30,
+      "resources": {
+        "geometries": 17,
+        "textures": 8,
+        "programs": 11,
+        "skeleton": "35e06a3b-dbef-488c-a9b7-e355b57f1bb0",
+        "wolf": "34a99ab2-962c-441a-9ba9-0fc8fd141862",
+        "trail": "6e83d226-90ae-4cc7-9e78-3e59d5319db6",
+        "canvases": 1
+      },
+      "listeners": [
+        {
+          "error": 1,
+          "unhandledrejection": 1,
+          "scroll": 1,
+          "resize": 1,
+          "blur": 1,
+          "keydown": 1,
+          "keyup": 1,
+          "mousemove": 1
+        },
+        {
+          "DOMContentLoaded": 1,
+          "selectionchange": 1,
+          "pointerlockchange": 1,
+          "visibilitychange": 1
+        },
+        {
+          "webglcontextlost": 2,
+          "webglcontextrestored": 1,
+          "webglcontextcreationerror": 1,
+          "mousedown": 1,
+          "click": 1,
+          "contextmenu": 1,
+          "wheel": 1
+        }
+      ]
+    }
+  ],
+  "cyclesCompleted": 35,
+  "errors": [],
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "swordTrailExercised": true,
+  "postRestartInputs": {
+    "dodge": true,
+    "jump": true
+  }
+}

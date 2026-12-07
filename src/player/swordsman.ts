@@ -1,3 +1,6 @@
+import { combatPose } from "./combatPose";
+import type { CombatState } from "../combat/encounter";
+import type { Simulation } from "../core/simulation";
 import { dress } from "./armour";
 import { finishes } from "./finishes";
 import { rig } from "./rig";
@@ -11,9 +14,19 @@ export function swordsman() {
   const builder = tailor(body.root, body.bones, paint.materials);
   dress(builder, body);
   const skeleton = builder.finish();
+  const movement = animate(body),
+    combat = combatPose(body);
   return {
     root: body.root,
-    ...animate(body),
+    pose(p: Simulation["p"], dt: number, alpha: number, state?: CombatState) {
+      const gait = movement.pose(p, dt, alpha);
+      if (state) combat.apply(state, dt, p.roll);
+      return gait;
+    },
+    reset() {
+      movement.reset();
+      combat.reset();
+    },
     close() {
       dispose(body.root);
       paint.dispose();
