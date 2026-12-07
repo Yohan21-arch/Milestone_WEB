@@ -1,6 +1,6 @@
 # Alderfall Valley
 
-Milestone B0 of a separate desktop browser adaptation of the [fantasy RPG design](GAME_DESIGN.md). Start on the southern rise, descend through the village and follow the outer trail or approach the keep. This build focuses on solo exploration. There are no missions, enemies, accounts, online services or Unreal assets.
+Milestone B1-A of a separate desktop browser adaptation of the [fantasy RPG design](GAME_DESIGN.md). Start on the southern rise, descend through the village and follow the outer trail or approach the keep. This build focuses on solo exploration. There are no missions, enemies, accounts, online services or Unreal assets.
 
 ## Run locally
 
@@ -28,15 +28,18 @@ Build checks TypeScript and writes the production application to `dist`. Preview
 
 In a second terminal, run `npm.cmd run test:browser` with the development server running. Run `node tests/benchmark.mjs` with the production preview running. Both scripts use installed Chrome through Playwright Core and save screenshots in the ignored `test-results` directory. Set `$env:BROWSER = "msedge"` to run Edge. Set `$env:URL` if using another port. The gameplay suite requires the development diagnostics.
 
-For sustained testing, start the production preview and run the following commands in a second terminal. The scripts use a fresh headless browser and write JSON results and unedited captures under `test-results/<browser>/`.
+For sustained testing, start the production preview and run the following commands in a second terminal. The scripts use a fresh headless browser and write JSON results and unedited captures under `test-results/b1-a/<browser>/`.
 
 ```powershell
+node --test tests/motion.test.ts
+node tests/character.mjs
 node tests/soak.mjs
 node tests/restarts.mjs
 node tests/screenshots.mjs
+node tests/record.mjs
 ```
 
-The soak traverses the village for 310 seconds on Low and 30 seconds each on Medium and High. The restart check compares listeners and renderer resources and samples heap after garbage collection. These production checks observe the current B0 scene through Three.js DevTools events. They do not enable diagnostics in the shipped application.
+The soak traverses the village for 310 seconds on Low and 30 seconds each on Medium and High. The restart check compares listeners and renderer resources and samples heap after garbage collection. These production checks observe the scene through Three.js DevTools events. They do not enable diagnostics in the shipped application.
 
 If Edge exits before opening the page with Playwright's default connection, the gameplay and production checks support a temporary local profile and an ephemeral loopback debugging port. Set these variables in the test terminal, adjusting the path for your installation.
 
@@ -50,4 +53,6 @@ Close that terminal or remove the two variables to return to Chrome.
 - [Controls](docs/CONTROLS.md)
 - [Architecture and asset provenance](docs/ARCHITECTURE.md)
 - [B0 validation and limitations](docs/MILESTONE_B0.md)
-- [Proposed B0–B5 roadmap](docs/WEB_ROADMAP.md)
+- [B1-A character, evidence and acceptance](docs/MILESTONE_B1_A.md)
+- [Character asset provenance](docs/ASSET_LICENSES.md)
+- [Browser roadmap through B7](docs/WEB_ROADMAP.md)

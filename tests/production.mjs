@@ -8,7 +8,7 @@ export async function check(name, run) {
   const channel = process.env.BROWSER || "chrome";
   const { browser, close } = await launch(channel);
   let working;
-  const out = `test-results/${channel}`;
+  const out = `test-results/b1-a/${channel}`;
   mkdirSync(out, { recursive: true });
   try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
@@ -37,7 +37,9 @@ export async function check(name, run) {
       const { scene, renderer } = window.rig;
       const gl = renderer.getContext();
       const ext = gl.getExtension("WEBGL_debug_renderer_info");
-      const [env, hero, sun, , shade] = scene.children;
+      const [env, hero, sun, shade] = ["Valley", "Player", "Sun", "GroundShadow"].map((n) =>
+        scene.getObjectByName(n),
+      );
       if (
         !sun.isDirectionalLight ||
         !hero.isGroup ||
@@ -48,6 +50,7 @@ export async function check(name, run) {
       Object.assign(window.rig, { env, hero, sun, shade });
       return { gpu: ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : "unknown", dpr: devicePixelRatio };
     });
+    await page.waitForFunction(() => window.rig.hero.userData.model === "swordsman");
     const result = {
       channel,
       version: browser.version(),

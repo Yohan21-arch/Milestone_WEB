@@ -10,7 +10,7 @@ React mounts a React Three Fiber canvas after Rapier's bundled WebAssembly initi
 4. The model interpolates the previous and current position. Its pose uses actual travel speed, grounded state and roll time. The camera shares that interpolated position, damps vertical movement and sweeps a sphere along the offset arm. Obstructions shorten the arm immediately. Clearance restores it gradually.
 5. Restart clears input, resets the body, motion timers, pose and view, and settles the capsule. Static geometry and physics resources stay allocated. Unmount removes listeners, releases pointer capture, frees Rapier and disposes the owned scene resources.
 
-A replacement character can implement the same pose/reset interface. Future combat can consume tick actions and publish health changes. A later authoritative session will need separate validation and reconciliation. B0 is entirely local.
+The B1-A player group owns a replaceable visual model with pose, reset and close operations. It mounts the original B0 warrior immediately, then imports the Swordsman asynchronously. The rig and shared geometry survive scene restart. The model releases its geometry, materials, maps and skeleton on close. See [B1-A](MILESTONE_B1_A.md) for motion and rendering details. Future combat can consume tick actions and publish health changes. A later authoritative session will need separate validation and reconciliation. B0 is entirely local.
 
 ## Scene and graphics
 

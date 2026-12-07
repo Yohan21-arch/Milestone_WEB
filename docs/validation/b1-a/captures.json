@@ -1,0 +1,23 @@
+{
+  "channel": "chrome",
+  "version": "158.0.8127.108",
+  "os": "10.0.26300",
+  "cpu": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+  "ramBytes": 8362713088,
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "dpr": 1,
+  "errors": [],
+  "captures": [
+    "low",
+    "medium",
+    "high",
+    "settings",
+    "side",
+    "front",
+    "armour",
+    "sprint",
+    "jump",
+    "roll",
+    "village"
+  ]
+}

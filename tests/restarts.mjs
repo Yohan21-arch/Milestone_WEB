@@ -29,6 +29,8 @@ await check("restarts", async ({ page, cdp, restart, result, heap, save }) => {
       return {
         ...renderer.info.memory,
         programs: renderer.info.programs.length,
+        skeleton: hero.getObjectByName("Hips").uuid,
+        skinnedMeshes: hero.getObjectsByProperty("isSkinnedMesh", true).length,
         heroAttached: scene.children.includes(hero),
         canvases: document.querySelectorAll("canvas").length,
       };
@@ -53,9 +55,9 @@ await check("restarts", async ({ page, cdp, restart, result, heap, save }) => {
     if (i % 5 === 0) await snapshot(i);
   }
   await keyboard.press("Control");
-  await page.waitForFunction(() => window.rig.hero.children[0].rotation.x < -0.7);
+  await page.waitForFunction(() => window.rig.hero.getObjectByName("Hips").rotation.x < -0.7);
   assert.equal(await page.getByRole("meter", { name: "Stamina" }).getAttribute("value"), "76");
-  await page.waitForFunction(() => window.rig.hero.children[0].rotation.x > -0.7);
+  await page.waitForFunction(() => window.rig.hero.getObjectByName("Hips").rotation.x > -0.7);
   await keyboard.press("Space");
   await page.waitForFunction(() => window.rig.hero.position.y - window.rig.shade.position.y > 0.55);
   console.log("Restart checks passed");

@@ -4,7 +4,7 @@ import * as T from "three";
 import { valley } from "../world/valley";
 import { dispose } from "../world/batch";
 import { height } from "../world/land";
-import { warrior } from "../player/warrior";
+import { character } from "../player/character";
 import { follow } from "../player/camera";
 import { controls } from "./input";
 import { simulate, center, DT } from "./simulation";
@@ -13,7 +13,7 @@ import { useGame, presets, type Quality } from "./state";
 function session({ scene, camera, gl }: RootState) {
   const env = valley(),
     sim = simulate(env.solids),
-    hero = warrior();
+    hero = character();
   const actions = controls(gl.domElement),
     orbit = follow(sim, camera);
   const sun = new T.DirectionalLight("#ffe0ae", 2.28);
@@ -31,6 +31,9 @@ function session({ scene, camera, gl }: RootState) {
   const normal = new T.Vector3(),
     axis = new T.Vector3(0, 0, 1);
   const fill = new T.HemisphereLight("#ffefec", "#c0bed4", 1.65);
+  env.group.name = "Valley";
+  sun.name = "Sun";
+  shade.name = "GroundShadow";
   scene.add(env.group, hero.root, sun, fill, shade);
   let quality: Quality | undefined;
   let revision = -1,
@@ -122,7 +125,7 @@ function session({ scene, camera, gl }: RootState) {
       scene.remove(env.group, hero.root, sun, fill, shade);
       scene.fog = null;
       dispose(env.group);
-      dispose(hero.root);
+      hero.close();
       env.map.dispose();
       shade.geometry.dispose();
       shade.material.dispose();

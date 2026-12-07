@@ -5,6 +5,7 @@ import { check } from "./production.mjs";
 function play(seconds) {
   return new Promise((resolve, reject) => {
     const { hero, shade, renderer } = window.rig;
+    const hips = hero.getObjectByName("Hips");
     const stamina = document.querySelector('meter[aria-label="Stamina"]');
     const held = new Set();
     function key(code, down) {
@@ -43,7 +44,7 @@ function play(seconds) {
       const elapsed = (t - first) / 1000;
       const { x, y, z } = hero.position;
       const airborne = y - shade.position.y > 0.55;
-      const roll = hero.children[0].rotation.x < -0.7;
+      const roll = hero.userData.animation === "dodge" && hips.rotation.x < -0.7;
       if (airborne && !air) jumps++;
       if (roll && !rolling) dodges++;
       air = airborne;
