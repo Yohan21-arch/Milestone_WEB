@@ -10,8 +10,7 @@ export type WolfMode =
   | "recovery"
   | "return"
   | "defeat";
-export function forestWolf(nav: Navigation) {
-  const home = { x: tune.homeX, z: tune.homeZ };
+export function forestWolf(nav: Navigation, home = { x: Number(tune.homeX), z: Number(tune.homeZ) }) {
   const initial = {
     ...home,
     health: rules.health,
@@ -23,6 +22,7 @@ export function forestWolf(nav: Navigation) {
     distance: 0,
   };
   const w = { ...initial };
+ let occupied:((x:number,z:number)=>boolean)|undefined;
   let target: Point = home,
     plan = 0;
   function enter(mode: WolfMode) {
@@ -33,7 +33,7 @@ export function forestWolf(nav: Navigation) {
   function move(yaw: number, d: number) {
     const x = w.x - Math.sin(yaw) * d,
       z = w.z - Math.cos(yaw) * d;
-    if (nav.open(x, z)) {
+    if (nav.open(x, z)&&!occupied?.(x,z)) {
       w.x = x;
       w.z = z;
       w.distance += d;
@@ -105,6 +105,7 @@ export function forestWolf(nav: Navigation) {
   }
   return {
     w,
+    avoid(test:(x:number,z:number)=>boolean){occupied=test},
     tick,
     hit,
     reset() {

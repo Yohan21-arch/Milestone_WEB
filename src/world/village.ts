@@ -1,140 +1,289 @@
-import type { Add } from "./batch";
-import { height, type Solid } from "./land";
-export function village(a: Add, solids: Solid[]) {
-  const timber = "#613934",
-    gold = "#ffcb68",
-    stone = "#989295",
-    slate = "#354963",
-    red = "#ad3344";
-  function wall(x: number, z: number, w: number, d: number, top: number, round = false, bottom = -3) {
-    solids.push({ x, z, w, d, h: top - bottom, y: (top + bottom) / 2, round });
+import { height, type Solid } from "./land.ts";
+import { stonework, type Site, stone, wood, lime, tiles } from "./masonry.ts";
+
+const oak = "#76563e",
+  dark = "#4d3a30",
+  iron = "#434746",
+  ashlar = "#a89e87",
+  sill = "#bdb096";
+type Workshop = "forge" | "market" | "house";
+function windowBay(s: Site, x: number, y: number, z: number, side = false) {
+  const frame = (t: number, c: string, dx: number, dy: number, dz: number, w: number, h: number, d: number) =>
+    s.box(t, c, x + (side ? dz : dx), y + dy, z + (side ? dx : dz), side ? d : w, h, side ? w : d);
+  frame(wood, dark, 0, 0, 0, 0.91, 1.13, 0.1);
+  frame(lime, "#455258", 0, 0, 0.06, 0.69, 0.91, 0.04);
+  frame(wood, oak, 0, 0, 0.085, 0.06, 0.95, 0.035);
+  frame(wood, oak, 0, 0.12, 0.085, 0.71, 0.055, 0.035);
+  for (const sign of [-1, 1]) {
+    frame(wood, "#72664f", sign * 0.66, 0, 0, 0.38, 1.01, 0.08);
+    for (const dy of [-0.32, 0.32]) frame(wood, dark, sign * 0.66, dy, 0.05, 0.35, 0.07, 0.045);
   }
-  function banner(x: number, y: number, z: number, w: number) {
-    a("box", red, x, y, z, w, w * 2.5, 0.05);
-    a("box", gold, x, y, z + 0.028, w * 0.38, w * 0.38, 0.03, 0, 0, 0.785);
-    for (const s of [-1, 1]) a("box", gold, x + s * w * 0.42, y, z + 0.03, w * 0.035, w * 2.5, 0.03);
-    a("box", timber, x, y + w * 1.25, z, w * 1.3, 0.09, 0.12);
-  }
-  function tower(x: number, z: number, y: number, w: number) {
-    wall(x, z, w, w, y, true);
-    a("pole", stone, x, (y - 2) / 2, z, w, y + 2, w);
-    for (const f of [1, 3]) a("pole", "#c1b6a4", x, y - f, z, w + 0.38, 0.35, w + 0.38);
-    a("point", slate, x, y + w * 0.7, z, w * 1.42, w * 1.55, w * 1.42);
-    a("point", "#455775", x, y + w * 0.89, z, w, w * 1.48, w);
-    a("pole", gold, x, y + w * 1.63, z, 0.09, 2, 0.09);
-    a("box", red, x + 0.8, y + w * 1.63 + 0.55, z, 1.6, 0.64, 0.045);
-    for (let i = 0; i < 10; i++) {
-      const t = ((i + 0.5) * Math.PI) / 5;
-      a(
-        "box",
-        "#373241",
-        x + w * 0.48 * Math.sin(t),
-        y - 2,
-        z + w * 0.48 * Math.cos(t),
-        0.38,
-        1.25,
-        0.09,
+  frame(stone, sill, 0, -0.59, 0.01, 1.05, 0.12, 0.27);
+}
+function barrel(s: Site, x: number, z: number) {
+  s.piece("drum", wood, "#92704e", x, 0.56, z, 0.75, 1.08, 0.75);
+  for (const h of [0.19, 0.83]) s.piece("drum", lime, iron, x, h, z, 0.77, 0.076, 0.77);
+  s.solid(x, -0.1, z, 0.75, 1.1, 0.75, true);
+}
+function cottage(
+  s: Site,
+  w: number,
+  d: number,
+  e: number,
+  rise: number,
+  roof: string,
+  plaster: string,
+  role: Workshop,
+) {
+  const ax = w / 2,
+    az = d / 2,
+    slope = Math.atan2(rise, ax);
+  s.box(stone, ashlar, 0, -0.24, 0, w + 0.17, 1.48, d + 0.16);
+  s.box(lime, plaster, 0, (0.48 + e) / 2, 0, w, e - 0.48, d);
+  s.piece("gable", lime, plaster, 0, e, 0, w, rise, d);
+  s.solid(0, -1.05, 0, w + 0.17, e, d + 0.16);
+  for (const sign of [-1, 1]) {
+    const run = ax + 0.38;
+    s.box(
+      tiles,
+      roof,
+      (sign * run) / 2,
+      e + rise - (run * Math.tan(slope)) / 2,
+      0,
+      run / Math.cos(slope),
+      0.19,
+      d + 0.8,
+      0,
+      0,
+      -sign * slope,
+    );
+    for (const edge of [-1, 1]) {
+      s.box(wood, oak, sign * ax, e / 2, edge * az, 0.18, e, 0.2);
+      s.box(
+        wood,
+        oak,
+        sign * ax * 0.52,
+        e + rise * 0.49,
+        edge * (az + 0.12),
+        ax / Math.cos(slope),
+        0.16,
+        0.18,
         0,
-        t,
+        0,
+        -sign * slope,
+      );
+      s.box(
+        wood,
+        oak,
+        sign * (ax + 0.025),
+        (e + 0.49) / 2,
+        edge * az * 0.5,
+        0.15,
+        Math.hypot(e - 0.49, az),
+        0.15,
+        edge * Math.atan2(az, e - 0.49),
       );
     }
+    s.box(wood, dark, sign * ax, (e + 0.46) / 2, 0, 0.18, e - 0.46, 0.18);
+    for (const end of [-1, 1])
+      s.box(wood, dark, sign * ax * 0.49, (e + 0.46) / 2, end * az, 0.15, e - 0.46, 0.14);
+    windowBay(s, ax, 1.58, sign * az * 0.48, true);
   }
-  // Terraced keep with a closed portcullis.
-  wall(0, -32, 16, 7, 13);
-  a("box", stone, 0, 6, -32, 16, 14, 7);
-  for (let i = -7; i <= 7; i += 2) a("box", stone, i, 13.5, -28.8, 1.1, 1.3, 0.7);
-  tower(-7, -29, 15, 4.5);
-  tower(7, -29, 17, 4.4);
-  tower(1, -33, 19.8, 5);
-  tower(-3, -34, 18, 3);
-  for (const s of [-1, 1]) banner(s * 3.68, 9, -28.41, 1.4);
-  a("box", timber, 0, 5.6, -28.4, 4, 5.4, 0.25);
-  a("pole", timber, 0, 8, -28.4, 4, 0.24, 4, Math.PI / 2);
-  for (let i = -4; i <= 4; i++) a("box", "#362d30", i * 0.44, 6, -28.23, 0.09, 6, 0.09);
-  for (let i = 0; i <= 12; i++) {
-    const t = (i * Math.PI) / 12;
-    a("box", "#cebd9d", 2.25 * Math.cos(t), 8 + 2.25 * Math.sin(t), -28.3, 0.55, 0.53, 0.6, 0, 0, t);
+  s.box(tiles, roof, 0, e + rise + 0.08, 0, 0.27, 0.22, d + 0.84);
+  // Nested roof strips bound the pitched volume for the camera.
+  for (let k = 0; k < 4; k++) {
+    const fraction = 1 - k / 4;
+    s.solid(0, e - 0.25 + (k * rise) / 4, 0, (w + 0.58) * fraction, e + ((k + 1) * rise) / 4, d + 0.65);
   }
-  wall(0, -28.3, 5, 0.6, 10);
-  for (const s of [-1, 1])
-    for (let i = 0; i < 9; i++) a("box", "#cebd9d", 2.25 * s, 7.45 - i * 0.56, -28.3, 0.55, 0.52, 0.6);
-  function house(x: number, z: number, roof: string, high: number) {
-    const base = height(x, z),
-      e = base + high;
-    const plaster = "#f1cb96";
-    wall(x, z, 5.4, 6.5, e + 2.5);
-    wall(x, z, 6.55, 7.25, e + 3, false, e - 0.62);
-    a("box", plaster, x, base + high * 0.5, z, 5, high, 6);
-    a("box", stone, x, base - 0.4, z, 5.2, 2, 6.2);
-    a("box", plaster, x, e, z, 3.53, 3.53, 6, 0, 0, 0.785);
-    for (const s of [-1, 1]) {
-      for (let i = 0; i < 9; i++) {
-        const k = i * 0.35 + 0.14;
-        a("box", roof, x + s * k, e + 2.58 - k, z, 0.62, 0.19, 7.16, 0, 0, -s * 0.72);
-      }
-      for (const b of [-1, 1]) {
-        a("box", timber, x + s * 1.54, e + 1, z + b * 3.52, 4.56, 0.19, 0.18, 0, 0, -s * 0.785);
-        a("box", timber, x + s * 2.47, base + high * 0.5, z + b * 3, 0.2, high, 0.21);
-        a("box", timber, x + s * 1.8, e - 0.88, z + b * 3, 0.14, 2.1, 0.18, 0, 0, -s * 0.63);
-      }
-      for (const k of [-1.55, 1.55]) {
-        a("box", timber, x + s * 2.51, e - 1.3, z + k, 0.14, 1.18, 0.96);
-        a("box", gold, x + s * 2.6, e - 1.3, z + k, 0.035, 0.87, 0.69);
-        a("box", timber, x + s * 2.63, e - 1.3, z + k, 0.04, 1, 0.08);
-      }
-      a("box", timber, x, e + 1.19, z + s * 3, 0.16, 2.38, 0.16);
-    }
-    for (const y of [base + 0.65, e - 1.94, e]) a("box", timber, x, y, z, 5.23, 0.18, 6.23);
-    a("box", timber, x, e - 1, z + 3.09, 1.45, 1.4, 0.2);
-    for (const s of [-1, 1])
-      for (const b of [-1, 1]) a("box", gold, x + 0.31 * s, e - 1 + b * 0.29, z + 3.2, 0.5, 0.45, 0.03);
-    a("box", timber, x, base + 0.74, z + 3.1, 1.35, 2.94, 0.23);
-    for (const side of [-1, 1]) {
-      a("box", "#442b2a", x + side * 0.69, base + 1, z + 3.2, 0.12, 2.5, 0.12);
-      a("box", timber, x + side * 1.62, base + 1.35, z + 3.08, 0.83, 1.04, 0.16);
-      a("box", gold, x + side * 1.62, base + 1.35, z + 3.165, 0.63, 0.84, 0.04);
-      a("box", timber, x + side * 1.62, base + 1.35, z + 3.19, 0.065, 0.86, 0.04);
-      a("box", timber, x + side * 1.62, base + 1.44, z + 3.19, 0.65, 0.065, 0.04);
-      a("box", timber, x + side * 1.62, base + 0.83, z + 3.16, 0.99, 0.13, 0.31);
-    }
-    a("box", roof, x, base + 2.36, z + 3.21, 1.84, 0.16, 0.66, 0.32);
-    a("box", "#443035", x, base + 0.69, z + 3.22, 1.26, 0.11, 0.04);
-    a("ball", gold, x + 0.39, base + 1.06, z + 3.24, 0.115, 0.116, 0.084);
-    a("box", stone, x + 1.45, e + 1.9, z - 1.5, 0.78, 3, 0.87);
-    a("box", "#645151", x + 1.45, e + 3.4, z - 1.5, 0.94, 0.28, 1);
+  for (const h of [0.49, e]) s.box(wood, dark, 0, h, 0, w + 0.17, 0.17, d + 0.19);
+  for (const sign of [-1, 1]) {
+    s.box(wood, oak, 0, e + rise / 2, sign * az, 0.17, rise, 0.16);
+    s.box(wood, oak, sign * ax * 0.58, e + 0.4, az + 0.04, 0.125, 1.04, 0.13, 0, 0, -sign * 0.65);
   }
-  house(-9, 3, "#a74733", 5.3);
-  house(8, 6, "#465873", 4.7);
-  house(-12, -7, "#674153", 4.4);
-  house(10, -6, "#b95138", 5.7);
-  house(27, 3, "#a74733", 4.5);
-  for (const [x, z] of [
-    [-5.7, 13],
-    [3, 13],
-    [-5, -16],
-    [4, -16],
+  const doorX = -ax * 0.4;
+  s.box(wood, dark, doorX, 1.19, az + 0.07, 1.24, 2.2, 0.14);
+  s.box(wood, "#997553", doorX, 1.16, az + 0.15, 0.98, 2.0, 0.06);
+  for (const h of [0.52, 1.73]) s.box(lime, iron, doorX - 0.23, h, az + 0.193, 0.45, 0.055, 0.022);
+  s.box(stone, sill, doorX, 2.33, az + 0.09, 1.49, 0.21, 0.29);
+  for (let k = 0; k < 2; k++) {
+    s.box(stone, ashlar, doorX, 0.03 + k * 0.07, az + 0.53 - k * 0.28, 1.44, 0.1 + k * 0.09, 0.35);
+    s.solid(doorX, -0.18, az + 0.53 - k * 0.28, 1.44, 0.08 + k * 0.115, 0.35);
+  }
+  windowBay(s, ax * 0.56, 1.54, az + 0.05);
+  const chimneyX = -ax * 0.56,
+    top = e + rise * 0.75 + 1.28;
+  s.box(stone, "#998a76", chimneyX, (top + e - 1) / 2, -az * 0.47, 0.78, top - e + 1, 0.85);
+  s.box(stone, sill, chimneyX, top, -az * 0.47, 0.94, 0.2, 1);
+  s.box(lime, "#584e44", chimneyX, top + 0.1, -az * 0.47, 0.56, 0.04, 0.6);
+  s.solid(chimneyX, e, -az * 0.47, 0.83, top + 0.1, 0.9);
+  if (role === "house") return;
+  const reach = 1.85,
+    edge = az + reach,
+    shade = role === "forge";
+  s.box(
+    shade ? tiles : lime,
+    shade ? "#746c5a" : "#ad8b5b",
+    0,
+    2.7,
+    az + reach / 2,
+    w + 0.35,
+    0.14,
+    reach + 0.36,
+    0.17,
+  );
+  s.solid(0, 2.47, az + reach / 2, w + 0.35, 2.92, reach + 0.36);
+  for (const sign of [-1, 1]) {
+    s.box(wood, oak, sign * ax, 1.25, edge, 0.16, 2.5, 0.16);
+    s.solid(sign * ax, -0.3, edge, 0.16, 2.52, 0.16);
+    s.box(wood, oak, sign * (ax - 0.21), 2.23, edge, 0.1, 0.68, 0.13, 0, 0, -sign * 0.73);
+  }
+  s.box(wood, dark, 0, 2.47, edge, w + 0.2, 0.17, 0.19);
+  if (shade) {
+    s.box(stone, "#847b6c", ax * 0.55, 0.49, az + 0.93, 1.16, 0.97, 0.93);
+    s.box(lime, iron, ax * 0.55, 1.05, az + 0.93, 0.9, 0.21, 0.4);
+    s.solid(ax * 0.55, -0.15, az + 0.93, 1.16, 1.17, 0.93);
+  } else {
+    s.box(wood, "#957454", ax * 0.51, 0.44, edge - 0.3, 1.86, 0.88, 0.76);
+    s.solid(ax * 0.51, -0.15, edge - 0.3, 1.86, 0.88, 0.76);
+    for (const dx of [-0.49, 0.39]) s.box(wood, "#b49364", ax * 0.51 + dx, 1.0, edge - 0.3, 0.72, 0.24, 0.57);
+  }
+  barrel(s, -ax + 0.45, az + 0.86);
+}
+function keep(s: Site) {
+  for (const sign of [-1, 1]) {
+    s.box(stone, "#aaa396", sign * 5.29, 4.95, 0, 5.42, 10.4, 7);
+    s.solid(sign * 5.29, -2, 0, 5.42, 10.15, 7);
+  }
+  // Closed timber doors in a recessed gatehouse between two masonry wings.
+  s.box(wood, "#695343", 0, 2.5, 3.38, 5.18, 5.5, 0.27);
+  s.solid(0, -2, 3.54, 5.18, 5.5, 0.34);
+  s.box(stone, "#a69e91", 0, 6.72, 0, 5.22, 6.86, 6.64);
+  for (let i = 0; i < 13; i++) {
+    const a = ((i + 0.5) * Math.PI) / 13;
+    s.box(
+      stone,
+      i % 3 ? sill : ashlar,
+      2.27 * Math.cos(a),
+      2.87 + 2.27 * Math.sin(a),
+      3.57,
+      0.6,
+      0.57,
+      0.56,
+      0,
+      0,
+      a,
+    );
+  }
+  for (const sign of [-1, 1]) {
+    for (let i = 0; i < 5; i++) s.box(stone, sill, sign * 2.27, 0.1 + i * 0.59, 3.56, 0.59, 0.56, 0.55);
+    for (const h of [0.95, 2.19, 3.19]) s.box(lime, iron, sign * 1.02, h, 3.54, 1.73, 0.1, 0.065);
+  }
+  s.solid(0, 4.95, 0, 5.2, 10.15, 7);
+  s.box(stone, sill, 0, 9.65, 0, 16.24, 0.34, 7.3);
+  for (let x = -7; x < 8; x += 1.53) s.box(stone, "#aea696", x, 10.61, 3.1, 0.86, 1.04, 0.77);
+  for (const [x, z, d, top] of [
+    [-7, 2.9, 4.3, 12],
+    [7, 2.9, 4.4, 13],
+    [0, -1.67, 5.3, 16.1],
   ]) {
-    const y = height(x, z);
-    wall(x, z, 0.48, 0.48, y + 3.8);
-    a("box", stone, x, y + 0.24, z, 0.48, 0.62, 0.48);
-    a("pole", timber, x, y + 1.9, z, 0.16, 3.8, 0.16);
-    a("point", gold, x, y + 3.91, z, 0.29, 0.43, 0.29);
-    banner(x + Math.sign(x) * 0.51, y + 2.38, z, 0.86);
-  }
-  for (const [x, z] of [
-    [-10, 10],
-    [8, 13],
-    [-9, -13],
-    [9, -12],
-    [-9, 25],
-    [7, 27],
-  ]) {
-    wall(x, z, 5, 0.22, height(x, z) + 1);
-    for (let j = -2; j <= 2; j++) {
-      const px = x + j * 1.2,
-        y = height(px, z);
-      a("box", timber, px, y + 0.5, z, 0.16, 1.28, 0.2);
-      if (j < 2) for (const k of [0.35, 0.81]) a("box", "#986145", px + 0.6, y + k, z, 1.3, 0.14, 0.12);
+    // Reuse quarter shells in lifts so stone courses retain their size up the tower.
+    const lifts = Math.ceil((top + 1) / 3.5),
+      lift = (top + 1) / lifts;
+    for (let level = 0; level < lifts; level++)
+      for (let face = 0; face < 4; face++)
+        s.piece(
+          "quarter",
+          stone,
+          "#aaa393",
+          x,
+          -1 + (level + 0.5) * lift,
+          z,
+          d,
+          lift,
+          d,
+          0,
+          (face * Math.PI) / 2,
+        );
+    s.piece("drum", stone, sill, x, top - 0.07, z, d + 0.12, 0.14, d + 0.12);
+    s.piece("drum", stone, sill, x, top - 0.6, z, d + 0.45, 0.6, d + 0.45);
+    s.solid(x, -2, z, d, top + 0.6, d, true);
+    for (let k = 0; k < 12; k++) {
+      const a = (k * Math.PI) / 6,
+        dx = Math.sin(a),
+        dz = Math.cos(a);
+      s.box(stone, ashlar, x + dx * d * 0.44, top + 0.36, z + dz * d * 0.44, 0.65, 0.75, 0.55, 0, a);
+      if (k % 2 === 0)
+        s.box(lime, "#48483f", x + dx * d * 0.49, top - 2.14, z + dz * d * 0.49, 0.18, 0.94, 0.13, 0, a);
     }
   }
+  for (const sign of [-1, 1]) {
+    s.box(lime, "#854637", sign * 3.73, 6.62, 3.58, 0.9, 2.65, 0.07);
+    s.box(wood, oak, sign * 3.73, 7.98, 3.6, 1.18, 0.11, 0.13);
+  }
+}
+export function village(solids: Solid[]) {
+  const kit = stonework(solids);
+  const site = (x: number, z: number, turn = 0) => kit.site(x, height(x, z), z, turn);
+  cottage(site(-9, 3, 1), 5.4, 6.5, 3.47, 2.28, "#925f48", "#d7c6a3", "forge");
+  cottage(site(8, 6, -1), 4.7, 5.6, 3.25, 2.01, "#66717a", "#ddc9a6", "market");
+  cottage(site(-12, -7), 5.9, 5.2, 3.86, 2.48, "#726c68", "#c9b697", "house");
+  cottage(site(10, -6, 2), 5.1, 6.4, 4.25, 2.62, "#935e49", "#e0ccb2", "house");
+  cottage(site(27, 3, 1), 4.7, 6.1, 3.05, 2.11, "#756e58", "#c8bd9f", "house");
+  keep(kit.site(0, height(0, -29) - 0.15, -32));
+  const gate = site(-0.5, 13);
+  for (const sign of [-1, 1]) {
+    const x = sign * 3.1;
+    gate.box(stone, ashlar, x, 0.08, 0, 0.62, 1.22, 0.63);
+    gate.box(wood, oak, x, 1.89, 0, 0.34, 3.7, 0.37);
+    gate.solid(x, -0.72, 0, 0.62, 3.76, 0.63);
+    gate.box(wood, dark, sign * 2.61, 3.13, 0, 0.18, 1.47, 0.24, 0, 0, sign * 0.72);
+    gate.solid(sign * 2.72, 2.69, 0, 0.77, 3.6, 0.25);
+  }
+  gate.box(wood, oak, 0, 3.7, 0, 6.81, 0.31, 0.46);
+  gate.solid(0, 3.54, 0, 6.81, 3.86, 0.46);
+  for (const [x, z, n] of [
+    [-8, 12, 4],
+    [8, 12, 4],
+    [-10, -15, 3],
+    [-11, -21, 4],
+    [7, 27, 4],
+    [-9, 25, 4],
+  ]) {
+    for (let k = 0; k <= n; k++) {
+      const xx = x + (k - n / 2) * 1.26,
+        post = site(xx, z);
+      post.box(wood, oak, 0, 0.5, 0, 0.16, 1.28, 0.19);
+      post.solid(0, -0.14, 0, 0.16, 1.15, 0.19);
+      if (k === n) continue;
+      const next = height(xx + 1.26, z) - height(xx, z);
+      for (const h of [0.38, 0.82])
+        post.box(
+          wood,
+          "#95816a",
+          0.63,
+          h + next / 2,
+          0,
+          Math.hypot(1.27, next),
+          0.11,
+          0.12,
+          0,
+          0,
+          Math.atan2(next, 1.26),
+        );
+      post.solid(0.63, 0.24 + Math.min(0, next), 0, 1.26, 0.91 + Math.max(0, next), 0.13);
+    }
+  }
+  for (const x of [-9.8, -6.7]) {
+    const target = site(x, -18.6);
+    target.box(wood, dark, 0, 0.66, 0, 0.21, 1.65, 0.23);
+    target.piece("drum", wood, "#c1a46b", 0, 1.49, 0, 1.12, 0.24, 1.12, Math.PI / 2);
+    for (const [d, c, z] of [
+      [0.75, "#995e44", 0.13],
+      [0.51, "#cbb485", 0.15],
+      [0.23, "#804839", 0.17],
+    ] as const)
+      target.piece("drum", lime, c, 0, 1.49, z, d, 0.035, d, Math.PI / 2);
+    target.solid(0, -0.15, 0, 1.12, 2.06, 0.33);
+  }
+  return { group: kit.finish(), map: kit.map };
 }

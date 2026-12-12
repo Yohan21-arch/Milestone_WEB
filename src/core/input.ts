@@ -62,8 +62,9 @@ export function controls(canvas: HTMLCanvasElement) {
         else pause();
         return;
       }
+      if(e.code==="KeyM"&&!e.repeat&&!s.paused)useGame.setState({atlas:!s.atlas});
       if (!s.health || s.paused || e.metaKey || e.altKey) return;
-      if (!/^(Key[WASDHXFQE]|Space|Shift(Left|Right)|Control(Left|Right))$/.test(e.code)) return;
+      if (!/^(Key[WASDHXFQEC]|Space|Shift(Left|Right)|Control(Left|Right))$/.test(e.code)) return;
       e.preventDefault();
       if (e.repeat) return;
       keys.add(e.code);
@@ -110,6 +111,7 @@ export function controls(canvas: HTMLCanvasElement) {
         ...input,
         ...combat,
         block: keys.has("KeyF"),
+        walk: keys.has("KeyC"),
         right: Number(keys.has("KeyD")) - Number(keys.has("KeyA")),
         forward: Number(keys.has("KeyW")) - Number(keys.has("KeyS")),
         sprint: keys.has("ShiftLeft") || keys.has("ShiftRight"),

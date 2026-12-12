@@ -1,0 +1,1834 @@
+{
+  "asset_id": "modular-ancient-stone-ruins",
+  "version": "v001",
+  "axes": "X across, Y up, entrance travels along Z",
+  "gridMetres": 1,
+  "footprintPivot": "plan centre and bottom datum, except the corner at the elbow",
+  "modules": {
+    "intact_arch": {
+      "label": "Intact arch",
+      "snap": [
+        [
+          -2,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "nominalGridXZ": [
+        4,
+        1
+      ],
+      "clearance": {
+        "minimumTargetWidth": 2.06,
+        "minimumTargetHeight": 2.1,
+        "direction": "+Z/-Z"
+      },
+      "collision": [
+        {
+          "shape": "box",
+          "center": [
+            -1.51,
+            1.115,
+            0
+          ],
+          "halfExtents": [
+            0.43,
+            1.115,
+            0.416
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            1.51,
+            1.115,
+            0
+          ],
+          "halfExtents": [
+            0.43,
+            1.115,
+            0.416
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            -1.205,
+            2.652,
+            0
+          ],
+          "halfExtents": [
+            0.39,
+            0.43,
+            0.379
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            1.205,
+            2.652,
+            0
+          ],
+          "halfExtents": [
+            0.39,
+            0.43,
+            0.379
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            0,
+            3.525,
+            0
+          ],
+          "halfExtents": [
+            0.86,
+            0.279,
+            0.379
+          ]
+        }
+      ],
+      "lod": {
+        "high": {
+          "triangles": 2280,
+          "dimensionsBlenderXYZ": [
+            3.8395678997039795,
+            0.8463417291641235,
+            3.8969898223876953
+          ],
+          "vertices": 1232
+        },
+        "medium": {
+          "triangles": 712,
+          "dimensionsBlenderXYZ": [
+            3.856287717819214,
+            0.8398052453994751,
+            3.848076581954956
+          ],
+          "vertices": 440
+        },
+        "low": {
+          "triangles": 488,
+          "dimensionsBlenderXYZ": [
+            3.855983257293701,
+            0.8399535417556763,
+            3.893354654312134
+          ],
+          "vertices": 304
+        }
+      }
+    },
+    "broken_arch": {
+      "label": "Broken arch",
+      "snap": [
+        [
+          -2,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "nominalGridXZ": [
+        4,
+        1
+      ],
+      "collision": [
+        {
+          "shape": "box",
+          "center": [
+            -1.51,
+            1.115,
+            0
+          ],
+          "halfExtents": [
+            0.43,
+            1.115,
+            0.416
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            1.51,
+            0.675,
+            0
+          ],
+          "halfExtents": [
+            0.43,
+            0.675,
+            0.415
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            -1.34,
+            2.39,
+            0
+          ],
+          "halfExtents": [
+            0.36,
+            0.34,
+            0.36
+          ]
+        }
+      ],
+      "lod": {
+        "high": {
+          "triangles": 1316,
+          "dimensionsBlenderXYZ": [
+            3.8436732292175293,
+            1.2188782691955566,
+            3.598731517791748
+          ],
+          "vertices": 708
+        },
+        "medium": {
+          "triangles": 356,
+          "dimensionsBlenderXYZ": [
+            3.8588900566101074,
+            1.1290305852890015,
+            3.799165725708008
+          ],
+          "vertices": 228
+        },
+        "low": {
+          "triangles": 228,
+          "dimensionsBlenderXYZ": [
+            3.8526973724365234,
+            0.9608297348022461,
+            3.7270562648773193
+          ],
+          "vertices": 148
+        }
+      }
+    },
+    "ruined_wall": {
+      "label": "Straight ruined wall",
+      "snap": [
+        [
+          -2,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "nominalGridXZ": [
+        4,
+        1
+      ],
+      "collision": [
+        {
+          "shape": "box",
+          "center": [
+            -1.32,
+            0.68,
+            0
+          ],
+          "halfExtents": [
+            0.68,
+            0.68,
+            0.325
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            0,
+            0.79,
+            0
+          ],
+          "halfExtents": [
+            0.68,
+            0.79,
+            0.325
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            1.33,
+            0.39,
+            0
+          ],
+          "halfExtents": [
+            0.67,
+            0.39,
+            0.325
+          ]
+        }
+      ],
+      "lod": {
+        "high": {
+          "triangles": 2072,
+          "dimensionsBlenderXYZ": [
+            4.01279354095459,
+            0.9243707656860352,
+            1.9286309480667114
+          ],
+          "vertices": 1116
+        },
+        "medium": {
+          "triangles": 440,
+          "dimensionsBlenderXYZ": [
+            3.9748592376708984,
+            0.7008734941482544,
+            1.7224146127700806
+          ],
+          "vertices": 272
+        },
+        "low": {
+          "triangles": 228,
+          "dimensionsBlenderXYZ": [
+            3.974923610687256,
+            0.7005480527877808,
+            1.810288429260254
+          ],
+          "vertices": 152
+        }
+      }
+    },
+    "wall_corner": {
+      "label": "Wall corner",
+      "snap": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -2
+        ]
+      ],
+      "nominalGridXZ": [
+        2,
+        2
+      ],
+      "collision": [
+        {
+          "shape": "box",
+          "center": [
+            0.827,
+            0.56,
+            0
+          ],
+          "halfExtents": [
+            1.167,
+            0.56,
+            0.33
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            0,
+            0.51,
+            -1.158
+          ],
+          "halfExtents": [
+            0.33,
+            0.51,
+            0.842
+          ]
+        }
+      ],
+      "lod": {
+        "high": {
+          "triangles": 2192,
+          "dimensionsBlenderXYZ": [
+            2.5267856121063232,
+            2.5339393615722656,
+            1.7143701314926147
+          ],
+          "vertices": 1180
+        },
+        "medium": {
+          "triangles": 496,
+          "dimensionsBlenderXYZ": [
+            2.3397951126098633,
+            2.3408071994781494,
+            1.7139617204666138
+          ],
+          "vertices": 304
+        },
+        "low": {
+          "triangles": 228,
+          "dimensionsBlenderXYZ": [
+            2.3370227813720703,
+            2.340406894683838,
+            1.7791427373886108
+          ],
+          "vertices": 152
+        }
+      }
+    },
+    "tall_pillar": {
+      "label": "Tall pillar",
+      "snap": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3.43,
+          0
+        ]
+      ],
+      "nominalGridXZ": [
+        1,
+        1
+      ],
+      "collision": [
+        {
+          "shape": "box",
+          "center": [
+            0,
+            0.229,
+            0
+          ],
+          "halfExtents": [
+            0.55,
+            0.229,
+            0.55
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            0,
+            1.941,
+            0
+          ],
+          "halfExtents": [
+            0.408,
+            1.487,
+            0.408
+          ]
+        }
+      ],
+      "lod": {
+        "high": {
+          "triangles": 732,
+          "dimensionsBlenderXYZ": [
+            1.1162689924240112,
+            1.1106712818145752,
+            3.43463134765625
+          ],
+          "vertices": 392
+        },
+        "medium": {
+          "triangles": 176,
+          "dimensionsBlenderXYZ": [
+            1.1278400421142578,
+            1.132707118988037,
+            3.4383177757263184
+          ],
+          "vertices": 112
+        },
+        "low": {
+          "triangles": 108,
+          "dimensionsBlenderXYZ": [
+            1.1068339347839355,
+            1.0940558910369873,
+            3.4285507202148438
+          ],
+          "vertices": 72
+        }
+      }
+    },
+    "broken_pillar": {
+      "label": "Broken pillar",
+      "snap": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "nominalGridXZ": [
+        1,
+        1
+      ],
+      "collision": [
+        {
+          "shape": "box",
+          "center": [
+            0,
+            0.222,
+            0
+          ],
+          "halfExtents": [
+            0.55,
+            0.222,
+            0.55
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            0,
+            0.961,
+            0
+          ],
+          "halfExtents": [
+            0.404,
+            0.518,
+            0.404
+          ]
+        }
+      ],
+      "lod": {
+        "high": {
+          "triangles": 476,
+          "dimensionsBlenderXYZ": [
+            1.1264311075210571,
+            1.1260972023010254,
+            1.540024995803833
+          ],
+          "vertices": 256
+        },
+        "medium": {
+          "triangles": 156,
+          "dimensionsBlenderXYZ": [
+            1.1299879550933838,
+            1.1258817911148071,
+            1.5388948917388916
+          ],
+          "vertices": 96
+        },
+        "low": {
+          "triangles": 60,
+          "dimensionsBlenderXYZ": [
+            1.1136820316314697,
+            1.1100647449493408,
+            1.4761362075805664
+          ],
+          "vertices": 40
+        }
+      }
+    },
+    "stone_steps": {
+      "label": "Stone steps",
+      "snap": [
+        [
+          0,
+          0,
+          1.5
+        ],
+        [
+          0,
+          0.84,
+          -1.5
+        ]
+      ],
+      "nominalGridXZ": [
+        2,
+        3
+      ],
+      "treads": {
+        "count": 6,
+        "run": 0.5,
+        "rise": 0.14,
+        "width": 2,
+        "totalRise": 0.84,
+        "tolerance": 0.012
+      },
+      "collision": [
+        {
+          "shape": "walkable_ramp_surface",
+          "vertices": [
+            [
+              -1,
+              0,
+              1.5
+            ],
+            [
+              1,
+              0,
+              1.5
+            ],
+            [
+              1,
+              0.84,
+              -1.5
+            ],
+            [
+              -1,
+              0.84,
+              -1.5
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            0,
+            0.12,
+            -0.79
+          ],
+          "halfExtents": [
+            0.985,
+            0.12,
+            0.71
+          ]
+        }
+      ],
+      "lod": {
+        "high": {
+          "triangles": 1668,
+          "dimensionsBlenderXYZ": [
+            2.0389373302459717,
+            3.0066165924072266,
+            0.8455520272254944
+          ],
+          "vertices": 900
+        },
+        "medium": {
+          "triangles": 416,
+          "dimensionsBlenderXYZ": [
+            1.9834611415863037,
+            3.005000114440918,
+            0.8415388464927673
+          ],
+          "vertices": 256
+        },
+        "low": {
+          "triangles": 216,
+          "dimensionsBlenderXYZ": [
+            1.9844725131988525,
+            3.005000114440918,
+            0.8410179018974304
+          ],
+          "vertices": 144
+        }
+      }
+    },
+    "rubble_cluster": {
+      "label": "Rubble cluster",
+      "snap": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "nominalGridXZ": [
+        2,
+        2
+      ],
+      "collision": [
+        {
+          "shape": "box",
+          "center": [
+            -0.16,
+            0.205,
+            -0.12
+          ],
+          "halfExtents": [
+            0.444,
+            0.205,
+            0.343
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            0.28,
+            0.131,
+            0.18
+          ],
+          "halfExtents": [
+            0.276,
+            0.131,
+            0.25
+          ]
+        }
+      ],
+      "lod": {
+        "high": {
+          "triangles": 780,
+          "dimensionsBlenderXYZ": [
+            1.7015501260757446,
+            1.407419204711914,
+            0.5144950747489929
+          ],
+          "vertices": 420
+        },
+        "medium": {
+          "triangles": 240,
+          "dimensionsBlenderXYZ": [
+            1.560387372970581,
+            1.4190795421600342,
+            0.5150268077850342
+          ],
+          "vertices": 144
+        },
+        "low": {
+          "triangles": 84,
+          "dimensionsBlenderXYZ": [
+            1.3668010234832764,
+            1.1580793857574463,
+            0.5154942870140076
+          ],
+          "vertices": 56
+        }
+      }
+    },
+    "stone_floor": {
+      "label": "Stone floor",
+      "snap": [
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "nominalGridXZ": [
+        2,
+        2
+      ],
+      "collision": [
+        {
+          "shape": "box",
+          "center": [
+            0,
+            0.06,
+            0
+          ],
+          "halfExtents": [
+            1,
+            0.06,
+            1
+          ]
+        }
+      ],
+      "lod": {
+        "high": {
+          "triangles": 732,
+          "dimensionsBlenderXYZ": [
+            2.0,
+            2.0,
+            0.12462013214826584
+          ],
+          "vertices": 392
+        },
+        "medium": {
+          "triangles": 160,
+          "dimensionsBlenderXYZ": [
+            2.0,
+            2.0,
+            0.12261481583118439
+          ],
+          "vertices": 96
+        },
+        "low": {
+          "triangles": 60,
+          "dimensionsBlenderXYZ": [
+            2.0,
+            2.0,
+            0.12245630472898483
+          ],
+          "vertices": 40
+        }
+      }
+    }
+  },
+  "instances": [
+    {
+      "id": "entrance",
+      "module": "intact_arch",
+      "positionThree": [
+        0,
+        0,
+        6
+      ],
+      "yawDegrees": 0,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        0,
+        -6,
+        0
+      ],
+      "rotationBlenderDegrees": 0
+    },
+    {
+      "id": "ruined_wall_2",
+      "module": "ruined_wall",
+      "positionThree": [
+        -4,
+        0,
+        6
+      ],
+      "yawDegrees": 0,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        -4,
+        -6,
+        0
+      ],
+      "rotationBlenderDegrees": 0
+    },
+    {
+      "id": "ruined_wall_3",
+      "module": "ruined_wall",
+      "positionThree": [
+        -6,
+        0,
+        3
+      ],
+      "yawDegrees": 90,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        -6,
+        -3,
+        0
+      ],
+      "rotationBlenderDegrees": 90
+    },
+    {
+      "id": "ruined_wall_4",
+      "module": "ruined_wall",
+      "positionThree": [
+        -6,
+        0,
+        -1
+      ],
+      "yawDegrees": -90,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        -6,
+        1,
+        0
+      ],
+      "rotationBlenderDegrees": -90
+    },
+    {
+      "id": "ruined_wall_5",
+      "module": "ruined_wall",
+      "positionThree": [
+        4,
+        0,
+        6
+      ],
+      "yawDegrees": 180,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        4,
+        -6,
+        0
+      ],
+      "rotationBlenderDegrees": 180
+    },
+    {
+      "id": "ruined_wall_6",
+      "module": "ruined_wall",
+      "positionThree": [
+        6,
+        0,
+        3
+      ],
+      "yawDegrees": -90,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        6,
+        -3,
+        0
+      ],
+      "rotationBlenderDegrees": -90
+    },
+    {
+      "id": "ruined_wall_7",
+      "module": "ruined_wall",
+      "positionThree": [
+        6,
+        0,
+        -1
+      ],
+      "yawDegrees": 90,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        6,
+        1,
+        0
+      ],
+      "rotationBlenderDegrees": 90
+    },
+    {
+      "id": "wall_corner_8",
+      "module": "wall_corner",
+      "positionThree": [
+        -6,
+        0,
+        -6
+      ],
+      "yawDegrees": -90,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        -6,
+        6,
+        0
+      ],
+      "rotationBlenderDegrees": -90
+    },
+    {
+      "id": "wall_corner_9",
+      "module": "wall_corner",
+      "positionThree": [
+        6,
+        0,
+        -6
+      ],
+      "yawDegrees": 180,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        6,
+        6,
+        0
+      ],
+      "rotationBlenderDegrees": 180
+    },
+    {
+      "id": "broken_arch_10",
+      "module": "broken_arch",
+      "positionThree": [
+        -2,
+        0,
+        -6
+      ],
+      "yawDegrees": 180,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        -2,
+        6,
+        0
+      ],
+      "rotationBlenderDegrees": 180
+    },
+    {
+      "id": "ruined_wall_11",
+      "module": "ruined_wall",
+      "positionThree": [
+        2,
+        0,
+        -6
+      ],
+      "yawDegrees": 0,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        2,
+        6,
+        0
+      ],
+      "rotationBlenderDegrees": 0
+    },
+    {
+      "id": "tall_pillar_12",
+      "module": "tall_pillar",
+      "positionThree": [
+        -3,
+        0,
+        1
+      ],
+      "yawDegrees": 18,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        -3,
+        -1,
+        0
+      ],
+      "rotationBlenderDegrees": 18
+    },
+    {
+      "id": "tall_pillar_13",
+      "module": "tall_pillar",
+      "positionThree": [
+        3,
+        0,
+        -3
+      ],
+      "yawDegrees": -12,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        3,
+        3,
+        0
+      ],
+      "rotationBlenderDegrees": -12
+    },
+    {
+      "id": "broken_pillar_14",
+      "module": "broken_pillar",
+      "positionThree": [
+        3,
+        0,
+        1
+      ],
+      "yawDegrees": 63,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        3,
+        -1,
+        0
+      ],
+      "rotationBlenderDegrees": 63
+    },
+    {
+      "id": "broken_pillar_15",
+      "module": "broken_pillar",
+      "positionThree": [
+        -3,
+        0,
+        -3
+      ],
+      "yawDegrees": 104,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        -3,
+        3,
+        0
+      ],
+      "rotationBlenderDegrees": 104
+    },
+    {
+      "id": "broken_pillar_16",
+      "module": "broken_pillar",
+      "positionThree": [
+        1,
+        0.84,
+        -5
+      ],
+      "yawDegrees": 12,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        1,
+        5,
+        0.84
+      ],
+      "rotationBlenderDegrees": 12
+    },
+    {
+      "id": "dais_steps",
+      "module": "stone_steps",
+      "positionThree": [
+        0,
+        0,
+        -2
+      ],
+      "yawDegrees": 0,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        0,
+        2,
+        0
+      ],
+      "rotationBlenderDegrees": 0
+    },
+    {
+      "id": "stone_floor_18",
+      "module": "stone_floor",
+      "positionThree": [
+        -2,
+        -0.12,
+        4
+      ],
+      "yawDegrees": 270,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        -2,
+        -4,
+        -0.12
+      ],
+      "rotationBlenderDegrees": 270
+    },
+    {
+      "id": "stone_floor_19",
+      "module": "stone_floor",
+      "positionThree": [
+        0,
+        -0.12,
+        4
+      ],
+      "yawDegrees": 180,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        0,
+        -4,
+        -0.12
+      ],
+      "rotationBlenderDegrees": 180
+    },
+    {
+      "id": "stone_floor_20",
+      "module": "stone_floor",
+      "positionThree": [
+        2,
+        -0.12,
+        4
+      ],
+      "yawDegrees": 90,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        2,
+        -4,
+        -0.12
+      ],
+      "rotationBlenderDegrees": 90
+    },
+    {
+      "id": "stone_floor_21",
+      "module": "stone_floor",
+      "positionThree": [
+        4,
+        -0.12,
+        4
+      ],
+      "yawDegrees": 0,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        4,
+        -4,
+        -0.12
+      ],
+      "rotationBlenderDegrees": 0
+    },
+    {
+      "id": "stone_floor_22",
+      "module": "stone_floor",
+      "positionThree": [
+        -4,
+        -0.12,
+        2
+      ],
+      "yawDegrees": 270,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        -4,
+        -2,
+        -0.12
+      ],
+      "rotationBlenderDegrees": 270
+    },
+    {
+      "id": "stone_floor_23",
+      "module": "stone_floor",
+      "positionThree": [
+        -2,
+        -0.12,
+        2
+      ],
+      "yawDegrees": 180,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        -2,
+        -2,
+        -0.12
+      ],
+      "rotationBlenderDegrees": 180
+    },
+    {
+      "id": "stone_floor_24",
+      "module": "stone_floor",
+      "positionThree": [
+        0,
+        -0.12,
+        2
+      ],
+      "yawDegrees": 90,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        0,
+        -2,
+        -0.12
+      ],
+      "rotationBlenderDegrees": 90
+    },
+    {
+      "id": "stone_floor_25",
+      "module": "stone_floor",
+      "positionThree": [
+        2,
+        -0.12,
+        2
+      ],
+      "yawDegrees": 0,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        2,
+        -2,
+        -0.12
+      ],
+      "rotationBlenderDegrees": 0
+    },
+    {
+      "id": "stone_floor_26",
+      "module": "stone_floor",
+      "positionThree": [
+        4,
+        -0.12,
+        2
+      ],
+      "yawDegrees": 270,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        4,
+        -2,
+        -0.12
+      ],
+      "rotationBlenderDegrees": 270
+    },
+    {
+      "id": "stone_floor_27",
+      "module": "stone_floor",
+      "positionThree": [
+        -4,
+        -0.12,
+        0
+      ],
+      "yawDegrees": 180,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        -4,
+        0,
+        -0.12
+      ],
+      "rotationBlenderDegrees": 180
+    },
+    {
+      "id": "stone_floor_28",
+      "module": "stone_floor",
+      "positionThree": [
+        -2,
+        -0.12,
+        0
+      ],
+      "yawDegrees": 90,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        -2,
+        0,
+        -0.12
+      ],
+      "rotationBlenderDegrees": 90
+    },
+    {
+      "id": "stone_floor_29",
+      "module": "stone_floor",
+      "positionThree": [
+        0,
+        -0.12,
+        0
+      ],
+      "yawDegrees": 0,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        0,
+        0,
+        -0.12
+      ],
+      "rotationBlenderDegrees": 0
+    },
+    {
+      "id": "stone_floor_30",
+      "module": "stone_floor",
+      "positionThree": [
+        2,
+        -0.12,
+        0
+      ],
+      "yawDegrees": 270,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        2,
+        0,
+        -0.12
+      ],
+      "rotationBlenderDegrees": 270
+    },
+    {
+      "id": "stone_floor_31",
+      "module": "stone_floor",
+      "positionThree": [
+        4,
+        -0.12,
+        0
+      ],
+      "yawDegrees": 180,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        4,
+        0,
+        -0.12
+      ],
+      "rotationBlenderDegrees": 180
+    },
+    {
+      "id": "stone_floor_32",
+      "module": "stone_floor",
+      "positionThree": [
+        -4,
+        -0.12,
+        -2
+      ],
+      "yawDegrees": 90,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        -4,
+        2,
+        -0.12
+      ],
+      "rotationBlenderDegrees": 90
+    },
+    {
+      "id": "stone_floor_33",
+      "module": "stone_floor",
+      "positionThree": [
+        -2,
+        -0.12,
+        -2
+      ],
+      "yawDegrees": 0,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        -2,
+        2,
+        -0.12
+      ],
+      "rotationBlenderDegrees": 0
+    },
+    {
+      "id": "stone_floor_34",
+      "module": "stone_floor",
+      "positionThree": [
+        0,
+        -0.12,
+        -2
+      ],
+      "yawDegrees": 270,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        0,
+        2,
+        -0.12
+      ],
+      "rotationBlenderDegrees": 270
+    },
+    {
+      "id": "stone_floor_35",
+      "module": "stone_floor",
+      "positionThree": [
+        2,
+        -0.12,
+        -2
+      ],
+      "yawDegrees": 180,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        2,
+        2,
+        -0.12
+      ],
+      "rotationBlenderDegrees": 180
+    },
+    {
+      "id": "stone_floor_36",
+      "module": "stone_floor",
+      "positionThree": [
+        4,
+        -0.12,
+        -2
+      ],
+      "yawDegrees": 90,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        4,
+        2,
+        -0.12
+      ],
+      "rotationBlenderDegrees": 90
+    },
+    {
+      "id": "stone_floor_37",
+      "module": "stone_floor",
+      "positionThree": [
+        -2,
+        -0.12,
+        -4
+      ],
+      "yawDegrees": 270,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        -2,
+        4,
+        -0.12
+      ],
+      "rotationBlenderDegrees": 270
+    },
+    {
+      "id": "stone_floor_38",
+      "module": "stone_floor",
+      "positionThree": [
+        0,
+        -0.12,
+        -4
+      ],
+      "yawDegrees": 180,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        0,
+        4,
+        -0.12
+      ],
+      "rotationBlenderDegrees": 180
+    },
+    {
+      "id": "stone_floor_39",
+      "module": "stone_floor",
+      "positionThree": [
+        2,
+        -0.12,
+        -4
+      ],
+      "yawDegrees": 90,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        2,
+        4,
+        -0.12
+      ],
+      "rotationBlenderDegrees": 90
+    },
+    {
+      "id": "dais_-1",
+      "module": "stone_floor",
+      "positionThree": [
+        -1,
+        0,
+        -4.5
+      ],
+      "yawDegrees": 0,
+      "scaleThree": [
+        1,
+        7,
+        1
+      ],
+      "positionBlender": [
+        -1,
+        4.5,
+        0
+      ],
+      "rotationBlenderDegrees": 0
+    },
+    {
+      "id": "dais_1",
+      "module": "stone_floor",
+      "positionThree": [
+        1,
+        0,
+        -4.5
+      ],
+      "yawDegrees": 90,
+      "scaleThree": [
+        1,
+        7,
+        1
+      ],
+      "positionBlender": [
+        1,
+        4.5,
+        0
+      ],
+      "rotationBlenderDegrees": 90
+    },
+    {
+      "id": "rubble_cluster_42",
+      "module": "rubble_cluster",
+      "positionThree": [
+        -4.5,
+        0,
+        4.9
+      ],
+      "yawDegrees": 9,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        -4.5,
+        -4.9,
+        0
+      ],
+      "rotationBlenderDegrees": 9
+    },
+    {
+      "id": "rubble_cluster_43",
+      "module": "rubble_cluster",
+      "positionThree": [
+        4.55,
+        0,
+        3.5
+      ],
+      "yawDegrees": 38,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        4.55,
+        -3.5,
+        0
+      ],
+      "rotationBlenderDegrees": 38
+    },
+    {
+      "id": "rubble_cluster_44",
+      "module": "rubble_cluster",
+      "positionThree": [
+        -5.1,
+        0,
+        -2.7
+      ],
+      "yawDegrees": -23,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        -5.1,
+        2.7,
+        0
+      ],
+      "rotationBlenderDegrees": -23
+    },
+    {
+      "id": "rubble_cluster_45",
+      "module": "rubble_cluster",
+      "positionThree": [
+        5.0,
+        0,
+        -0.7
+      ],
+      "yawDegrees": 57,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        5.0,
+        0.7,
+        0
+      ],
+      "rotationBlenderDegrees": 57
+    },
+    {
+      "id": "rubble_cluster_46",
+      "module": "rubble_cluster",
+      "positionThree": [
+        -3.25,
+        0,
+        -4.6
+      ],
+      "yawDegrees": 81,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        -3.25,
+        4.6,
+        0
+      ],
+      "rotationBlenderDegrees": 81
+    },
+    {
+      "id": "rubble_cluster_47",
+      "module": "rubble_cluster",
+      "positionThree": [
+        4.7,
+        0,
+        -4.15
+      ],
+      "yawDegrees": 155,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        4.7,
+        4.15,
+        0
+      ],
+      "rotationBlenderDegrees": 155
+    },
+    {
+      "id": "rubble_cluster_48",
+      "module": "rubble_cluster",
+      "positionThree": [
+        -2.3,
+        0,
+        1.9
+      ],
+      "yawDegrees": 194,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        -2.3,
+        -1.9,
+        0
+      ],
+      "rotationBlenderDegrees": 194
+    },
+    {
+      "id": "rubble_cluster_49",
+      "module": "rubble_cluster",
+      "positionThree": [
+        2.12,
+        0,
+        -1.8
+      ],
+      "yawDegrees": 43,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        2.12,
+        1.8,
+        0
+      ],
+      "rotationBlenderDegrees": 43
+    },
+    {
+      "id": "rubble_cluster_50",
+      "module": "rubble_cluster",
+      "positionThree": [
+        -5.2,
+        0,
+        -5.2
+      ],
+      "yawDegrees": 67,
+      "scaleThree": [
+        1,
+        1,
+        1
+      ],
+      "positionBlender": [
+        -5.2,
+        5.2,
+        0
+      ],
+      "rotationBlenderDegrees": 67
+    }
+  ]
+}

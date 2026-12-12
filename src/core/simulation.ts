@@ -1,5 +1,5 @@
 import R from "@dimforge/rapier3d-compat";
-import { height, terrain, type Solid } from "../world/land.ts";
+import { height, field, type Solid } from "../world/land.ts";
 export const DT = 1 / 60;
 export const center = 0.9;
 export type Action = {
@@ -7,21 +7,44 @@ export type Action = {
   forward: number;
   right: number;
   sprint: boolean;
+  walk?: boolean;
   jump: boolean;
   dodge: boolean;
 };
 export function simulate(solids: Solid[]) {
   const world = new R.World({ x: 0, y: -22, z: 0 });
   world.timestep = DT;
-  const land = terrain();
-  world.createCollider(
-    R.ColliderDesc.trimesh(land.positions, land.indices, R.TriMeshFlags.FIX_INTERNAL_EDGES),
-  );
-  for (const { x, y, z, w, h, d, round } of solids) {
+  world.createCollider(R.ColliderDesc.heightfield(512,512,field,{x:512,y:1,z:512},R.HeightFieldFlags.FIX_INTERNAL_EDGES));
+
+  // Only local proxies enter Rapier. Keep every collider descriptor and the full ground.
+  // Expand by each footprint's radius so rail ends and the four perimeter faces are never missed.
+  const cells=new Map<number,{x:number,z:number,r:number,items:Solid[],live:R.Collider[]}>()
+  for(const s of solids){
+    const a=Math.floor(s.x/24),b=Math.floor(s.z/24),k=a+b*64
+    if(!cells.has(k))cells.set(k,{x:24*a+12,z:24*b+12,r:0,items:[],live:[]})
+    const bin=cells.get(k)!
+    bin.items.push(s)
+    bin.r=Math.max(bin.r,Math.hypot(s.x-bin.x,s.z-bin.z)+Math.hypot(s.w,s.d)/2)
+  }
+  let cx=Infinity,cz=Infinity
+  function focus(x:number,z:number){
+    if((cx-x)**2+(cz-z)**2<12**2)return
+    cx=x;cz=z
+    for(const bin of cells.values()){
+      const d=Math.hypot(x-bin.x,z-bin.z)-bin.r
+      if(d<=28&&!bin.live.length)for(const s of bin.items)bin.live.push(add(s))
+      if(d>37&&bin.live.length){for(const c of bin.live)world.removeCollider(c,false);bin.live.length=0}
+    }
+  }
+  function add(solid:Solid){
+    const {x,y,z,w,h,d,round}=solid;
+    if(solid.vertices && solid.triangles){return world.createCollider(R.ColliderDesc.trimesh(new Float32Array(solid.vertices.flat()),new Uint32Array(solid.triangles.flat())).setTranslation(x,y,z));}
+    if(solid.capsule){return world.createCollider(R.ColliderDesc.capsule(1.83,.42).setRotation({x:0,y:0,z:Math.SQRT1_2,w:Math.SQRT1_2}).setTranslation(x,y,z));}
     const desc = round ? R.ColliderDesc.cylinder(h / 2, w / 2) : R.ColliderDesc.cuboid(w / 2, h / 2, d / 2);
-    world.createCollider(desc.setTranslation(x, y, z));
+    return world.createCollider(desc.setRotation({x:0,y:Math.sin((solid.yaw??0)/2),z:0,w:Math.cos((solid.yaw??0)/2)}).setTranslation(x, y, z));
   }
   const spawn = { x: 0, y: height(0, 24) + center + 0.06, z: 24 };
+  focus(spawn.x,spawn.z);
   const body = world.createRigidBody(
     R.RigidBodyDesc.kinematicPositionBased().setTranslation(spawn.x, spawn.y, spawn.z),
   );
@@ -48,12 +71,13 @@ export function simulate(solids: Solid[]) {
   const lens = new R.Ball(0.18);
   world.step();
   function reset() {
-    Object.assign(p, initial);
+    focus(spawn.x,spawn.z);Object.assign(p, initial);
     body.setTranslation(spawn, true);
     body.setNextKinematicTranslation(spawn);
     world.step();
   }
   function tick(a: Action, drive = 0) {
+    focus(p.pos.x,p.pos.z);
     const size = Math.hypot(a.forward, a.right);
     const angle = size ? a.yaw + Math.atan2(-a.right, a.forward) : p.facing;
     p.cooldown = Math.max(0, p.cooldown - 1);
@@ -82,7 +106,7 @@ export function simulate(solids: Solid[]) {
       p.vz = -Math.cos(p.facing) * speed;
       p.roll--;
     } else {
-      const speed = size ? (sprint ? 7 : 3.6) : 0;
+      const speed = size ? (sprint ? 7 : a.walk ? 1.2 : 3.6) : 0;
       const gain = 1 - Math.exp(-DT * (p.ground ? 14 : 5));
       p.vx += (-Math.sin(angle) * speed - p.vx) * gain;
       p.vz += (-Math.cos(angle) * speed - p.vz) * gain;
@@ -113,6 +137,7 @@ export function simulate(solids: Solid[]) {
     p,
     tick,
     reset,
+    place(x:number,z:number){focus(x,z);const at={x,z,y:height(x,z)+center+.04};Object.assign(p,{pos:at,prev:at,ground:false,vy:0,vx:0,vz:0});body.setTranslation(at,true);body.setNextKinematicTranslation(at);world.step()},
     dispose: () => world.free(),
     clearance(origin: R.Vector, dir: R.Vector, length: number) {
       const hit = world.castShape(

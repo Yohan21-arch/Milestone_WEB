@@ -1,6 +1,12 @@
 # Alderfall Valley
 
-Alderfall Valley is a solo third-person browser adaptation of the [fantasy RPG design](GAME_DESIGN.md). In B1-B, leave the southern rise diagonally forward and right toward the eastern trail. Draw with X and face the Forest Wolf. Click once to capture the mouse, then click to strike. F guards, Ctrl rolls, Q interrupts the wolf's crouch and E closes distance. Retry after defeat or restart from Settings. The existing village and keep remain open for exploration.
+Alderfall Valley is a solo third-person browser adaptation of the [fantasy RPG design](GAME_DESIGN.md). The accepted 500 m valley has 13 locations and four wolf encounters. M opens the map. Hold C to walk. Draw with X and face the Forest Wolf. Click once to capture the mouse, then click to strike. F guards, Ctrl rolls, Q interrupts the wolf's crouch and E closes distance. Retry after defeat or restart from Settings. The existing village and keep remain open for exploration.
+
+## Integration status
+
+Experiment 012 received 8/10 in all eight personal playtest categories. Branch acceptance is pending. The integrated session retains fixed-step Rapier, preset controls, retry and WebGL fallback. The B1-B documents describe the previous build at cef7921. Missing required game assets show a loading error. Roll back the whole session together with its models and timing data.
+
+Run npm test for simulation and world checks. Known issues include stair sliding, occasional cape and hand clipping, large initial downloads and inconsistent Edge pacing. See [asset terms](docs/ASSET_LICENSES.md).
 
 ## Run locally
 

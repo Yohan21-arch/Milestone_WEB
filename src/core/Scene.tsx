@@ -1,12 +1,15 @@
+import {wolves} from '../world/region.js';
 import { useEffect, useRef } from "react";
 import { type RootState, useThree, useFrame } from "@react-three/fiber";
 import * as T from "three";
 import { valley } from "../world/valley";
-import { dispose } from "../world/batch";
-import { height } from "../world/land";
+import { supportField } from "../player/grounding.js";
+import { impactFeedback } from "../combat/feedback";
 import { encounter } from "../combat/encounter";
-import { wolfModel } from "../combat/wolfModel";
-import { character } from "../player/character";
+import {labHero as character,labWolf as wolfModel} from "../player/labActors.js";
+
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
+
 import { follow } from "../player/camera";
 import { controls } from "./input";
 import { simulate, center, DT } from "./simulation";
@@ -15,12 +18,18 @@ import { useGame, presets, type Quality } from "./state";
 function session({ scene, camera, gl }: RootState) {
   const env = valley(),
     sim = simulate(env.solids),
-    hero = character();
+    height = supportField(env.solids),
+    hero = character(height);
+  gl.initTexture(env.land.map);
   const fight = encounter(sim, env.solids),
     wolf = wolfModel();
+  for(const [x,z] of wolves)fight.addEnemy(x,z);
+  const impacts = impactFeedback(scene,gl.domElement,camera);
+  let warm=false;
   const stop = useGame.subscribe((s, prev) => {
     if (s.paused && !prev.paused) fight.clear();
   });
+  const envgen=new T.PMREMGenerator(gl), room=new RoomEnvironment(), envTex=envgen.fromScene(room,.08);scene.environment=envTex.texture;scene.environmentIntensity=.48;room.dispose();envgen.dispose();
   const actions = controls(gl.domElement),
     orbit = follow(sim, camera);
   const sun = new T.DirectionalLight("#ffe0ae", 2.28);
@@ -31,6 +40,7 @@ function session({ scene, camera, gl }: RootState) {
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.028;
   sun.shadow.autoUpdate = false;
+  sun.shadow.camera.layers.enable(1);sun.layers.enable(1);
   const shade = new T.Mesh(
     new T.CircleGeometry(0.54, 20),
     new T.MeshBasicMaterial({ color: 0x341d28, transparent: true, depthWrite: false }),
@@ -41,7 +51,8 @@ function session({ scene, camera, gl }: RootState) {
   env.group.name = "Valley";
   sun.name = "Sun";
   shade.name = "GroundShadow";
-  scene.add(env.group, hero.root, sun, fill, shade, wolf.root);
+  scene.add(env.group, hero.root, sun,sun.target, fill, shade, wolf.root);
+
   let quality: Quality | undefined;
   let revision = -1,
     balance = 0,
@@ -52,11 +63,11 @@ function session({ scene, camera, gl }: RootState) {
       p = sim.p;
     if (quality !== s.quality) {
       quality = s.quality;
-      const { map, detail, far } = presets[quality];
+      const { map, far } = presets[quality];
       camera.far = far;
       camera.updateProjectionMatrix();
       scene.fog = new T.FogExp2("#ced8db", quality === "Low" ? 0.012 : 0.0105);
-      for (const o of env.group.children) o.visible = (o.userData.detail ?? 0) <= detail;
+
       sun.shadow.map?.dispose();
       sun.shadow.map = null;
       sun.shadow.mapSize.set(map, map);
@@ -85,7 +96,8 @@ function session({ scene, camera, gl }: RootState) {
     pos.y -= center;
     const { c, w } = fight;
     hero.pose(p, dt, alpha, c);
-    wolf.pose(w, dt);
+    impacts.step(c,dt);
+    wolf.root.visible=Math.hypot(pos.x-w.x,pos.z-w.z)<65;if(wolf.root.visible)wolf.pose(w,dt);
     const combatState = !c.health
       ? "Defeated"
       : c.broken
@@ -138,8 +150,11 @@ function session({ scene, camera, gl }: RootState) {
     shade.material.opacity = 0.29 / Math.max(1, 1 + pos.y - floor);
     const distance = orbit(pos, actions.input, dt, snap);
     hero.root.visible = distance > 0.64;
-    env.sky.position.copy(camera.position);
+    hero.lod(camera.position.distanceTo(pos));wolf.lod(camera.position.distanceTo(wolf.root.position));env.plants.update(camera,quality,snap,sun);env.land.update(camera,quality);env.peaks.position.copy(camera.position);env.sky.position.copy(camera.position);
+    if(!warm){warm=true;gl.compile(scene,camera)}
+
     const heading = ((Math.round((-actions.input.yaw * 180) / Math.PI) % 360) + 360) % 360;
+    const mx=Math.round(pos.x),mz=Math.round(pos.z);if(s.mx!==mx||s.mz!==mz)useGame.setState({mx,mz});
     const stamina = Math.round(p.stamina);
     if (s.stamina !== stamina || s.heading !== heading) useGame.setState({ stamina, heading });
     frames++;
@@ -174,15 +189,14 @@ function session({ scene, camera, gl }: RootState) {
   return {
     frame,
     close() {
-      stop();
+      impacts.close();envTex.dispose();scene.environment=null;stop();
       actions.dispose();
       wolf.close();
       sim.dispose();
-      scene.remove(env.group, hero.root, sun, fill, shade, wolf.root);
+      scene.remove(env.group, hero.root, sun,sun.target, fill, shade, wolf.root);
       scene.fog = null;
-      dispose(env.group);
+      env.close();
       hero.close();
-      env.map.dispose();
       shade.geometry.dispose();
       shade.material.dispose();
       sun.dispose();
