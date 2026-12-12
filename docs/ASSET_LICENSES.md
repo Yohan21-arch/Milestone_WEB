@@ -1,4 +1,12 @@
-# Character asset provenance
+# Alderfall Valley runtime assets
+
+The project owner authorized the accepted AssetLab 012 game integration. The original barrel, three house tiers, modular ruins, forest vegetation, wolf, Rookie Swordsman and equipment are the eight runtime models under public/models. The baked soil texture and valley map are generated world assets. Impact audio is synthesized locally. Git records exact file versions.
+
+The owner supplied Adobe Mixamo motion for locomotion and combat. The game embeds edited, retargeted tracks on the original equipped character, including work derived from Run With Sword, Stable Sword Inward Slash and Outward Slash, Thrust Slash, Stand To Roll and Two Hand Sword Combo. [Adobe's Mixamo FAQ](https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html) permits royalty-free game use. No independent right to redistribute the motion library is granted here. Keep FBX downloads, raw tracks and authoring files private. The owner's Adobe account entitlement has not been independently audited.
+
+## Historical B1-A and B1-B records
+
+### Character asset provenance
 
 The B1-A Rookie Swordsman is an original code-authored model created in this project with OpenAI Codex for the repository owner. The source of record is the local feature branch of [Milestone_WEB](https://github.com/Yohan21-arch/Milestone_WEB). There is no upstream character download.
 
@@ -17,6 +25,6 @@ The B1-A Rookie Swordsman is an original code-authored model created in this pro
 
 The Forest Wolf was authored for this project in [wolfModel.ts](../src/combat/wolfModel.ts). Its body, ruff, skull, muzzle, ears, eyes, brush and jointed limbs are generated from original profiles. One shared vertex-coloured skin supplies its coat markings. The rig, gait and encounter poses are original procedural work. The sword geometry and fittings are the accepted B1-A asset. [Combat poses and trail](../src/player/combatPose.ts) are original curves and a reusable two-triangle ribbon. B1-B adds no downloaded models, images, motion capture, audio or asset dependencies.
 
-## Validation audit
+### Historical validation audit
 
 The character loader imports the local Swordsman module. Its model, animation and textures come from source in this repository. The validation build adds one JavaScript chunk for the character and ships no external model, clip or texture file. No unlicensed third-party character assets were found in the integration.
