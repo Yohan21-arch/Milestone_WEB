@@ -3,12 +3,22 @@ import { rules, type Point } from "./rules.ts";
 const radius = rules.wolf.radius;
 // Test actual small steps against inflated footprints; ignore elevated roofs above the animal.
 export function navigation(solids: Solid[]) {
+  // Construction is static for the lifetime of an encounter. Include every cell
+  // touched by the radius-expanded, rotated footprint; keep the exact narrow test below.
+  const cell = (x: number) => Math.max(0, Math.min(63, Math.floor((x + 256) / 8)));
+  const indexed = solids.map(s => ({s, cos: Math.cos(s.yaw || 0), sin: Math.sin(s.yaw || 0)}));
+  const bins = Array.from({length:4096}, () => [] as typeof indexed);
+  for(const entry of indexed){
+    const {s, cos, sin} = entry, hw=s.w/2+radius, hd=s.d/2+radius;
+    const ex=Math.abs(cos)*hw+Math.abs(sin)*hd, ez=Math.abs(sin)*hw+Math.abs(cos)*hd;
+    for(let z=cell(s.z-ez); z<=cell(s.z+ez); z++)
+      for(let x=cell(s.x-ex); x<=cell(s.x+ex); x++) bins[z*64+x].push(entry);
+  }
   function open(x: number, z: number) {
-    if (Math.abs(x) > 35 || Math.abs(z) > 35) return false;
+    if (Math.abs(x) > 249 || Math.abs(z) > 249) return false;
     const y = height(x, z);
-    for (const s of solids) {
-      const dx = Math.abs(x - s.x),
-        dz = Math.abs(z - s.z);
+    for (const {s,cos,sin} of bins[cell(z)*64+cell(x)]) {
+      const xx=x-s.x, zz=z-s.z, dx=Math.abs(xx*cos-zz*sin), dz=Math.abs(xx*sin+zz*cos);
       if (
         dx >= s.w / 2 + radius ||
         dz >= s.d / 2 + radius ||
@@ -28,13 +38,13 @@ export function navigation(solids: Solid[]) {
     return true;
   }
   // Shortest four-neighbour detour on a cached metre grid. Replan at most twice a second.
-  const size = 71,
+  const size = 499,
     count = size * size,
     walk = new Int8Array(count),
-    parent = new Int16Array(count),
-    queue = new Int16Array(count);
-  const index = (p: Point) => Math.round(p.z + 35) * size + Math.round(p.x + 35);
-  const point = (id: number) => ({ x: (id % size) - 35, z: Math.floor(id / size) - 35 });
+    parent = new Int32Array(count),
+    queue = new Int32Array(count);
+  const index = (p: Point) => Math.round(p.z + 249) * size + Math.round(p.x + 249);
+  const point = (id: number) => ({ x: (id % size) - 249, z: Math.floor(id / size) - 249 });
   function waypoint(a: Point, b: Point): Point {
     if (clear(a, b)) return b;
     const start = index(a),
@@ -46,7 +56,7 @@ export function navigation(solids: Solid[]) {
     let tail = 1,
       best = start,
       near = Infinity;
-    for (let head = 0; head < tail; head++) {
+    for (let head = 0; head < tail && head < 4096; head++) {
       const at = queue[head],
         p = point(at),
         d = Math.hypot(p.x - b.x, p.z - b.z);

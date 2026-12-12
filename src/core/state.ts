@@ -6,10 +6,10 @@ export const presets = {
 };
 export type Quality = keyof typeof presets;
 export const useGame = create(() => ({
-  paused: false,
+  mx:0,mz:24,atlas:false,paused: false,
   locked: false,
-  help: true,
-  quality: "Medium" as Quality,
+  help: false,
+  quality: "Low" as Quality,
   sensitivity: 1,
   showFPS: false,
   restart: 0,

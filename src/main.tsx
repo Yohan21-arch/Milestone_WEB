@@ -1,3 +1,4 @@
+import {loadAssets} from './world/assets.js';
 import { createRoot } from "react-dom/client";
 import { Canvas } from "@react-three/fiber";
 import R from "@dimforge/rapier3d-compat";
@@ -28,10 +29,9 @@ function Game() {
 const target = document.getElementById("root");
 if (target) {
   const root = createRoot(target);
+
   root.render(<div className="loading">Entering Alderfall Valley…</div>);
-  R.init()
+  Promise.all([R.init(),loadAssets()])
     .then(() => root.render(<Game />))
-    .catch(() =>
-      root.render(<div className="loading">Physics could not load. Enable WebAssembly and reload.</div>),
-    );
+    .catch((error) => {console.error(error); root.render(<div className="loading">Could not load Alderfall. Check WebGL, WebAssembly and local assets.</div>)});
 }

@@ -321,3 +321,39 @@ dialog p {
   color: #d2ad69;
   font-variant: small-caps;
 }
+
+.atlasKey{position:absolute;top:83px;left:50%;transform:translateX(-50%);font-size:13px;color:#fff2cd;text-shadow:0 1px 4px #000}
+.atlas{position:absolute;top:47%;left:50%;transform:translate(-50%,-50%);width:min(76vh,85vw);box-shadow:0 14px 90px #091114cc;outline:3px solid #aa884f;background:#172326;z-index:8}
+.atlas img{width:100%;display:block}
+.atlas i{position:absolute;border:2px solid #fff;background:#bb3317;border-radius:50%;box-shadow:0 0 0 3px #46291999;width:12px;height:12px;transform:translate(-50%,-50%)}
+.atlas footer{position:absolute;width:100%;background:#172326;padding:10px;text-align:center;font:14px Georgia,serif;color:#ffe3ab}
+
+/* Put help in one panel so the look hint and keys always reflow together. */
+.fieldHelp{position:absolute;left:var(--pad);bottom:var(--pad);width:min(660px,100% - var(--pad)*2);padding:13px 16px;background:#101c20e8;border-left:2px solid var(--gold);box-shadow:0 5px 18px #05090b33;max-height:52vh;overflow:auto;pointer-events:auto}
+.fieldHelp .controls,.fieldHelp .look{position:static;display:grid;font:14px/1.4 "Segoe UI",sans-serif}
+.fieldHelp .controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 16px}
+.fieldHelp .controls div{display:flex;gap:6px;align-items:center}
+.fieldHelp kbd{flex:none}
+.fieldHelp .look{display:block;border-top:1px solid #d1af6b4d;padding-top:9px;margin-top:10px;color:#dfd5be}
+.atlas{z-index:12}
+@media(max-width:960px){
+ .compass{top:var(--pad);bottom:auto;width:22vw;left:56%}
+ .atlasKey{left:56%;top:73px}
+ .fieldHelp .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fieldHelp{max-width:490px}
+ aside{top:72px}
+}
+@media(max-width:720px){
+ .compass,.atlasKey{display:none}
+ .fieldHelp .controls,.fieldHelp .look{font-size:12px}
+ .bar{width:165px}
+ .vitals strong{font-size:10px;letter-spacing:.08em}
+ .menu{font-size:12px;padding:6px}
+ .crest{width:45px}
+ .fieldHelp{max-height:calc(100vh - 210px)}
+ .stats{top:96px}
+}
+@media(max-height:520px){.fieldHelp{max-height:45vh;width:min(505px,65vw)}.fieldHelp .controls{grid-template-columns:repeat(2,minmax(0,1fr))}.fieldHelp .controls,.fieldHelp .look{font-size:12px}}
+dialog{max-height:94vh;overflow:auto}
+
+@media(max-width:520px){.hud aside{top:121px;padding:8px 10px 10px 20px;max-width:calc(100vw - 32px)} .fieldHelp{max-height:min(48vh,calc(100vh - 292px))}.atlasKey{display:none}}

@@ -1,0 +1,236 @@
+import * as T from "three";
+import { clone } from "three/addons/utils/SkeletonUtils.js";
+import { characters } from "../world/assets.js";
+import { height } from "../world/land.ts";
+import { useGame } from "../core/state";
+import { phase } from "../combat/rules.ts";
+import { movement } from "./movement.js";
+import { visualSwordTrail } from "./adapter.mjs";
+import { bindReleasedSword } from "./released-socket.mjs";
+
+const vec = new T.Vector3();
+function actor(kind) {
+	const source = characters[kind],
+		root = new T.Group(),
+		model = clone(source.scene),
+		parts = [];
+	root.add(model);
+	let skeleton;
+	model.traverse((o) => {
+		if (!o.isSkinnedMesh) return;
+		if (skeleton) {
+			o.skeleton.dispose();
+			o.skeleton = skeleton;
+		} else skeleton = o.skeleton;
+		parts.push(o);
+		o.frustumCulled = false;
+	});
+	const mixer = new T.AnimationMixer(model),
+		actions = Object.fromEntries(
+			source.animations.map((c) => [c.name, mixer.clipAction(c)]),
+		);
+	let tier = "",
+		active = "";
+	function lod(distance) {
+		const q = useGame.getState().quality;
+		const a = q === "Low" ? 4 : 8,
+			b = q === "Low" ? 10 : 18;
+		let t = tier || "Medium";
+		if (distance < a - 0.6) t = "High";
+		else if (distance > b + 1) t = "Low";
+		else if (distance > a + 0.6 && distance < b - 1) t = "Medium";
+		if (t !== tier) {
+			tier = t;
+			for (const o of parts) o.visible = o.name.endsWith("_" + t);
+		}
+		root.userData.lod = t;
+	}
+	function play(n, time, dt) {
+		if (active !== n) {
+			mixer.stopAllAction();
+			actions[n].reset().play();
+			active = n;
+		}
+		actions[n].time = Math.min(time, actions[n].getClip().duration - 0.000001);
+		mixer.update(dt);
+	}
+	function reset() {
+		active = "";
+		mixer.stopAllAction();
+	}
+	return {
+		root,
+		model,
+		parts,
+		mixer,
+		actions,
+		lod,
+		play,
+		reset,
+		clearActive() {
+			active = "";
+		},
+		close() {
+			reset();
+			mixer.uncacheRoot(model);
+			skeleton.dispose();
+		},
+	};
+}
+export function labHero(support) {
+	const a = actor("hero"),
+		{ root } = a;
+	root.name = "Player";
+	root.userData.model = "swordsman";
+	const motion = movement(a, support),
+		release = bindReleasedSword(root);
+	const trailGeo = new T.BufferGeometry(),
+		buffer = new Float32Array(18);
+	trailGeo.setAttribute("position", new T.BufferAttribute(buffer, 3));
+	const trail = new T.Mesh(
+		trailGeo,
+		new T.MeshBasicMaterial({
+			color: 0xf7d8a9,
+			transparent: true,
+			opacity: 0.45,
+			side: T.DoubleSide,
+			depthWrite: false,
+		}),
+	);
+	trail.name = "Sword trail";
+	trail.frustumCulled = false;
+	root.add(trail);
+	const base = new T.Vector3(),
+		tip = new T.Vector3(),
+		prevB = new T.Vector3(),
+		prevT = new T.Vector3();
+	let tracing = false;
+	let lastSwing = 0;
+	function pose(p, dt, alpha, c) {
+		const n = motion.step(p, dt, alpha, c);
+		root.updateMatrixWorld(true);
+		if (c.equip) release(n, 26 - c.equip + alpha);
+		else if (c.armed) release("Draw", 26);
+		const active = c.attack && phase(c.attack, c.age) === "active";
+		const on = visualSwordTrail(root, base, tip, !!active);
+		trail.visible = on && tracing && lastSwing === c.swings;
+		lastSwing = c.swings;
+		if (on) {
+			for (const [i, v] of [prevB, prevT, tip, prevB, tip, base].entries()) {
+				vec.copy(v);
+				root.worldToLocal(vec);
+				vec.toArray(buffer, i * 3);
+			}
+			trailGeo.attributes.position.needsUpdate = true;
+			prevB.copy(base);
+			prevT.copy(tip);
+		}
+		tracing = on;
+	}
+	return {
+		...a,
+		pose,
+		reset() {
+			motion.reset();
+			tracing = false;
+			trail.visible = false;
+		},
+		close() {
+			a.close();
+			trailGeo.dispose();
+			trail.material.dispose();
+		},
+	};
+}
+let lifts;
+export function labWolf() {
+	const a = actor("wolf"),
+		root = a.root;
+	root.name = "Forest Wolf";
+	const up = new T.Vector3(0, 1, 0),
+		groundNormal = new T.Vector3(),
+		tilt = new T.Quaternion();
+	if (!lifts) {
+		lifts = {};
+		const mesh = a.parts.find((o) => o.name.endsWith("_Low"));
+		for (const n of ["Idle","Walk","Run","Alert","Hit","Recovery","Anticipation", "LungeBite", "Defeat"]) {
+			const act = a.actions[n],
+				d = act.getClip().duration,
+				table = [];
+			for (let i = 0; i <= 24; i++) {
+				a.play(n, (d * i) / 24, 0);
+				root.updateMatrixWorld(true);
+				mesh.skeleton.update();
+				let min = Infinity;
+				for (let v = 0; v < mesh.geometry.attributes.position.count; v++)
+					min = Math.min(min, mesh.getVertexPosition(v, vec).y);
+				// Do not truncate the authored defeat correction. Negative offsets are
+                // limited to mobile poses. Keep a small margin for uneven ground.
+                const falling = n==='Defeat'||n==='LungeBite'||n==='Anticipation'
+                table.push(Math.max(-min,falling?0:-.009)+.0025);
+			}
+			lifts[n] = table;
+		}
+		a.reset();
+	}
+	return {
+		...a,
+		pose(w, dt) {
+			const n =
+				w.mode === "defeat"
+					? "Defeat"
+					: w.hurt
+						? "Hit"
+						: {
+								idle: "Idle",
+								investigate: "Alert",
+								pursue: "Run",
+								return: "Walk",
+								anticipation: "Anticipation",
+								lunge: "LungeBite",
+								recovery: "Recovery",
+							}[w.mode];
+			const duration = a.actions[n].getClip().duration;
+			const tick = w.tick;
+			const t =
+				w.hurt && n === "Hit"
+					? (12 - w.hurt) / 60
+					: w.mode === "anticipation"
+						? (tick / 45) * duration
+						: w.mode === "lunge"
+							? (tick / 18) * duration
+							: w.mode === "recovery"
+								? (tick / 55) * duration
+								: ["Run", "Walk", "Idle"].includes(n)
+									? (tick / 60) % duration
+									: tick / 60;
+			const f = Math.min(24, Math.max(0,(24*t)/duration)),
+				tab = lifts[n];
+			const correction = tab
+				? T.MathUtils.lerp(tab[Math.floor(f)], tab[Math.ceil(f)], f % 1)
+				: 0;
+			root.position.set(w.x, height(w.x, w.z) + correction, w.z);
+			// Estimate a support plane across the paw span. Only the visual root tilts.
+			const sx = T.MathUtils.clamp(
+				height(w.x - 0.5, w.z) - height(w.x + 0.5, w.z),
+				-0.5,
+				0.5,
+			);
+			const sz = T.MathUtils.clamp(
+				height(w.x, w.z - 0.5) - height(w.x, w.z + 0.5),
+				-0.5,
+				0.5,
+			);
+			groundNormal.set(sx, 1, sz).normalize();
+			tilt.setFromUnitVectors(up, groundNormal);
+			root.quaternion.setFromAxisAngle(up, w.yaw).premultiply(tilt);
+			a.play(n, t, 0);
+			Object.assign(root.userData, {
+				state: w.mode,
+				health: w.health,
+				animation: n,
+				groundLift: correction,
+			});
+		},
+	};
+}

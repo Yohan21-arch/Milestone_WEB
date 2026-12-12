@@ -1,0 +1,170 @@
+{
+  "assetId": "medieval-timber-frame-house",
+  "experiment": "002",
+  "version": "v001",
+  "status": "awaiting visual and technical acceptance",
+  "originalAuthoring": {
+    "method": "Native Blender mesh modelling through Blender MCP, with an original procedural PBR atlas generated using Blender's bundled NumPy. Reproducible Python components and editable LOD collections are included.",
+    "externalAssets": [],
+    "paidApis": [],
+    "architecturalReferences": [
+      "https://historicengland.org.uk/listing/heritage-gateway/results/record/0d636742-8028-4a8c-8b7c-e1f9aaf2d338/0538f25d-98f0-4e4d-a3c3-c2596119c7bd",
+      "https://www.canterbury-archaeology.org.uk/timber-framed"
+    ],
+    "characterScale": {
+      "reference": "Milestone Swordsman rest-pose rig plus helmet, inferred from game source",
+      "approximateMetres": 1.88,
+      "centralDoorClearanceMetres": 1.91
+    }
+  },
+  "coordinateSystem": {
+    "blender": "X width, Y depth, Z up; entrance faces −Y",
+    "glbAndThree": "X width, Y up, Z depth; entrance faces +Z",
+    "units": "metres",
+    "pivot": "bottom centre at (0,0,0)",
+    "scale": [
+      1,
+      1,
+      1
+    ]
+  },
+  "material": {
+    "name": "House | oak, lime, rubble and split shingles",
+    "sharing": "one opaque PBR material with one shared atlas set across all LODs",
+    "atlases": [
+      {
+        "name": "basecolor",
+        "channels": "RGB",
+        "colorSpace": "sRGB",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "name": "metallic-roughness",
+        "channels": "G roughness, B zero metalness",
+        "colorSpace": "linear",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "name": "normal",
+        "channels": "RGB tangent-space",
+        "colorSpace": "linear",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "nominalRGBA8Bytes": {
+      "baseLevel": 12582912,
+      "fullMipChain": 16777212
+    }
+  },
+  "fixedCollisionBoxes": [
+    {
+      "part": "body",
+      "centre": [
+        0,
+        2.55,
+        0
+      ],
+      "halfExtents": [
+        2.72,
+        2.03,
+        3.64
+      ]
+    },
+    {
+      "part": "plinth",
+      "centre": [
+        0,
+        0.27,
+        0
+      ],
+      "halfExtents": [
+        2.79,
+        0.27,
+        3.7
+      ]
+    },
+    {
+      "part": "lower entrance step",
+      "centre": [
+        -0.72,
+        0.118,
+        3.926
+      ],
+      "halfExtents": [
+        0.665,
+        0.118,
+        0.23
+      ]
+    },
+    {
+      "part": "upper entrance step",
+      "centre": [
+        -0.72,
+        0.329,
+        3.863
+      ],
+      "halfExtents": [
+        0.63,
+        0.093,
+        0.19
+      ]
+    }
+  ],
+  "blender": "5.3.0",
+  "lods": [
+    {
+      "lod": "high",
+      "triangles": 7706,
+      "vertices": 15265,
+      "bytes": 3487924,
+      "dimensionsWidthDepthHeight": [
+        6.316480875015259,
+        8.251372814178467,
+        7.079999923706055
+      ],
+      "materials": 1,
+      "primitives": 1,
+      "file": "medieval-timber-frame-house_v001_high.glb",
+      "sha256": "eeb7e278d0fc1f3607984d767088efd29e896c3a31d3d64a4cae6e07077df3a8"
+    },
+    {
+      "lod": "medium",
+      "triangles": 3178,
+      "vertices": 6588,
+      "bytes": 3044252,
+      "dimensionsWidthDepthHeight": [
+        6.3162853717803955,
+        8.251372814178467,
+        7.079999923706055
+      ],
+      "materials": 1,
+      "primitives": 1,
+      "file": "medieval-timber-frame-house_v001_medium.glb",
+      "sha256": "63bded741b415c8b15b8423e28462377328d7620c641aae28cbe590afb9b582f"
+    },
+    {
+      "lod": "low",
+      "triangles": 1490,
+      "vertices": 3046,
+      "bytes": 2864100,
+      "dimensionsWidthDepthHeight": [
+        6.3071465492248535,
+        8.215499877929688,
+        7.079999923706055
+      ],
+      "materials": 1,
+      "primitives": 1,
+      "file": "medieval-timber-frame-house_v001_low.glb",
+      "sha256": "252286006b991ce251f42d69b8b9e19f1fd8650b8c36f4db9bc96b6c681dc95e"
+    }
+  ]
+}
