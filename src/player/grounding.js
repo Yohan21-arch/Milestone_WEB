@@ -49,6 +49,7 @@ export function strideOffset(u, half, rear, front, tangent) {
 
 export function grounding(root, model, support) {
 	const hips = model.getObjectByName("Hips");
+    const fitted=!!model.getObjectByName("Chest");
 	const legs = ["Left", "Right"].map((side, i) => {
 		const thigh = model.getObjectByName(side + "Thigh"),
 			shin = model.getObjectByName(side + "Shin"),
@@ -58,6 +59,7 @@ export function grounding(root, model, support) {
 			shin,
 			foot,
 			side: i ? 1 : -1,
+                toe: model.getObjectByName(side+"Toe"),
 			a: shin.position.length(),
 			b: foot.position.length(),
 			target: new T.Vector3(),
@@ -118,19 +120,19 @@ export function grounding(root, model, support) {
 			walk = w.Walk;
 		const stride = travel,
 			duty =
-				(0.46 * walk + 0.245 * run + 0.16 * sprint) / Math.max(0.001, moving);
+				(0.46 * walk + (fitted?.251:.245) * run + (fitted?.153:.16) * sprint) / Math.max(0.001, moving);
 		const half = stride * duty * 0.5;
-		const bounce = 0.5 - 0.5 * Math.cos(phase * Math.PI * 4);
+		const bounce = 0.5 - 0.5 * Math.cos(phase * Math.PI * 4 - (fitted?.1:0));
 		const rest = hips.position.y;
 		// The export's hips were lowered to reach the old swing targets. Refit height
 		// and ankle targets together, retaining the retargeted hip twist and sway.
 		hips.position.y =
 			rest * w.Idle +
 			walk * (0.855 + 0.025 * bounce) +
-			run * (0.815 + 0.05 * bounce) +
-			sprint * (0.805 + 0.064 * bounce) -
+			run * (fitted ? .823+.06*bounce : .815+.05*bounce) +
+			sprint * (0.805 + (fitted?.078:.064) * bounce) -
 			compression;
-		hips.position.x += 0.014 * moving * Math.cos(phase * 2 * Math.PI);
+		hips.position.x += 0.014 * (fitted?walk:moving) * Math.cos(phase * 2 * Math.PI);
 		root.updateMatrixWorld(true);
 		forward.set(0, 0, -1).applyQuaternion(model.quaternion);
 		let drop = 0;
@@ -153,16 +155,27 @@ export function grounding(root, model, support) {
    z=T.MathUtils.lerp(z,-half-(1-u)*tangent,land*(sprint+run))
  }
 			}
-			const lift =
-				(0.092 * walk + 0.235 * run + 0.31 * sprint) *
-				Math.max(0, Math.sin(Math.PI * u ** 0.79)) ** 1.6;
-			const lateral = side*(.104+.009*moving+armed*(.034+.031*intensity)*(w.Idle+.65*walk))
+			const running=run+sprint;
+            const swing=Math.max(0,Math.sin(Math.PI*Math.pow(u,.79)));
+            // Early heel recovery followed by a higher passing knee. The boot
+            // meets the planted trajectory at both ends with zero lift speed.
+            const lift=fitted
+                ? .092*walk*Math.pow(swing,1.6)+(.313*run+.364*sprint)*Math.pow(swing,1.56)
+                : (.092*walk+.235*run+.31*sprint)*Math.pow(swing,1.6);
+            if(fitted && !leg.locked && cycle>duty){
+                z-=.065*running*Math.sin(Math.PI*u)**2*smooth(u,.18,.53);
+            }
+			const lateral = side*(.104+(fitted?.126*w.Idle*(1-armed):0)+.009*moving-(fitted?.034*(run+sprint):0)+armed*(.034+.031*intensity)*(w.Idle+.65*walk))
  const stagger=side*(.045+armed*(.035+.103*intensity))*w.Idle
 			target
 				.set(lateral, 0, z * moving + stagger)
 				.applyQuaternion(model.quaternion)
 				.add(root.position);
 			const planted = cycle <= duty || moving < 0.03;
+            if(leg.toe){
+                const release=smooth(u,0,.12)*(1-smooth(u,.12,.45));
+                leg.toe.rotation.x=planted?0:release*moving*(.105+.095*run+.14*sprint);
+            }
 			if (planted) {
 				if (!leg.locked) anchor.copy(target);
 				const drift = Math.hypot(target.x - anchor.x, target.z - anchor.z);
@@ -205,10 +218,11 @@ export function grounding(root, model, support) {
 			leg.orientation.slerpQuaternions(
 				tilt.multiply(model.quaternion),
 				world,
-				smooth(lift, 0.01, 0.16) * 0.76,
+				smooth(lift, 0.01, 0.16) * (fitted?.88:.76),
 			);
-			hip.setFromMatrixPosition(leg.thigh.matrixWorld);
-			const reach = leg.a + leg.b - 0.004;
+			if(fitted)leg.orientation.multiply(rot.setFromAxisAngle(up,-side*.54*w.Idle*(1-.52*armed)));
+            hip.setFromMatrixPosition(leg.thigh.matrixWorld);
+            const reach = leg.a + leg.b - 0.004;
 			const vertical = Math.sqrt(
 				Math.max(0.04, reach * reach - (x - hip.x) ** 2 - (tz - hip.z) ** 2),
 			);

@@ -4,7 +4,7 @@ Alderfall Valley is a solo third-person browser adaptation of the [fantasy RPG d
 
 ## Integration status
 
-Experiment 012 received 8/10 in all eight personal playtest categories. Branch acceptance is pending. The integrated session retains fixed-step Rapier, preset controls, retry and WebGL fallback. The B1-B documents describe the previous build at cef7921. Missing required game assets show a loading error. Roll back the whole session together with its models and timing data.
+Experiment 012 received 8/10 in all eight personal playtest categories. The Stage 2 branch defaults to the accepted [Humanoid Rig V1](docs/HUMANOID_RIG_STANDARD_V1.md) Rookie. Append `?stage1` to use the original character. The loader also retries with Stage 1 if the new model fails to load or prepare. The integrated session retains fixed-step Rapier, preset controls, retry and WebGL fallback. The B1-B documents describe the previous build at cef7921. Missing required game assets show a loading error. Roll back the whole session together with its models and timing data.
 
 Run npm test for simulation and world checks. Known issues include stair sliding, occasional cape and hand clipping, large initial downloads and inconsistent Edge pacing. See [asset terms](docs/ASSET_LICENSES.md).
 

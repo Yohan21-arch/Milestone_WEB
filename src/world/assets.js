@@ -1,3 +1,4 @@
+import {prepareMotion} from '../player/humanoid.js'
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import * as T from "three";
@@ -12,11 +13,12 @@ export async function loadAssets() {
  decoded.src='/soil.png'
  const soilReady=decoded.decode()
 
-	const names = {
+	const fallback = "rookie-swordsman_combat-v001";
+ const names = {
 		barrel: "medieval-wooden-barrel_v001",
 		ruin: "modular-ancient-stone-ruins_v001",
 		plants: "alderfall-forest-vegetation_v002",
-		hero: "rookie-swordsman_combat-v001",
+		hero: new URLSearchParams(location.search).has("stage1") ? fallback : "rookie-013-1",
 		wolf: "forest-wolf_v002",
 		...Object.fromEntries(
 			["high", "medium", "low"].map((t) => [
@@ -26,10 +28,20 @@ export async function loadAssets() {
 		),
 	};
 	const files = await Promise.all(
-		Object.entries(names).map(async ([key, file]) => [
-			key,
-			await loader.loadAsync("/models/" + file + ".glb"),
-		]),
+		Object.entries(names).map(async ([key, file]) => {
+   const load = async (name) => {
+    const asset = await loader.loadAsync("/models/" + name + ".glb");
+    if (key === "hero" && name !== fallback) prepareMotion(asset);
+    return [key, asset];
+   };
+   try {
+    return await load(file);
+   } catch (error) {
+    if (key !== "hero" || file === fallback) throw error;
+    console.warn("Rookie unavailable, loading Stage 1", error);
+    return load(fallback);
+   }
+  }),
 	);
 	await soilReady;soilImage=decoded;let houseMat;
 	for (const [key, g] of files) {

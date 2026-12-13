@@ -1,0 +1,1776 @@
+{
+  "version": 1,
+  "units": "metres",
+  "up": "+Y",
+  "forward": "-Z",
+  "joints": [
+    {
+      "name": "LeftFoot",
+      "parent": "LeftShin",
+      "index": 3,
+      "role": "deform",
+      "translation": [
+        0,
+        -0.435,
+        8.881784197001252e-16
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftShin",
+      "parent": "LeftThigh",
+      "index": 2,
+      "role": "deform",
+      "translation": [
+        0,
+        -0.433,
+        -3.197442310920451e-14
+      ],
+      "rotation": [
+        2.842170943040401e-14,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftThigh",
+      "parent": "Hips",
+      "index": 1,
+      "role": "deform",
+      "translation": [
+        -0.106,
+        8.548717289613705e-15,
+        0
+      ],
+      "rotation": [
+        3.552713678800501e-15,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightFoot",
+      "parent": "RightShin",
+      "index": 6,
+      "role": "deform",
+      "translation": [
+        0,
+        -0.435,
+        8.881784197001252e-16
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightShin",
+      "parent": "RightThigh",
+      "index": 5,
+      "role": "deform",
+      "translation": [
+        0,
+        -0.433,
+        -3.197442310920451e-14
+      ],
+      "rotation": [
+        2.842170943040401e-14,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightThigh",
+      "parent": "Hips",
+      "index": 4,
+      "role": "deform",
+      "translation": [
+        0.106,
+        8.548717289613705e-15,
+        0
+      ],
+      "rotation": [
+        3.552713678800501e-15,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Blade_Tip",
+      "parent": "Sword",
+      "index": null,
+      "role": "marker",
+      "translation": [
+        -5.587935447692871e-8,
+        -0.9020002484321594,
+        2.606221585210733e-7
+      ],
+      "rotation": [
+        -1.2663920756494917e-7,
+        -2.0617029861114133e-8,
+        -3.725289587919178e-8,
+        1
+      ],
+      "scale": [
+        1.0000001192092896,
+        1.000000238418579,
+        0.9999999403953552
+      ]
+    },
+    {
+      "name": "Hand_Grip_Contact",
+      "parent": "Sword",
+      "index": null,
+      "role": "marker",
+      "translation": [
+        8.847564458847046e-9,
+        0.10300000011920929,
+        -8.195809897415529e-8
+      ],
+      "rotation": [
+        -1.2663920756494917e-7,
+        -2.0617029861114133e-8,
+        -3.725289587919178e-8,
+        1
+      ],
+      "scale": [
+        1.0000001192092896,
+        1.000000238418579,
+        0.9999999403953552
+      ]
+    },
+    {
+      "name": "Trail_Base",
+      "parent": "Sword",
+      "index": null,
+      "role": "marker",
+      "translation": [
+        0,
+        -0.3000001311302185,
+        1.3926913311479439e-7
+      ],
+      "rotation": [
+        -1.2663920756494917e-7,
+        -2.0617029861114133e-8,
+        -3.725289587919178e-8,
+        1
+      ],
+      "scale": [
+        1.0000001192092896,
+        1.000000238418579,
+        0.9999999403953552
+      ]
+    },
+    {
+      "name": "Sword",
+      "parent": "Scabbard",
+      "index": 8,
+      "role": "deform",
+      "translation": [
+        1.6298145055770874e-9,
+        2.7008354663848877e-8,
+        8.746981805529686e-9
+      ],
+      "rotation": [
+        -2.2011423794765506e-8,
+        -9.559385283353095e-9,
+        1.862645149230957e-9,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Belt_Loop_Centre",
+      "parent": "Scabbard",
+      "index": null,
+      "role": "marker",
+      "translation": [
+        0.041000038385391235,
+        -0.15800005197525024,
+        0.009000081568956375
+      ],
+      "rotation": [
+        -2.47568152644817e-7,
+        -1.554887596455501e-8,
+        -1.6763804566721774e-8,
+        1
+      ],
+      "scale": [
+        1,
+        1.0000003576278687,
+        1
+      ]
+    },
+    {
+      "name": "Scabbard_Mouth",
+      "parent": "Scabbard",
+      "index": null,
+      "role": "marker",
+      "translation": [
+        1.6530975699424744e-8,
+        -0.009000010788440704,
+        6.838367738737361e-8
+      ],
+      "rotation": [
+        -2.47568152644817e-7,
+        -1.554887596455501e-8,
+        -1.6763804566721774e-8,
+        1
+      ],
+      "scale": [
+        1,
+        1.0000003576278687,
+        1
+      ]
+    },
+    {
+      "name": "Scabbard_Seat",
+      "parent": "Scabbard",
+      "index": null,
+      "role": "marker",
+      "translation": [
+        2.8638169169425964e-8,
+        4.936009645462036e-8,
+        -1.1742115724189262e-8
+      ],
+      "rotation": [
+        -2.47568152644817e-7,
+        -1.554887596455501e-8,
+        -1.6763804566721774e-8,
+        1
+      ],
+      "scale": [
+        1,
+        1.0000003576278687,
+        1
+      ]
+    },
+    {
+      "name": "Scabbard",
+      "parent": "Hips",
+      "index": 7,
+      "role": "deform",
+      "translation": [
+        -0.18299999833106995,
+        0.06700003147125244,
+        0.01400000136345625
+      ],
+      "rotation": [
+        -0.34180083870887756,
+        -0.02740255557000637,
+        -0.07506966590881348,
+        0.936368465423584
+      ],
+      "scale": [
+        1,
+        0.9999999403953552,
+        1
+      ]
+    },
+    {
+      "name": "BackSocket",
+      "parent": "Chest",
+      "index": 10,
+      "role": "socket",
+      "translation": [
+        0,
+        0.09199989390373231,
+        0.12999998033046722
+      ],
+      "rotation": [
+        1.2417646644280467e-7,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Head",
+      "parent": "Neck",
+      "index": 11,
+      "role": "deform",
+      "translation": [
+        0,
+        0.07099993324279785,
+        -0.0029999999999786838
+      ],
+      "rotation": [
+        6.039613253960852e-14,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftGrip",
+      "parent": "LeftHand",
+      "index": 15,
+      "role": "socket",
+      "translation": [
+        0,
+        -0.08700001239776611,
+        7.105427357601002e-15
+      ],
+      "rotation": [
+        -1.0658141036401503e-14,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftHand",
+      "parent": "LeftForearm",
+      "index": 14,
+      "role": "deform",
+      "translation": [
+        0,
+        -0.26100003719329834,
+        -1.4210854715202004e-14
+      ],
+      "rotation": [
+        4.618527782440651e-14,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftForearm",
+      "parent": "LeftArm",
+      "index": 13,
+      "role": "deform",
+      "translation": [
+        0,
+        -0.297,
+        -4.973799150320701e-14
+      ],
+      "rotation": [
+        6.039613253960852e-14,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftArm",
+      "parent": "LeftClavicle",
+      "index": 12,
+      "role": "deform",
+      "translation": [
+        -0.154,
+        0.03999999999999998,
+        -0.008
+      ],
+      "rotation": [
+        -6.039613253960852e-14,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Hem",
+      "parent": "Mantle",
+      "index": 17,
+      "role": "deform",
+      "translation": [
+        0,
+        -0.36000001430511475,
+        1.0429396013478254e-8
+      ],
+      "rotation": [
+        -2.4339268378525958e-8,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Mantle",
+      "parent": "Chest",
+      "index": 16,
+      "role": "deform",
+      "translation": [
+        0,
+        0.22599998664855958,
+        0.09799999743700027
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "DrawnSocket",
+      "parent": "RightGrip",
+      "index": null,
+      "role": "marker",
+      "translation": [
+        -1.4901161193847656e-8,
+        0.05499995872378349,
+        -0.08499999344348907
+      ],
+      "rotation": [
+        0.4573385417461395,
+        2.6181559142912647e-9,
+        -1.047262054854059e-9,
+        0.8892927169799805
+      ],
+      "scale": [
+        1,
+        0.9999999403953552,
+        0.9999999403953552
+      ]
+    },
+    {
+      "name": "RightGrip",
+      "parent": "RightHand",
+      "index": 21,
+      "role": "socket",
+      "translation": [
+        0,
+        -0.08700001239776611,
+        7.105427357601002e-15
+      ],
+      "rotation": [
+        -1.0658141036401503e-14,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightHand",
+      "parent": "RightForearm",
+      "index": 20,
+      "role": "deform",
+      "translation": [
+        0,
+        -0.26100003719329834,
+        -1.4210854715202004e-14
+      ],
+      "rotation": [
+        4.618527782440651e-14,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightForearm",
+      "parent": "RightArm",
+      "index": 19,
+      "role": "deform",
+      "translation": [
+        0,
+        -0.297,
+        -4.973799150320701e-14
+      ],
+      "rotation": [
+        6.039613253960852e-14,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightArm",
+      "parent": "RightClavicle",
+      "index": 18,
+      "role": "deform",
+      "translation": [
+        0.154,
+        0.03999999999999998,
+        -0.008
+      ],
+      "rotation": [
+        -6.039613253960852e-14,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Spine",
+      "parent": "Hips",
+      "index": 9,
+      "role": "deform",
+      "translation": [
+        0,
+        0.07500004768371582,
+        7.105427357601002e-15
+      ],
+      "rotation": [
+        3.552713678800501e-15,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Hips",
+      "parent": "RookieSwordsman",
+      "index": 0,
+      "role": "deform",
+      "translation": [
+        0,
+        0.9459999799728394,
+        -7.142101310364524e-8
+      ],
+      "rotation": [
+        -4.86768136909177e-8,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Chest",
+      "parent": "Spine",
+      "index": 22,
+      "role": "deform",
+      "translation": [
+        0,
+        0.238,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Neck",
+      "parent": "Chest",
+      "index": 23,
+      "role": "deform",
+      "translation": [
+        0,
+        0.261,
+        0.003
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftClavicle",
+      "parent": "Chest",
+      "index": 24,
+      "role": "deform",
+      "translation": [
+        -0.059,
+        0.191,
+        0.008
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftHipFold",
+      "parent": "Hips",
+      "index": 25,
+      "role": "deform",
+      "translation": [
+        -0.079,
+        -0.009,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftForearmTwist",
+      "parent": "LeftForearm",
+      "index": 26,
+      "role": "deform",
+      "translation": [
+        0,
+        -0.15,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftThighTwist",
+      "parent": "LeftThigh",
+      "index": 27,
+      "role": "deform",
+      "translation": [
+        0,
+        -0.23,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftPauldron",
+      "parent": "LeftArm",
+      "index": 28,
+      "role": "deform",
+      "translation": [
+        -0.007,
+        -0.012,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftToe",
+      "parent": "LeftFoot",
+      "index": 29,
+      "role": "deform",
+      "translation": [
+        0,
+        -0.041,
+        -0.085
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftCape",
+      "parent": "Hem",
+      "index": 30,
+      "role": "deform",
+      "translation": [
+        -0.149,
+        -0.165,
+        0.086
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftLittle1",
+      "parent": "LeftHand",
+      "index": 31,
+      "role": "deform",
+      "translation": [
+        -0.012,
+        -0.057,
+        0.027
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftLittle2",
+      "parent": "LeftLittle1",
+      "index": 32,
+      "role": "deform",
+      "translation": [
+        -0.001,
+        -0.026,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftLittle3",
+      "parent": "LeftLittle2",
+      "index": 33,
+      "role": "deform",
+      "translation": [
+        0.014,
+        -0.011,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftRing1",
+      "parent": "LeftHand",
+      "index": 34,
+      "role": "deform",
+      "translation": [
+        -0.012,
+        -0.057,
+        0.009000000000000001
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftRing2",
+      "parent": "LeftRing1",
+      "index": 35,
+      "role": "deform",
+      "translation": [
+        -0.001,
+        -0.026,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftRing3",
+      "parent": "LeftRing2",
+      "index": 36,
+      "role": "deform",
+      "translation": [
+        0.014,
+        -0.015,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftMiddle1",
+      "parent": "LeftHand",
+      "index": 37,
+      "role": "deform",
+      "translation": [
+        -0.012,
+        -0.057,
+        -0.008999999999999998
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftMiddle2",
+      "parent": "LeftMiddle1",
+      "index": 38,
+      "role": "deform",
+      "translation": [
+        -0.001,
+        -0.026,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftMiddle3",
+      "parent": "LeftMiddle2",
+      "index": 39,
+      "role": "deform",
+      "translation": [
+        0.014,
+        -0.019,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftIndex1",
+      "parent": "LeftHand",
+      "index": 40,
+      "role": "deform",
+      "translation": [
+        -0.012,
+        -0.057,
+        -0.026999999999999993
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftIndex2",
+      "parent": "LeftIndex1",
+      "index": 41,
+      "role": "deform",
+      "translation": [
+        -0.001,
+        -0.026,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftIndex3",
+      "parent": "LeftIndex2",
+      "index": 42,
+      "role": "deform",
+      "translation": [
+        0.014,
+        -0.015,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftThumb1",
+      "parent": "LeftHand",
+      "index": 43,
+      "role": "deform",
+      "translation": [
+        0.018,
+        -0.031,
+        -0.018
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftThumb2",
+      "parent": "LeftThumb1",
+      "index": 44,
+      "role": "deform",
+      "translation": [
+        0.014,
+        -0.014,
+        -0.013
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftThumb3",
+      "parent": "LeftThumb2",
+      "index": 45,
+      "role": "deform",
+      "translation": [
+        0.011,
+        -0.019,
+        -0.004
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightClavicle",
+      "parent": "Chest",
+      "index": 46,
+      "role": "deform",
+      "translation": [
+        0.059,
+        0.191,
+        0.008
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightHipFold",
+      "parent": "Hips",
+      "index": 47,
+      "role": "deform",
+      "translation": [
+        0.079,
+        -0.009,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightForearmTwist",
+      "parent": "RightForearm",
+      "index": 48,
+      "role": "deform",
+      "translation": [
+        0,
+        -0.15,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightThighTwist",
+      "parent": "RightThigh",
+      "index": 49,
+      "role": "deform",
+      "translation": [
+        0,
+        -0.23,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightPauldron",
+      "parent": "RightArm",
+      "index": 50,
+      "role": "deform",
+      "translation": [
+        0.007,
+        -0.012,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightToe",
+      "parent": "RightFoot",
+      "index": 51,
+      "role": "deform",
+      "translation": [
+        0,
+        -0.041,
+        -0.085
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightCape",
+      "parent": "Hem",
+      "index": 52,
+      "role": "deform",
+      "translation": [
+        0.149,
+        -0.165,
+        0.086
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightLittle1",
+      "parent": "RightHand",
+      "index": 53,
+      "role": "deform",
+      "translation": [
+        0.012,
+        -0.057,
+        0.027
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightLittle2",
+      "parent": "RightLittle1",
+      "index": 54,
+      "role": "deform",
+      "translation": [
+        0.001,
+        -0.026,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightLittle3",
+      "parent": "RightLittle2",
+      "index": 55,
+      "role": "deform",
+      "translation": [
+        -0.014,
+        -0.011,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightRing1",
+      "parent": "RightHand",
+      "index": 56,
+      "role": "deform",
+      "translation": [
+        0.012,
+        -0.057,
+        0.009000000000000001
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightRing2",
+      "parent": "RightRing1",
+      "index": 57,
+      "role": "deform",
+      "translation": [
+        0.001,
+        -0.026,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightRing3",
+      "parent": "RightRing2",
+      "index": 58,
+      "role": "deform",
+      "translation": [
+        -0.014,
+        -0.015,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightMiddle1",
+      "parent": "RightHand",
+      "index": 59,
+      "role": "deform",
+      "translation": [
+        0.012,
+        -0.057,
+        -0.008999999999999998
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightMiddle2",
+      "parent": "RightMiddle1",
+      "index": 60,
+      "role": "deform",
+      "translation": [
+        0.001,
+        -0.026,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightMiddle3",
+      "parent": "RightMiddle2",
+      "index": 61,
+      "role": "deform",
+      "translation": [
+        -0.014,
+        -0.019,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightIndex1",
+      "parent": "RightHand",
+      "index": 62,
+      "role": "deform",
+      "translation": [
+        0.012,
+        -0.057,
+        -0.026999999999999993
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightIndex2",
+      "parent": "RightIndex1",
+      "index": 63,
+      "role": "deform",
+      "translation": [
+        0.001,
+        -0.026,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightIndex3",
+      "parent": "RightIndex2",
+      "index": 64,
+      "role": "deform",
+      "translation": [
+        -0.014,
+        -0.015,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightThumb1",
+      "parent": "RightHand",
+      "index": 65,
+      "role": "deform",
+      "translation": [
+        -0.018,
+        -0.031,
+        -0.018
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightThumb2",
+      "parent": "RightThumb1",
+      "index": 66,
+      "role": "deform",
+      "translation": [
+        -0.014,
+        -0.014,
+        -0.013
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightThumb3",
+      "parent": "RightThumb2",
+      "index": 67,
+      "role": "deform",
+      "translation": [
+        -0.011,
+        -0.019,
+        -0.004
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "name": "Airborne",
+      "seconds": 0.6333333333333333
+    },
+    {
+      "name": "Block",
+      "seconds": 0.6666666865348816
+    },
+    {
+      "name": "Defeat",
+      "seconds": 1.0833333730697632
+    },
+    {
+      "name": "Dodge",
+      "seconds": 0.5
+    },
+    {
+      "name": "Draw",
+      "seconds": 0.43333333333333335
+    },
+    {
+      "name": "Finish",
+      "seconds": 0.8333333333333334
+    },
+    {
+      "name": "Gap",
+      "seconds": 0.7833333611488342
+    },
+    {
+      "name": "Hit",
+      "seconds": 0.23333333432674408
+    },
+    {
+      "name": "Idle",
+      "seconds": 11.466666666666667
+    },
+    {
+      "name": "Interrupt",
+      "seconds": 0.5333333611488342
+    },
+    {
+      "name": "Landing",
+      "seconds": 0.21666666865348816
+    },
+    {
+      "name": "Reverse",
+      "seconds": 0.6166666746139526
+    },
+    {
+      "name": "Run",
+      "seconds": 0.7333333492279053
+    },
+    {
+      "name": "Sheathe",
+      "seconds": 0.43333333333333335
+    },
+    {
+      "name": "Slash",
+      "seconds": 0.550000011920929
+    },
+    {
+      "name": "Sprint",
+      "seconds": 0.6000000238418579
+    },
+    {
+      "name": "Takeoff",
+      "seconds": 0.13333334028720856
+    },
+    {
+      "name": "Walk",
+      "seconds": 1.4
+    },
+    {
+      "name": "CutIn",
+      "seconds": 0.7666666507720947
+    },
+    {
+      "name": "CutOut",
+      "seconds": 0.800000011920929
+    },
+    {
+      "name": "Drive",
+      "seconds": 0.6833333373069763
+    },
+    {
+      "name": "Overhead",
+      "seconds": 0.7333333492279053
+    },
+    {
+      "name": "QuickPoint",
+      "seconds": 0.38333332538604736
+    },
+    {
+      "name": "ArmedRun",
+      "seconds": 0.7333333492279053
+    },
+    {
+      "name": "ArmedRoll",
+      "seconds": 0.5
+    },
+    {
+      "name": "ArmedReady",
+      "seconds": 2
+    },
+    {
+      "name": "RaisedGuard",
+      "seconds": 0.4000000059604645
+    },
+    {
+      "name": "GuardImpact",
+      "seconds": 0.4000000059604645
+    },
+    {
+      "name": "Stagger",
+      "seconds": 0.4000000059604645
+    }
+  ]
+}
