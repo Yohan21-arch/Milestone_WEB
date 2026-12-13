@@ -1,3 +1,4 @@
+import {articulation} from './humanoid.js'
 import {readiness} from './readiness.js'
 import * as T from "three";
 import { combatClips } from "../combat/blade.ts";
@@ -23,6 +24,11 @@ const combatPose = new Set([
 export function movement(actor, support) {
 	const { root, model, actions, mixer } = actor;
 	const stance=readiness(model);
+ const fitted=!!model.getObjectByName('Chest');
+ const contacts=fitted?{...contact,Run:0,Sprint:0}:contact;
+ const mantle=model.getObjectByName('Mantle'),hem=model.getObjectByName('Hem');
+ let clothYaw=0, clothLift=0, follow=0;
+ const distribute=articulation(model);
  const legs = grounding(root, model, support);
 	const upper = model.getObjectByName("Spine"),
 		head = model.getObjectByName("Head");
@@ -62,7 +68,7 @@ export function movement(actor, support) {
 	}
 	function reset() {
 		restore();
-		actor.reset();stance.reset();
+		actor.reset();stance.reset();clothYaw=clothLift=follow=0;
 		legs.reset();
 		state = "";
 		runningLanding = false;
@@ -82,7 +88,8 @@ export function movement(actor, support) {
 	}
 	function step(p, dt, alpha, c) {
 		if (!dt && state) return state;
-		const first = !state,
+		if(state)distribute(0,true);
+        const first = !state,
 			speed = p.speed;
 		if (first) {
 			prev.copy(root.position);
@@ -134,7 +141,8 @@ export function movement(actor, support) {
 					: next === "gait"
 						? landing
 							? 0.10
-							: state==="Drive"?.225:state==="ArmedRoll"||state==="Dodge"?.145:.135
+							: state==="Drive"?.225:state==="ArmedRoll"||state==="Dodge"?.145:
+                              fitted && (state==="CutIn"||state==="CutOut"||state==="Overhead")?.18:.135
 						: next === "Landing"
 							? 0.095
 							: next === "Dodge"
@@ -174,7 +182,7 @@ export function movement(actor, support) {
 		let gait;
 		if (next === "gait") {
 			// Advance by interpolated world travel, not the most recent tick multiplied by frame time.
-			gait = advanceGait(phase, visualSpeed, moved, durations, contact);
+			gait = advanceGait(phase, visualSpeed, moved, durations, contacts);
 			phase = gait.phase;
 			for (const n of cycleNames) {
 				actions[n].time = n === "Idle" ? idle % durations.Idle : gait.time[n];
@@ -184,7 +192,7 @@ export function movement(actor, support) {
 			actions.ArmedReady.time = idle % actions.ArmedReady.getClip().duration;
 			actions.ArmedReady.setEffectiveWeight(armedBlend * (1 - moving));
 			actions.ArmedRun.time =
-				((phase + contact.Run + 1) % 1) * actions.ArmedRun.getClip().duration;
+				((phase + contacts.Run + 1) % 1) * actions.ArmedRun.getClip().duration;
 			actions.ArmedRun.setEffectiveWeight(armedBlend * moving);
 			mixer.update(0);
 		} else {
@@ -227,6 +235,21 @@ export function movement(actor, support) {
  const tuck=Math.sin(Math.PI*p.roll/30)
  model.getObjectByName('Hips').position.y+=.041*tuck*tuck
  }
+ if(fitted){
+            // Secondary response follows the mixer without moving the weapon chain.
+            const pulse=c.attack ? Math.sin(Math.PI*T.MathUtils.clamp(c.age/actions[next].getClip().duration/60,0,1)):0;
+            const across=next==='CutIn'?1:next==='CutOut'?-1:0;
+            follow=T.MathUtils.damp(follow,across*pulse,15,dt);
+            head.rotateY(-.076*follow);
+            head.rotateX((c.guard?.038:0)+.026*pulse);
+            const turnSpeed=turnStep/Math.max(dt,.001);
+            clothYaw=T.MathUtils.damp(clothYaw,clamp(-turnSpeed*.027-.19*follow,-.29,.29),8,dt);
+            const rollLift=p.roll ? Math.sin(Math.PI*p.roll/30):0;
+            clothLift=T.MathUtils.damp(clothLift,clamp(visualSpeed*.014+.086*pulse+.72*rollLift,0,.93),12,dt);
+            mantle.rotateY(.32*clothYaw);
+            hem.rotateY(clothYaw);
+            hem.rotateX(-clothLift);
+        }
  if (c.attack) {
  // Sample the same terrain angle as simulation during the active pass.
 			axis
@@ -239,14 +262,17 @@ export function movement(actor, support) {
  model.getObjectByName("Hips").position.y+=.047*T.MathUtils.smoothstep(c.age,33,41)
  }
  if (fade > 0 && age < fade) {
-			const u = T.MathUtils.smoothstep(age, 0, fade);
+			const u = fitted && !c.attack ? T.MathUtils.smootherstep(age,0,fade) : T.MathUtils.smoothstep(age, 0, fade);
 			for (const { b, fromP, fromQ } of bones) {
 				b.position.lerp(fromP, 1 - u);
 				b.quaternion.slerp(fromQ, 1 - u);
 			}
 		}
 		if (p.ground && (c.attack || c.guard || c.broken)) legs.conform();
-		state = next;
+		const gripProgress=c.equip ? (26-c.equip+alpha)/26 : 0;
+        const grip=c.equip ? T.MathUtils.smoothstep(c.armed?1-gripProgress:gripProgress,.34,.58) : Number(c.armed);
+        distribute(grip);
+        state = next;
 		root.userData.clip =
 			next === "gait" && c.armed
 				? visualSpeed > 0.15

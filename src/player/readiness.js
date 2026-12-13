@@ -2,6 +2,7 @@ import * as T from 'three'
 // Presentation only. Apply over the live mixer sample before IK and transition fades.
 export function readiness(model){
  const bone=n=>model.getObjectByName(n)
+ const fitted=!!bone('Chest')
  const hips=bone('Hips'),spine=bone('Spine'),head=bone('Head'),right=bone('RightArm'),fore=bone('RightForearm'),hand=bone('RightHand'),socket=bone('DrawnSocket')
  const left=bone('LeftArm'),elbow=bone('LeftForearm'),hem=bone('Hem'),mantle=bone('Mantle')
  const angles=new T.Euler(),q=new T.Quaternion(),parent=new T.Quaternion(),goal=new T.Vector3(),aim=new T.Vector3()
@@ -42,7 +43,7 @@ export function readiness(model){
   }
   // Keep a little space behind the belt. The authored Mantle and Hem remain the only cloth joints.
   mantle.rotateX(-.035-.035*armed)
-  hem.rotateX(-.065-.06*armed-.075*Sprint-.035*Run)
+  hem.rotateX(-.065-.06*armed-(fitted?.014:.075)*Sprint-(fitted?.01:.035)*Run)
   hem.rotateZ(.033*armed+.022*Math.sin(phase*2*Math.PI)*(1-Idle))
  }
  return {activity,apply,reset(){intent=linger=0}}

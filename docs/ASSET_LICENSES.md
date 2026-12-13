@@ -4,6 +4,10 @@ The project owner authorized the accepted AssetLab 012 game integration. The ori
 
 The owner supplied Adobe Mixamo motion for locomotion and combat. The game embeds edited, retargeted tracks on the original equipped character, including work derived from Run With Sword, Stable Sword Inward Slash and Outward Slash, Thrust Slash, Stand To Roll and Two Hand Sword Combo. [Adobe's Mixamo FAQ](https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html) permits royalty-free game use. No independent right to redistribute the motion library is granted here. Keep FBX downloads, raw tracks and authoring files private. The owner's Adobe account entitlement has not been independently audited.
 
+## Stage 2 Rookie Swordsman
+
+The owner authorized integration of Experiment 013.1. The ninth runtime model, rookie-013-1.glb, contains the project-built outfit, procedural textures, original insignia, accepted equipment and edited character animation. The Mixamo terms and account caveat above apply. The supplied Tripo Swordsman was a visual reference only. No Tripo geometry, textures or bakes are included. The revised run uses original curves informed by the supplied video and motion study. No source video, raw motion files, Blender projects or reference models are distributed here. No separate redistribution rights to reference materials are assumed.
+
 ## Historical B1-A and B1-B records
 
 ### Character asset provenance

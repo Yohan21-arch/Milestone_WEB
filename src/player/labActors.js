@@ -29,17 +29,26 @@ function actor(kind) {
 		actions = Object.fromEntries(
 			source.animations.map((c) => [c.name, mixer.clipAction(c)]),
 		);
+	const adaptiveHero = kind === "hero" && !!model.getObjectByName("Chest");
 	let tier = "",
 		active = "";
 	function lod(distance) {
 		const q = useGame.getState().quality;
-		const a = q === "Low" ? 4 : 8,
-			b = q === "Low" ? 10 : 18;
 		let t = tier || "Medium";
-		if (distance < a - 0.6) t = "High";
-		else if (distance > b + 1) t = "Low";
-		else if (distance > a + 0.6 && distance < b - 1) t = "Medium";
-		if (t !== tier) {
+        if (adaptiveHero && q === "Low") {
+            // Camera distance includes height. Use a narrower return band
+            // so a fast zoom or a cut cannot strand a distant mesh up close.
+            const near = tier === "High" ? 3.8 : 3.26;
+            const far = tier === "Low" ? 5.54 : 6.03;
+            t = distance < near ? "High" : distance > far ? "Low" : "Medium";
+        } else {
+            const near = q === "Low" ? 4 : 8;
+            const far = q === "Low" ? 10 : 18;
+            if (distance < near - 0.6) t = "High";
+            else if (distance > far + 1) t = "Low";
+            else if (distance > near + 0.6 && distance < far - 1) t = "Medium";
+        }
+        if (t !== tier) {
 			tier = t;
 			for (const o of parts) o.visible = o.name.endsWith("_" + t);
 		}
