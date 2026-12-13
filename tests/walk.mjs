@@ -32,12 +32,15 @@ route([[0,24],...roads[0],...roads[0].slice().reverse(),[0,24]],'roundtrip')
 route([[-135,68],[-94,68]],'bank')
 route([[-112,45],[-112,59]],'shallows')
 for(const s of [-1,1])for(const axis of ['x','z']){
+ const wall=d.solids.find(o=>o.tag==='boundary'&&s*o[axis]>0)
+ assert(wall)
+ const limit=Math.abs(wall[axis])-wall[axis==='x'?'w':'d']/2
  let ok=false
  for(let cross=-190;cross<=190;cross+=10){
- sim.place(...(axis==='x'?[s*245,cross]:[cross,s*245]))
+ sim.place(...(axis==='x'?[s*(limit-5),cross]:[cross,s*(limit-5)]))
  for(let i=0;i<140;i++)sim.tick({...base,yaw:axis==='x'?-s*Math.PI/2:s===1?Math.PI:0})
  const v=s*p.pos[axis]
- assert(v<250);if(v>249.5){ok=true;records.push({axis,s,cross,v});break}
+ assert(v<limit);if(v>limit-.5){ok=true;records.push({axis,s,cross,v});break}
  }
  assert(ok)
 }

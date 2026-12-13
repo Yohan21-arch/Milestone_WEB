@@ -9,7 +9,7 @@ import { visualSwordTrail } from "./adapter.mjs";
 import { bindReleasedSword } from "./released-socket.mjs";
 
 const vec = new T.Vector3();
-function actor(kind) {
+export function actor(kind) {
 	const source = characters[kind],
 		root = new T.Group(),
 		model = clone(source.scene),

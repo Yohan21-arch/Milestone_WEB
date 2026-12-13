@@ -269,6 +269,7 @@ export function encounter(sim: Simulation, solids: Solid[]) {
 	}
 	return {
 		enemies,
+		clearPath: nav.clear,
 		addEnemy(x: number, z: number) {
 			enemies.push(forestWolf(nav,{x,z}));
    // Independent homes normally never meet. Reject only inward motion into a live neighbour.

@@ -1,5 +1,5 @@
 import { pause, useGame } from "./state";
-export function controls(canvas: HTMLCanvasElement) {
+export function controls(canvas: HTMLCanvasElement, interact: () => void) {
   const keys = new Set<string>();
   const input = { yaw: 0, pitch: -0.018, range: 4.55, jump: false, dodge: false };
   const combat = { draw: false, attack: false, interrupt: false, gap: false };
@@ -13,7 +13,9 @@ export function controls(canvas: HTMLCanvasElement) {
     consume();
     input.jump = input.dodge = false;
   };
+  let releasingForDialogue = false;
   function lock() {
+    if (useGame.getState().dialogue) return;
     if (!useGame.getState().paused && useGame.getState().health > 0 && !document.pointerLockElement)
       canvas.requestPointerLock?.()?.catch(() => {}); // Right drag always works.
   }
@@ -21,6 +23,7 @@ export function controls(canvas: HTMLCanvasElement) {
     "mousedown",
     (e) => {
       if (
+        !useGame.getState().dialogue &&
         e.button === 0 &&
         document.pointerLockElement === canvas &&
         !useGame.getState().paused &&
@@ -38,8 +41,13 @@ export function controls(canvas: HTMLCanvasElement) {
       const locked = document.pointerLockElement === canvas;
       const was = useGame.getState().locked;
       useGame.setState({ locked });
-      if (!locked && was && useGame.getState().health > 0) pause();
-      if (locked && useGame.getState().paused) document.exitPointerLock();
+      if (!locked && was && !releasingForDialogue && useGame.getState().health > 0) pause();
+      releasingForDialogue = false;
+      const s = useGame.getState();
+      if (locked && (s.paused || s.dialogue)) {
+        releasingForDialogue = !!s.dialogue;
+        document.exitPointerLock();
+      }
     },
     options,
   );
@@ -55,6 +63,18 @@ export function controls(canvas: HTMLCanvasElement) {
     "keydown",
     (e) => {
       const s = useGame.getState();
+      if (s.dialogue) {
+        if (e.code === "Escape") {
+          e.preventDefault();
+          s.dialogue.cancel();
+        } else if (/^(Digit|Numpad)[1-9]$/.test(e.code)) {
+          e.preventDefault();
+          if (!e.repeat) s.dialogue.choose(Number(e.code.at(-1)) - 1);
+        } else if (e.repeat && (e.code === "Space" || e.code === "Enter")) {
+          e.preventDefault();
+        }
+        return;
+      }
       if (e.code === "Escape" && !e.repeat) {
         e.preventDefault();
         // A browser may swallow Escape and report only pointerlockchange.
@@ -64,6 +84,10 @@ export function controls(canvas: HTMLCanvasElement) {
       }
       if(e.code==="KeyM"&&!e.repeat&&!s.paused)useGame.setState({atlas:!s.atlas});
       if (!s.health || s.paused || e.metaKey || e.altKey) return;
+      if (e.code === "KeyT" && !e.repeat && !e.ctrlKey) {
+        interact();
+        return;
+      }
       if (!/^(Key[WASDHXFQEC]|Space|Shift(Left|Right)|Control(Left|Right))$/.test(e.code)) return;
       e.preventDefault();
       if (e.repeat) return;
@@ -82,7 +106,7 @@ export function controls(canvas: HTMLCanvasElement) {
     "mousemove",
     (e) => {
       const s = useGame.getState();
-      if (s.paused || (!s.locked && !(e.buttons & 2))) return;
+      if (s.dialogue || s.paused || (!s.locked && !(e.buttons & 2))) return;
       const rate = 0.0024 * s.sensitivity;
       input.yaw -= e.movementX * rate;
       input.pitch = Math.max(-0.32, Math.min(1.18, input.pitch + e.movementY * rate));
@@ -92,13 +116,14 @@ export function controls(canvas: HTMLCanvasElement) {
   canvas.addEventListener(
     "wheel",
     (e) => {
-      if (!useGame.getState().paused)
+      if (!useGame.getState().paused && !useGame.getState().dialogue)
         input.range = Math.max(2.65, Math.min(6.4, input.range + Math.sign(e.deltaY) * 0.35));
     },
     options,
   );
   const unsubscribe = useGame.subscribe((s, prev) => {
-    if (s.paused !== prev.paused) clear();
+    if (s.paused !== prev.paused || !!s.dialogue !== !!prev.dialogue) clear();
+    if (s.dialogue && !prev.dialogue) releasingForDialogue = document.pointerLockElement === canvas;
     if (s.restart !== prev.restart) {
       clear();
       Object.assign(input, { yaw: 0, pitch: -0.018, range: 4.55 });

@@ -1,3 +1,4 @@
+import { Dialogue } from "./Dialogue";
 import {places} from '../world/region.js';
 import { useEffect, useRef } from "react";
 import { useGame, pause, presets, type Quality } from "../core/state";
@@ -83,6 +84,7 @@ function Compass() {
 	);
 }
 const help = [
+	["T", "Talk"],
 	["M","Valley map"],
  ["W A S D", "Move"],
 	["C", "Hold to walk"],
@@ -287,6 +289,7 @@ export function HUD() {
 					</div></section>
 				)}
 			</div>
+			<Dialogue />
 			{paused ? <Settings /> : <Retry />}
 		</>
 	);

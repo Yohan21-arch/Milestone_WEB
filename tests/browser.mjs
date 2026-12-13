@@ -1,3 +1,4 @@
+import { layout } from "../src/world/settlement.js";
 import { launch } from "./launch.mjs";
 import assert from "node:assert/strict";
 const channel = process.env.BROWSER || "chrome";
@@ -141,13 +142,26 @@ try {
   assert.ok(Number(await meter("Stamina")) < 100);
   await wait((s) => s.pos.z < -27);
   await page.waitForTimeout(600);
-  assert.ok((await probe()).pos.z > -28);
+  // The road continues through Old Court. The actual perimeter is set by the valley layout.
+  const north = layout().solids.find(s => s.tag === "boundary" && s.z < 0);
+  assert.ok(north, "Missing northern perimeter collider");
+  const northEdge = north.z + north.d / 2;
+  const position = (await probe()).pos;
+  assert.ok(position.z > northEdge && position.z < -27, "Stay inside the valley on the north road");
   await key.up("Shift");
   await key.up("w");
   await reset();
   assert.equal(await meter("Stamina"), "100");
   assert.equal((await probe()).far, 125);
-  assert.equal((await probe()).geos, initial.geos);
+  // Terrain tiles are pooled. Compare consecutive restarts with the same
+  // camera and warmed Low preset instead of the cold pre-exploration cache.
+  const settledGeometry = async () => canvas.evaluate(async (element) => {
+    for (let i = 0; i < 10; i++) await new Promise(requestAnimationFrame);
+    return JSON.parse(element.dataset.probe).geos;
+  });
+  const warmed = await settledGeometry();
+  await reset();
+  assert.equal(await settledGeometry(), warmed, "Restart allocated extra geometries");
   await key.down("w");
   await wait((s) => s.pos.z < 23);
   await key.up("w");

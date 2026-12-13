@@ -1,4 +1,13 @@
 import { create } from "zustand";
+import type { Conversation } from "../npc/dialogue";
+type DialogueView = {
+  name: string;
+  profession: string;
+  speakerX: number;
+  page: NonNullable<Conversation["page"]>;
+  choose: (index: number) => void;
+  cancel: () => void;
+};
 export const presets = {
   Low: { ratio: 0.72, far: 125, map: 1024, detail: 0 },
   Medium: { ratio: 1, far: 160, map: 2048, detail: 1 },
@@ -7,6 +16,8 @@ export const presets = {
 export type Quality = keyof typeof presets;
 export const useGame = create(() => ({
   mx:0,mz:24,atlas:false,paused: false,
+  prompt: null as string | null,
+  dialogue: null as DialogueView | null,
   locked: false,
   help: false,
   quality: "Low" as Quality,
@@ -26,6 +37,7 @@ export const useGame = create(() => ({
   stats: "",
 }));
 export function pause() {
+  useGame.getState().dialogue?.cancel();
   useGame.setState({ paused: true });
   if (document.pointerLockElement) document.exitPointerLock();
 }

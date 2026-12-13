@@ -1,3 +1,4 @@
+import { residents } from "../npc/session";
 import {wolves} from '../world/region.js';
 import { useEffect, useRef } from "react";
 import { type RootState, useThree, useFrame } from "@react-three/fiber";
@@ -27,10 +28,11 @@ function session({ scene, camera, gl }: RootState) {
   const impacts = impactFeedback(scene,gl.domElement,camera);
   let warm=false;
   const stop = useGame.subscribe((s, prev) => {
-    if (s.paused && !prev.paused) fight.clear();
+    if ((s.paused && !prev.paused) || (s.dialogue && !prev.dialogue)) fight.clear();
   });
   const envgen=new T.PMREMGenerator(gl), room=new RoomEnvironment(), envTex=envgen.fromScene(room,.08);scene.environment=envTex.texture;scene.environmentIntensity=.48;room.dispose();envgen.dispose();
-  const actions = controls(gl.domElement),
+  const village = residents(scene, camera, sim, fight.c, fight.clearPath, height);
+  const actions = controls(gl.domElement, village.open),
     orbit = follow(sim, camera);
   const sun = new T.DirectionalLight("#ffe0ae", 2.28);
   sun.position.set(-39, 48, 25);
@@ -77,6 +79,7 @@ function session({ scene, camera, gl }: RootState) {
     if (snap) {
       sim.reset();
       hero.reset();
+      village.reset();
       fight.reset();
       wolf.reset();
       for (let i = 0; i < 10; i++)
@@ -88,6 +91,7 @@ function session({ scene, camera, gl }: RootState) {
     balance += dt;
     while (balance >= DT) {
       fight.tick(actions.read());
+      village.tick(DT);
       balance -= DT;
     }
     const alpha = balance / DT;
@@ -151,6 +155,7 @@ function session({ scene, camera, gl }: RootState) {
     const distance = orbit(pos, actions.input, dt, snap);
     hero.root.visible = distance > 0.64;
     hero.lod(camera.position.distanceTo(pos));wolf.lod(camera.position.distanceTo(wolf.root.position));env.plants.update(camera,quality,snap,sun);env.land.update(camera,quality);env.peaks.position.copy(camera.position);env.sky.position.copy(camera.position);
+    village.frame(dt);
     if(!warm){warm=true;gl.compile(scene,camera)}
 
     const heading = ((Math.round((-actions.input.yaw * 180) / Math.PI) % 360) + 360) % 360;
@@ -190,6 +195,7 @@ function session({ scene, camera, gl }: RootState) {
     frame,
     close() {
       impacts.close();envTex.dispose();scene.environment=null;stop();
+      village.close();
       actions.dispose();
       wolf.close();
       sim.dispose();
