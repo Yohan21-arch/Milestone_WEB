@@ -76,4 +76,29 @@ export function populate({trees,place,box,plants,houses,rng},population){
    const s=.72+rng()*.9
    place(i%11?'grass_cluster':'forest_bush',x,height(x,z)-.03,z,rng()*6,[s,s,s],'ground')
  }
+
+ // Decorative pass follows all accepted placement draws. Never advance the collision RNG before then.
+ for(const [id,x,z,a=0,s=1] of [
+  ['well',-5.2,29.8],['cart',-12.4,44.96,1.37],['cart',-36,51.8,1.81,.9],
+  ['cart',-171,68.7,1.44],['cordwood',-6.5,34.6,1.45],['cordwood',6.65,35.33,-1.45],
+  ['cordwood',-6.1,15.64],['cordwood',5.92,29.81],['cordwood',-61.2,150.86,1.56,.84],
+  ['crate',-56.14,156.67,.32,.91],['crate',-55.44,156.82,-.21,.67],['crate',-60.2,151.22,.3],
+  ['crate',-161,67.2],['crate',-159.97,67.46,.23,.81],['crate',-17.15,45,.4],
+  ['crate',-6.45,40.43,.3],['crate',5.99,36.73,.25],['crate',6.8,36.7,-.12,.68],
+  ['sign',-3.42,26.9,-.48],['fence',-9,29.75,.07],['fence',-12,30,-.15],
+  ['fence',14,34.46,.17],['fence',17,34.28,-.05]
+ ])prop(id,x,z,a,s,.029)
+ for(const [x,z] of [[-6,-20],[6,-22],[7,-26],[-6,-31],[4,-34],[-8,-26],[5,-21],...forts]){
+  prop('scree',x,z,rng()*6,1.37)
+  for(let j=0;j<6;j++){
+    const a=x+rng()*2-1,b=z+rng()*1.2-.6
+    place(j%2?'fern':'grass_cluster',a,height(a,b)-.01,b,rng()*6,[.78,.76,.78],'ground').rank=.15
+  }
+ }
+ for(const [x,z] of [...houses,...plots])for(let i=0;i<11;i++){
+   const a=x+(i%2===0?1:-1)*(4.7+rng()*.6),b=z+rng()*8-4
+   if(road(a,b)<.21)continue
+   const s=.57+rng()*.69
+   place(i%4?'grass_cluster':'forest_bush',a,height(a,b)-.025,b,rng()*6,[s,s,s],'ground').rank=.22
+ }
 }

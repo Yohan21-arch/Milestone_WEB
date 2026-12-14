@@ -125,3 +125,39 @@ test("village paths clear actual solids and residents yield to the player", () =
 	assert.ok(distance(courier, start) > 0);
 	assert.throws(() => interactions(village, graphs, () => false));
 });
+
+test("the valley roster preserves the six work assignments and two seated hunters", () => {
+	const nav = navigation(layout().solids);
+	const { people } = interactions(village, graphs, nav.clear);
+	assert.equal(people.length, 30);
+	const roster = new Map(village.map((def) => [def.id, def]));
+	assert.equal(roster.size, 30);
+	for (const [id, model] of Object.entries({
+		bram: "Warden",
+		edric: "Smith",
+		rowan: "Merchant",
+		bryn: "Farmer",
+		alden: "Guard",
+		jory: "Guard",
+		hal: "HunterOak",
+		ivo: "HunterAsh",
+	}))
+		assert.equal(roster.get(id)?.model, model, id);
+	const hunters = people.filter((n) => n.def.seated);
+	assert.deepEqual(hunters.map((n) => n.def.id).sort(), ["hal", "ivo"]);
+	for (const n of hunters) {
+		const { x, z } = n;
+		for (const active of [false, true, false]) {
+			advance(n, people, { x, z }, active, nav.clear, 1 / 60);
+			assert.equal(n.state, active ? "interacting" : "idle");
+			assert.deepEqual([n.x, n.z], [x, z]);
+		}
+	}
+	const ward = conversation("bram", graphs.warden);
+	for (const [index, topic] of ["duties", "valley", "hunt"].entries()) {
+		ward.choose(ward.page, index);
+		assert.equal(ward.page?.id, topic);
+		ward.choose(ward.page, 0);
+		assert.equal(ward.page?.id, "start");
+	}
+});

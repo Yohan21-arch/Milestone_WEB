@@ -1,3 +1,5 @@
+import {gloves} from '../player/gloves.js'
+import {loadCivilians} from '../npc/wardrobe.js'
 import {prepareMotion} from '../player/humanoid.js'
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
@@ -31,7 +33,7 @@ export async function loadAssets() {
 		Object.entries(names).map(async ([key, file]) => {
    const load = async (name) => {
     const asset = await loader.loadAsync("/models/" + name + ".glb");
-    if (key === "hero" && name !== fallback) prepareMotion(asset);
+    if (key === "hero" && name !== fallback) {prepareMotion(asset);asset.scene.traverse(m=>{if(m.isSkinnedMesh&&m.name.startsWith('Gauntlets_'))gloves(m)})}
     return [key, asset];
    };
    try {
@@ -43,7 +45,8 @@ export async function loadAssets() {
    }
   }),
 	);
-	await soilReady;soilImage=decoded;let houseMat;
+	await loadCivilians(loader,characters,resources,textures);
+ await soilReady;soilImage=decoded;let houseMat;
 	for (const [key, g] of files) {
 		g.scene.traverse((o) => {
 			if (!o.isMesh) return;

@@ -12,6 +12,7 @@ export type Definition = {
 	tint: number;
 	clips: { idle: string; walk: string };
 	routine: "idle" | "patrol";
+	seated?: boolean;
 	waypoints?: Point[];
 };
 type State =
@@ -28,7 +29,7 @@ export function inhabitant(def: Definition) {
 		...def.spawn,
 		state: def.routine as State,
 		available: true,
-		waypoint: 0,
+		waypoint: def.model === "Farmer" ? 1 : 0,
 		wait: 0,
 		moving: false,
 	};
@@ -55,6 +56,10 @@ export function advance(
 		n.state = "inactive";
 		return;
 	}
+	if (n.def.seated || ["Smith", "Merchant"].includes(n.def.model)) {
+		n.state = talking ? "interacting" : "idle";
+		return;
+	}
 	const face = Math.atan2(n.x - player.x, n.z - player.z);
 	const move = (x: number, z: number) => {
 		const to = { x, z };
@@ -71,7 +76,7 @@ export function advance(
 	// Yield to the player without adding dynamic blockers to the Rapier motor.
 	if (gap < 0.8) {
 		for (const angle of [face, face + 1.1, face - 1.1]) {
-			const step = Math.min(0.8 - gap, dt * 10);
+			const step = Math.min(0.8 - gap, dt * 2.35);
 			if (move(n.x + Math.sin(angle) * step, n.z + Math.cos(angle) * step))
 				break;
 		}
@@ -90,6 +95,8 @@ export function advance(
 		n.wait = 0.35;
 	}
 	if (n.wait > 0) {
+		if (n.def.model === "Farmer" && n.state === "patrol")
+			turn(n, n.def.spawn.yaw, dt);
 		n.wait -= dt;
 		return;
 	}
@@ -101,7 +108,8 @@ export function advance(
 		n.state = routine;
 		if (routine === "patrol" && waypoints?.length) {
 			n.waypoint = (n.waypoint + 1) % waypoints.length;
-			n.wait = 1.8;
+			n.wait =
+				n.def.model === "Farmer" ? 7.5 : 1.45 + Math.abs(n.def.spawn.x % 2.1);
 		} else turn(n, spawn.yaw, dt);
 		return;
 	}

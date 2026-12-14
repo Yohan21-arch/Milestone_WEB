@@ -357,3 +357,7 @@ dialog p {
 dialog{max-height:94vh;overflow:auto}
 
 @media(max-width:520px){.hud aside{top:121px;padding:8px 10px 10px 20px;max-width:calc(100vw - 32px)} .fieldHelp{max-height:min(48vh,calc(100vh - 292px))}.atlasKey{display:none}}
+
+.atlas{background:#e7cd96;outline:2px solid #52341d;box-shadow:0 0 0 5px #bd9454,0 14px 88px #090b0cdd}
+.atlas i{width:14px;height:14px;background:#ae2517;border:3px solid #fff4ca;box-shadow:0 0 0 2px #541c0c,0 0 0 6px #ae251738}
+.atlas footer{background:#382c21;color:#f4ddb1;letter-spacing:.055em}

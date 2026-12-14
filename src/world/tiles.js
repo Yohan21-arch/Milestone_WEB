@@ -1,3 +1,4 @@
+import {grain,meadow} from './meadow.js'
 import {soilImage} from './assets.js'
 import * as T from 'three'
 import {river} from './region.js'
@@ -47,7 +48,7 @@ function stream(){
 export function tiles(group){
  const map=new T.Texture(soilImage);map.needsUpdate=true;map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
  const material=new T.MeshLambertMaterial({map})
- const water=stream();group.add(water)
+ const detail=grain(material), grass=meadow(group);const water=stream();group.add(water)
  const live=new Map(),pool=[],fine=index(false),coarse=index(true)
  let loads=0,drops=0,passes=0,peakMs=0,lastQ='',lastX=1e4,lastZ=1e4,swaps=0
  function bind(x,z){
@@ -69,7 +70,7 @@ export function tiles(group){
    return m
  }
  function update(camera,q){
-   const {x,z}=camera.position
+   grass.update(camera,q);const {x,z}=camera.position
    if(lastQ===q&&(x-lastX)**2+(z-lastZ)**2<2.25)return
    const start=performance.now()
    passes++;lastQ=q;lastX=x;lastZ=z
@@ -92,6 +93,6 @@ export function tiles(group){
  return {map,update,stats:()=>({live:live.size,spare:pool.length,loads,drops,swaps,passes,peakMs}),close(){
    for(const o of live.values())pool.push(o.m)
    for(const m of pool){m.removeFromParent();m.geometry.dispose()}
-   pool.length=0;live.clear();material.dispose();map.dispose();water.geometry.dispose();water.material.dispose()
+   pool.length=0;grass.close();detail.dispose();live.clear();material.dispose();map.dispose();water.geometry.dispose();water.material.dispose()
  }}
 }

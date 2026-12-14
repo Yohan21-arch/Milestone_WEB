@@ -19,7 +19,13 @@ export function simulate(solids: Solid[]) {
   // Only local proxies enter Rapier. Keep every collider descriptor and the full ground.
   // Expand by each footprint's radius so rail ends and the four perimeter faces are never missed.
   const cells=new Map<number,{x:number,z:number,r:number,items:Solid[],live:R.Collider[]}>()
-  for(const s of solids){
+  // Only solid work surfaces block the player. Keep line of sight over the counters.
+  const stationBoxes: Solid[] = [
+    {x:5.09,z:34.98,y:height(3.8,35.1)+1.39,w:1.27,h:2.98,d:1.06,round:false},
+    {x:3.72,z:35.86,y:height(3.8,35.1)+.37,w:.58,h:.79,d:.33,round:false},
+    {x:-163.25,z:69.03,y:height(-163.25,68.2)+.36,w:1.17,h:.82,d:.65,round:false}
+  ]
+  for(const s of [...solids,...stationBoxes]){
     const a=Math.floor(s.x/24),b=Math.floor(s.z/24),k=a+b*64
     if(!cells.has(k))cells.set(k,{x:24*a+12,z:24*b+12,r:0,items:[],live:[]})
     const bin=cells.get(k)!

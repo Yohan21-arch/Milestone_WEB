@@ -165,7 +165,7 @@ export function grounding(root, model, support) {
             if(fitted && !leg.locked && cycle>duty){
                 z-=.065*running*Math.sin(Math.PI*u)**2*smooth(u,.18,.53);
             }
-			const lateral = side*(.104+(fitted?.126*w.Idle*(1-armed):0)+.009*moving-(fitted?.034*(run+sprint):0)+armed*(.034+.031*intensity)*(w.Idle+.65*walk))
+			const lateral = side*(.104+(fitted?.058*w.Idle*(1-armed):0)+.009*moving-(fitted?.034*(run+sprint):0)+armed*(.034+.031*intensity)*(w.Idle+.65*walk))
  const stagger=side*(.045+armed*(.035+.103*intensity))*w.Idle
 			target
 				.set(lateral, 0, z * moving + stagger)
@@ -220,7 +220,7 @@ export function grounding(root, model, support) {
 				world,
 				smooth(lift, 0.01, 0.16) * (fitted?.88:.76),
 			);
-			if(fitted)leg.orientation.multiply(rot.setFromAxisAngle(up,-side*.54*w.Idle*(1-.52*armed)));
+			if(fitted)leg.orientation.multiply(rot.setFromAxisAngle(up,-side*.28*w.Idle*(1-.52*armed)));
             hip.setFromMatrixPosition(leg.thigh.matrixWorld);
             const reach = leg.a + leg.b - 0.004;
 			const vertical = Math.sqrt(

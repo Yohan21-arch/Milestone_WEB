@@ -34,7 +34,7 @@ function session({ scene, camera, gl }: RootState) {
   const village = residents(scene, camera, sim, fight.c, fight.clearPath, height);
   const actions = controls(gl.domElement, village.open),
     orbit = follow(sim, camera);
-  const sun = new T.DirectionalLight("#ffe0ae", 2.28);
+  const sun = new T.DirectionalLight("#ffe4bb", 2.12);
   sun.position.set(-39, 48, 25);
   sun.castShadow = true;
   Object.assign(sun.shadow.camera, { left: -52, right: 52, bottom: -52, top: 52, near: 1, far: 145 });
@@ -47,9 +47,18 @@ function session({ scene, camera, gl }: RootState) {
     new T.CircleGeometry(0.54, 20),
     new T.MeshBasicMaterial({ color: 0x341d28, transparent: true, depthWrite: false }),
   );
+  // Feather the contact patch rather than rendering a hard disk.
+  const bytes=new Uint8Array(64*64*4)
+  for(let j=0;j<64;j++)for(let i=0;i<64;i++)bytes.set([255,255,255,Math.round(255*Math.max(0,1-((i-31.5)**2+(j-31.5)**2)/1024)**1.4)],4*(j*64+i))
+  const contactTex=new T.DataTexture(bytes,64,64)
+  contactTex.magFilter=T.LinearFilter;contactTex.needsUpdate=true;shade.material.map=contactTex
+  const fire=new T.PointLight(0xff933b,0,4)
+  fire.position.set(-58,height(-58,155)+.63,155)
+  env.group.add(fire)
+  let clock=0
   const normal = new T.Vector3(),
     axis = new T.Vector3(0, 0, 1);
-  const fill = new T.HemisphereLight("#ffefec", "#c0bed4", 1.65);
+  const fill = new T.HemisphereLight("#e0ecfc", "#bbab94", 1.42);
   env.group.name = "Valley";
   sun.name = "Sun";
   shade.name = "GroundShadow";
@@ -68,7 +77,7 @@ function session({ scene, camera, gl }: RootState) {
       const { map, far } = presets[quality];
       camera.far = far;
       camera.updateProjectionMatrix();
-      scene.fog = new T.FogExp2("#ced8db", quality === "Low" ? 0.012 : 0.0105);
+      scene.fog = new T.FogExp2("#cdd5d8", quality === "Low" ? 0.013 : 0.0113);
 
       sun.shadow.map?.dispose();
       sun.shadow.map = null;
@@ -151,7 +160,12 @@ function session({ scene, camera, gl }: RootState) {
       .normalize();
     shade.quaternion.setFromUnitVectors(axis, normal);
     shade.position.set(pos.x, floor + 0.026, pos.z);
-    shade.material.opacity = 0.29 / Math.max(1, 1 + pos.y - floor);
+    clock+=dt
+    const camp=pos.z>120
+    if(camp)fire.position.set(-58,height(-58,155)+.63,155)
+    else fire.position.set(5.08,height(3.8,35.1)+1.03,35.24)
+    fire.intensity=quality!=='Low'&&fire.position.distanceToSquared(pos)<324?2.4+.28*Math.sin(clock*11)+.14*Math.cos(clock*23):0
+    shade.material.opacity = 0.56 / Math.max(1, 1 + pos.y - floor);
     const distance = orbit(pos, actions.input, dt, snap);
     hero.root.visible = distance > 0.64;
     hero.lod(camera.position.distanceTo(pos));wolf.lod(camera.position.distanceTo(wolf.root.position));env.plants.update(camera,quality,snap,sun);env.land.update(camera,quality);env.peaks.position.copy(camera.position);env.sky.position.copy(camera.position);
@@ -204,7 +218,7 @@ function session({ scene, camera, gl }: RootState) {
       env.close();
       hero.close();
       shade.geometry.dispose();
-      shade.material.dispose();
+      shade.material.dispose();contactTex.dispose();fire.dispose();
       sun.dispose();
     },
   };

@@ -1,3 +1,4 @@
+import { attacks } from '../combat/rules.ts';
 import {articulation} from './humanoid.js'
 import {readiness} from './readiness.js'
 import * as T from "three";
@@ -257,7 +258,13 @@ export function movement(actor, support) {
 				.applyQuaternion(inverse.copy(upper.parent.quaternion).invert());
 			upper.quaternion.premultiply(pitchOffset.setFromAxisAngle(axis, c.pitch));
 		}
-		if(next==="Drive"&&c.age>=33){
+		if(fitted && c.attack){
+    const def=attacks[c.attack],end=def.windup+def.active
+    // Leave the active swing and its last interpolated segment completely intact.
+    const u=T.MathUtils.smootherstep(c.age-1+alpha,end,end+Math.min(12,def.recovery-2))
+    if(u>0)stance.recover(u)
+ }
+ if(next==="Drive"&&c.age>=33){
  // Follow-through remains outside the active interval. Start the visual settle into ready.
  model.getObjectByName("Hips").position.y+=.047*T.MathUtils.smoothstep(c.age,33,41)
  }

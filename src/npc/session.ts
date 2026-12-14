@@ -1,4 +1,4 @@
-import { Vector3, type Camera, type Scene } from "three";
+import { Frustum, Matrix4, Vector3, type Camera, type Scene } from "three";
 import type { Simulation } from "../core/simulation.ts";
 import type { CombatState } from "../combat/encounter.ts";
 import { useGame } from "../core/state";
@@ -20,6 +20,8 @@ export function residents(
 		residentView(scene, n, support, (i + 0.5) / world.people.length),
 	);
 	const p = sim.p;
+	const frustum = new Frustum(),
+		projection = new Matrix4();
 	const observer = () => ({ x: p.pos.x, z: p.pos.z, facing: p.facing });
 	function safe() {
 		const s = useGame.getState();
@@ -95,6 +97,12 @@ export function residents(
 			const prompt = target?.def.name ?? null;
 			if (useGame.getState().prompt !== prompt) useGame.setState({ prompt });
 			camera.updateMatrixWorld();
+			frustum.setFromProjectionMatrix(
+				projection.multiplyMatrices(
+					camera.projectionMatrix,
+					camera.matrixWorldInverse,
+				),
+			);
 			for (const [i, n] of world.people.entries()) {
 				views[i].frame(
 					p.pos,
@@ -102,6 +110,7 @@ export function residents(
 					dt,
 					show && distance(n, p.pos) < 10 && clear(p.pos, n),
 					target === n,
+					frustum,
 				);
 			}
 		},

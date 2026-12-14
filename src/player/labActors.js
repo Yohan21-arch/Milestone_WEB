@@ -1,3 +1,4 @@
+import {fitPalm} from './palm.js'
 import * as T from "three";
 import { clone } from "three/addons/utils/SkeletonUtils.js";
 import { characters } from "../world/assets.js";
@@ -92,7 +93,7 @@ export function labHero(support) {
 	root.name = "Player";
 	root.userData.model = "swordsman";
 	const motion = movement(a, support),
-		release = bindReleasedSword(root);
+		release = bindReleasedSword(root), palm=fitPalm(root);
 	const trailGeo = new T.BufferGeometry(),
 		buffer = new Float32Array(18);
 	trailGeo.setAttribute("position", new T.BufferAttribute(buffer, 3));
@@ -113,14 +114,17 @@ export function labHero(support) {
 		tip = new T.Vector3(),
 		prevB = new T.Vector3(),
 		prevT = new T.Vector3();
-	let tracing = false;
+	let posed=false, tracing = false;
 	let lastSwing = 0;
 	function pose(p, dt, alpha, c) {
-		const n = motion.step(p, dt, alpha, c);
+		if(dt===0 && posed)return
+        palm.restore();
+        posed=true;const n = motion.step(p, dt, alpha, c);
 		root.updateMatrixWorld(true);
 		if (c.equip) release(n, 26 - c.equip + alpha);
 		else if (c.armed) release("Draw", 26);
-		const active = c.attack && phase(c.attack, c.age) === "active";
+		palm.apply(c,alpha,dt);
+        const active = c.attack && phase(c.attack, c.age) === "active";
 		const on = visualSwordTrail(root, base, tip, !!active);
 		trail.visible = on && tracing && lastSwing === c.swings;
 		lastSwing = c.swings;
@@ -140,7 +144,7 @@ export function labHero(support) {
 		...a,
 		pose,
 		reset() {
-			motion.reset();
+			posed=false;palm.restore();motion.reset();
 			tracing = false;
 			trail.visible = false;
 		},
