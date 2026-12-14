@@ -1,6 +1,12 @@
 # Alderfall village interactions
 
-Phase 2.1 uses three development placeholders. The player and villagers have independent skeletons and animation mixers. The villagers share the loaded Rookie geometry and textures, hide equipment and tint their outfits. The same adapter also supports the Stage 1 fallback.
+## Phase 2.2
+
+The accepted roster has 30 residents. Each has an independent mixer and skeleton. The [civilian wardrobe](../src/npc/wardrobe.js) and [profession library](../src/npc/professions.js) batch selected modules per appearance and LOD. The Stage 1 player fallback remains independent of the NPC models.
+
+Bram surveys Alderfall at the green standards. His three Warden topics use fixed notes pending the author's lines. Edric works the forge, Rowan runs the Reedbank stall, Bryn tends the western field and Alden and Jory guard the roads. Hal and Ivo stay seated at the hunting camp. Activities yield to conversation and resume afterward. The forge, anvil and counter have player collision. Most small decorations are visual only.
+
+See the [integration checks](PHASE_2_2.md) and [asset provenance](ASSET_LICENSES.md).
 
 ## Phase 2.1 acceptance
 
@@ -20,7 +26,7 @@ Face a nearby resident and press **T** when the prompt appears. Select a reply w
 
 [Scene](../src/core/Scene.tsx) advances [routines](../src/npc/routine.ts) on the existing fixed tick. [Interaction](../src/npc/interaction.ts) filters by availability, radius, facing and the encounter's indexed collision queries. It ranks eligible speakers by distance plus a turn penalty and holds one active conversation. [Dialogue](../src/npc/dialogue.ts) owns node history, reply conditions and typed hooks. A response from an old page cannot advance the current page.
 
-[Session](../src/npc/session.ts) connects these modules to the game store. The replaceable [dialogue panel](../src/ui/Dialogue.tsx) receives the speaker, page and callbacks. [Presentation](../src/npc/view.js) samples ground support under the feet, projects labels and switches from Medium to Low at 5 m. Animation updates drop from every frame to approximately 24 and 10 Hz at 7 and 18 m. Rendering stops at 40 m and routines sleep beyond 42 m.
+[Session](../src/npc/session.ts) connects these modules to the game store. The replaceable [dialogue panel](../src/ui/Dialogue.tsx) receives the speaker, page and callbacks. [Presentation](../src/npc/view.js) samples ground support under the feet, projects labels and switches from High to Medium at 4.1 m and Low at 10 m. Animation updates drop from every frame to approximately 24 and 10 Hz at 6 and 18 m. Rendering stops at 40 m and routines sleep beyond 42 m.
 
 ## Adding a resident in Phase 2.2
 
@@ -37,4 +43,4 @@ Face a nearby resident and press **T** when the prompt appears. Select a reply w
 ```
 
 4. For a future flag check, supply a `flag` predicate through the fourth argument of `interactions`. The optional `dispatch` callback receives the speaker ID and a typed mission or trade reference. The demo supplies neither callback.
-5. Register a new appearance in the model factory in `view.js`. Check the [rig standard](HUMANOID_RIG_STANDARD_V1.md), clip names, independent skeleton, material ownership, foot height and LOD meshes. Verify the approach from both sides, interruption, restart and fallback. The focused checks are in [npc.test.ts](../tests/npc.test.ts).
+5. Register a new appearance in `wardrobe.js` or `professions.js` and any special activity in `view.js`. Check the [rig standard](HUMANOID_RIG_STANDARD_V1.md), clip names, independent skeleton, material ownership, foot height and LOD meshes. Verify the approach from both sides, interruption, restart and fallback. The focused checks are in [npc.test.ts](../tests/npc.test.ts).

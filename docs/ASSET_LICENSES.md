@@ -8,6 +8,19 @@ The owner supplied Adobe Mixamo motion for locomotion and combat. The game embed
 
 The owner authorized integration of Experiment 013.1. The ninth runtime model, rookie-013-1.glb, contains the project-built outfit, procedural textures, original insignia, accepted equipment and edited character animation. The Mixamo terms and account caveat above apply. The supplied Tripo Swordsman was a visual reference only. No Tripo geometry, textures or bakes are included. The revised run uses original curves informed by the supplied video and motion study. No source video, raw motion files, Blender projects or reference models are distributed here. No separate redistribution rights to reference materials are assumed.
 
+## Stage 2 civilian, profession and environment assets
+
+The project owner accepted AssetLab 014 v002, 015 and 016 and authorized integration on develop/stage2. The following original assets are for use in Milestone WEB. This record grants no separate licence to redistribute source libraries.
+
+| Runtime file | Source and use |
+|---|---|
+| civilian-F-v002.glb and civilian-M-v002.glb | Experiment 014 v002. Locally authored Blender meshes, two embedded atlas maps per library, 66-joint civilian rigs and seven in-place actions. Selected idle and walk rotations adapt the accepted Rookie motion. |
+| professions-v001.glb | Experiment 015. Locally authored modular outfits, tools, portraits, two embedded maps and fourteen actions. Uses the same civilian rig and motion provenance. |
+| soil.png and valley.svg | Experiment 016. Original procedural terrain bake and coordinate-derived vector map replacing the earlier assets at their existing paths. |
+| Runtime geometry and shading | Original Three.js station props, camp furniture, settlement decorations, vegetation detail, NPC tailoring, gauntlets and pose adjustments. |
+
+The Adobe game-use terms and account caveat above apply to inherited motion. The supplied character and landscape images, player captures and Terrain3D archive were references only. No external art, Terrain3D code, raw motion, Blender sources or review media ship with this change.
+
 ## Historical B1-A and B1-B records
 
 ### Character asset provenance
