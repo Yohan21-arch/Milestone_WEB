@@ -21,6 +21,12 @@ The project owner accepted AssetLab 014 v002, 015 and 016 and authorized integra
 
 The Adobe game-use terms and account caveat above apply to inherited motion. The supplied character and landscape images, player captures and Terrain3D archive were references only. No external art, Terrain3D code, raw motion, Blender sources or review media ship with this change.
 
+## Phase 2.4 Pack Boar
+
+Experiments 017 v001 and v002 contain Tripo-derived work. Redistribution rights remain unverified. The accepted v002 GLB, embedded textures, original Tripo input and Blender sources stay in the private AssetLab. The repository includes original game code for the encounter, eye shader, survival props and pose adapter. It includes no new model, texture or media files for this phase.
+
+The optional development loader serves the private GLB from outside the checkout over loopback. Production builds and clean checkouts can play the valley without either boar encounter. [Setup and acceptance](PHASE_2_4.md).
+
 ## Historical B1-A and B1-B records
 
 ### Character asset provenance

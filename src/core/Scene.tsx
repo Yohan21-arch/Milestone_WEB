@@ -1,3 +1,7 @@
+import {potion,campfires} from '../combat/survival.ts'
+import {characters} from '../world/assets.js'
+import {beastView} from '../combat/beastView.js'
+import {combatOverlay} from '../combat/overlay'
 import { residents } from "../npc/session";
 import {wolves} from '../world/region.js';
 import { useEffect, useRef } from "react";
@@ -22,16 +26,18 @@ function session({ scene, camera, gl }: RootState) {
     height = supportField(env.solids),
     hero = character(height);
   gl.initTexture(env.land.map);
-  const fight = encounter(sim, env.solids),
+  const fight = encounter(sim, env.solids, 'boar' in characters),
     wolf = wolfModel();
   for(const [x,z] of wolves)fight.addEnemy(x,z);
+  const pack=fight.beasts.map(e=>beastView(scene,e))
+  const overlay=combatOverlay(scene,camera,fight)
   const impacts = impactFeedback(scene,gl.domElement,camera);
   let warm=false;
   const stop = useGame.subscribe((s, prev) => {
     if ((s.paused && !prev.paused) || (s.interaction && !prev.interaction)) fight.clear();
   });
   const envgen=new T.PMREMGenerator(gl), room=new RoomEnvironment(), envTex=envgen.fromScene(room,.08);scene.environment=envTex.texture;scene.environmentIntensity=.48;room.dispose();envgen.dispose();
-  const village = residents(scene, camera, sim, fight.c, fight.clearPath, height);
+  const village = residents(scene, camera, sim, fight.c, fight.clearPath, height, fight.beasts.length > 0);
   const actions = controls(gl.domElement, village.open),
     orbit = follow(sim, camera);
   const sun = new T.DirectionalLight("#ffe4bb", 2.12);
@@ -91,6 +97,20 @@ function session({ scene, camera, gl }: RootState) {
       village.reset();
       fight.reset();
       wolf.reset();
+      for(const b of pack)b.reset()
+      overlay.reset()
+      if(import.meta.env.DEV){
+        const home=fight.beasts[Number(new URLSearchParams(location.search).get("encounter"))-1]?.home
+        if(home)sim.place(home.x,home.z+15.5)
+        if(new URLSearchParams(location.search).has('camp')){
+          const fire=campfires[0]
+          sim.place(fire.x-.6,fire.z+2.15)
+          Object.assign(actions.input,{yaw:-.33,pitch:.24,range:4.1})
+          fight.c.health=45
+          sim.p.stamina=32
+          sim.p.rest=300
+        }
+      }
       for (let i = 0; i < 10; i++)
         sim.tick({ forward: 0, right: 0, jump: false, dodge: false, sprint: false, yaw: 0 });
       revision = s.restart;
@@ -113,7 +133,7 @@ function session({ scene, camera, gl }: RootState) {
     wolf.root.visible=Math.hypot(pos.x-w.x,pos.z-w.z)<65;if(wolf.root.visible)wolf.pose(w,dt);
     const combatState = !c.health
       ? "Defeated"
-      : c.broken
+      : c.drinking?"Drinking":c.resting?"Resting":c.parry?"Parrying":c.broken
         ? "Guard broken"
         : c.equip
           ? c.armed
@@ -136,6 +156,7 @@ function session({ scene, camera, gl }: RootState) {
       feedback = c.notice ? c.feedback : "";
     if (
       s.health !== c.health ||
+      s.potions!==c.potions||s.drinkProgress!==Math.round(c.drinking*100/potion.duration)||s.parryCooldown!==Math.ceil(c.parryCooldown/6)||
       s.wolfHealth !== w.health ||
       s.wolfMode !== w.mode ||
       s.combatState !== combatState ||
@@ -145,6 +166,7 @@ function session({ scene, camera, gl }: RootState) {
     ) {
       useGame.setState({
         health: c.health,
+        potions:c.potions,drinkProgress:Math.round(c.drinking*100/potion.duration),parryCooldown:Math.ceil(c.parryCooldown/6),
         wolfHealth: w.health,
         wolfMode: w.mode,
         combatState,
@@ -166,7 +188,10 @@ function session({ scene, camera, gl }: RootState) {
     else fire.position.set(5.08,height(3.8,35.1)+1.03,35.24)
     fire.intensity=quality!=='Low'&&fire.position.distanceToSquared(pos)<324?2.4+.28*Math.sin(clock*11)+.14*Math.cos(clock*23):0
     shade.material.opacity = 0.56 / Math.max(1, 1 + pos.y - floor);
-    const distance = orbit(pos, actions.input, dt, snap);
+    const distance = orbit(pos, actions.input, dt, snap, fight.lock.current, !!c.resting);
+    camera.updateMatrixWorld();
+    for(const b of pack)b.frame(pos,camera,dt)
+    overlay.frame(dt,pos,s.paused||s.atlas||!!s.interaction||!c.health);
     hero.root.visible = distance > 0.64;
     hero.lod(camera.position.distanceTo(pos));wolf.lod(camera.position.distanceTo(wolf.root.position));env.plants.update(camera,quality,snap,sun);env.land.update(camera,quality);env.peaks.position.copy(camera.position);env.sky.position.copy(camera.position);
     village.frame(dt);
@@ -212,6 +237,8 @@ function session({ scene, camera, gl }: RootState) {
       village.close();
       actions.dispose();
       wolf.close();
+      overlay.close()
+      for(const b of pack)b.close()
       sim.dispose();
       scene.remove(env.group, hero.root, sun,sun.target, fill, shade, wolf.root);
       scene.fog = null;

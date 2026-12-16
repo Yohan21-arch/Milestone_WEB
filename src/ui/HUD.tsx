@@ -1,3 +1,4 @@
+import { characters } from "../world/assets.js";
 import { Reader } from "./Reader";
 import { Dialogue } from "./Dialogue";
 import {places} from '../world/region.js';
@@ -32,6 +33,18 @@ function Crest() {
 		</svg>
 	);
 }
+function Potion(){
+ const count=useGame(s=>s.potions),remaining=useGame(s=>s.drinkProgress)
+ return <output className="potion" aria-label="Health potions">
+ <kbd>H</kbd>
+ <svg viewBox="0 0 20 23" width="16" height="19" aria-hidden="true">
+ <path d="M7 3h6v4c0 2 5 3 5 8s-3 7-8 7-8-2-8-7 5-6 5-8Z" fill="#551d23" stroke="#e5c18a" />
+ <path d="M4 13q3-2 6 0t6 0q2 7-6 7t-6-7" fill="#e34d49"/><path d="M6 2h8" stroke="#ffdc96" strokeWidth="3" />
+ </svg>
+ <span>{remaining?"Drinking…":"Potions"}</span><b>{count}</b>
+ {remaining>0&&<i style={{width:(100-remaining)+"%"}}/>}
+ </output>
+}
 function Vitals() {
 	const stamina = useGame((s) => s.stamina),
 		health = useGame((s) => s.health);
@@ -53,6 +66,7 @@ function Vitals() {
 						</div>
 					);
 				})}
+        <Potion/>
 			</div>
 		</section>
 	);
@@ -85,17 +99,20 @@ function Compass() {
 	);
 }
 const help = [
-	["T", "Talk / Read / Examine"],
+	["T", "Talk / Read / Rest"],
 	["M","Valley map"],
  ["W A S D", "Move"],
 	["C", "Hold to walk"],
-	["SHIFT", "Sprint"],
+	["L CTRL", "Hold to sprint"],
 	["SPACE", "Jump"],
-	["CTRL", "Dodge"],
+	["L SHIFT", "Dodge roll"],
 	["X", "Draw / sheathe"],
 	["LMB", "Strike · click again to chain"],
 	["Q / E", "Interrupt / overhead"],
-	["F", "Block"],
+	["RMB", "Tap to parry · hold to block"],
+ ["F", "Hold to block"],
+ ["H", "Health potion"],
+	["L", "Lock / release mini-boss"],
 ];
 function Settings() {
 	const s = useGame();
@@ -160,8 +177,9 @@ function Settings() {
 				/>
 			</label>
 			<p>
-				Click the world for mouse look or hold the right mouse button and drag.
-				Scroll to zoom. H toggles the guide.
+				Click for mouse look or drag with the middle button. Scroll to zoom.
+        Hold Left Ctrl to sprint, tap Left Shift to roll. Right-click to parry or hold to block.
+        H drinks a potion. G toggles the guide.
 			</p>
 			<footer>
 				<button
@@ -192,7 +210,8 @@ function EncounterHUD() {
 	const mode = useGame((s) => s.wolfMode),
 		hp = useGame((s) => s.wolfHealth),
 		combat = useGame((s) => s.combatState);
-	const gap = useGame((s) => s.gap),
+	const cooldown=useGame(s=>s.parryCooldown)
+ const gap = useGame((s) => s.gap),
 		interrupt = useGame((s) => s.interrupt),
 		feedback = useGame((s) => s.feedback);
 	return (
@@ -219,7 +238,8 @@ function EncounterHUD() {
 					interrupt: "Interrupt",
 				}[combat] ?? combat}
 			</div>
-			{combat !== "Sheathed" && (
+			{cooldown>0&&<small><kbd>RMB</kbd> Parry cooldown · {(cooldown/10).toFixed(1)}s</small>}
+      {!["Sheathed","Drinking","Resting"].includes(combat) && (
 				<small>
 					<kbd>Q</kbd> Interrupt {interrupt ? `${interrupt}s` : "✓"} &nbsp;{" "}
 					<kbd>E</kbd> Overhead {gap ? `${gap}s` : "✓"}
@@ -278,15 +298,15 @@ export function HUD() {
 				{fps && <Stats />}
 				{guide && (
 					<section className="fieldHelp"><div className="controls">
-						{help.map(([key, label]) => (
+						{help.filter(([key]) => key !== 'L' || 'boar' in characters).map(([key, label]) => (
 							<div key={key}>
 								<kbd>{key}</kbd>
 								{label}
 							</div>
 						))}
 					</div><div className="look">
-						{locked ? "Mouse to look" : "Click or right-drag to look"}{" "}
-						&nbsp;·&nbsp; Scroll to zoom &nbsp;·&nbsp; <kbd>H</kbd> Hide
+						{locked ? "Mouse to look" : "Click or middle-drag to look"}{" "}
+						&nbsp;·&nbsp; Scroll to zoom &nbsp;·&nbsp; <kbd>G</kbd> Hide
 					</div></section>
 				)}
 			</div>

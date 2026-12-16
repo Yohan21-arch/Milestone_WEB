@@ -1,3 +1,4 @@
+import {defence} from './survival.ts'
 import { bearing, rules, type Point } from "./rules.ts";
 import type { Navigation } from "./navigation.ts";
 const tune = rules.wolf;
@@ -108,6 +109,11 @@ export function forestWolf(nav: Navigation, home = { x: Number(tune.homeX), z: N
     avoid(test:(x:number,z:number)=>boolean){occupied=test},
     tick,
     hit,
+    parried(){
+      enter("recovery")
+      w.tick=Math.max(0,tune.recovery-defence.stagger)
+      w.hurt=12
+    },
     reset() {
       Object.assign(w, initial);
       target = home;

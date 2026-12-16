@@ -1,3 +1,4 @@
+import { campfires, restStep, safeRest } from "../combat/survival.ts";
 import { Frustum, Matrix4, Vector3, type Camera, type Scene } from "three";
 import type { Simulation } from "../core/simulation.ts";
 import type { CombatState } from "../combat/encounter.ts";
@@ -16,8 +17,18 @@ export function residents(
 	c: CombatState,
 	clear: Clear,
 	support: (x: number, z: number) => number,
+	packBoarAvailable: boolean,
 ) {
-	const world = interactions(village, graphs, clear, {}, sites, sessionLore);
+	const world = interactions(
+		village,
+		graphs,
+		clear,
+		{ flag: (_npc, id) => id === "pack-boar-available" && packBoarAvailable },
+		sites,
+		sessionLore,
+		campfires,
+		() => safeRest(c, sim.p),
+	);
 	const views = world.people.map((n, i) =>
 		residentView(scene, n, support, (i + 0.5) / world.people.length),
 	);
@@ -33,6 +44,8 @@ export function residents(
 			c.health > 0 &&
 			p.ground &&
 			!p.roll &&
+			!c.drinking &&
+			!c.parry &&
 			!c.attack &&
 			!c.equip &&
 			!c.guard &&
@@ -43,9 +56,17 @@ export function residents(
 	}
 	function cancel() {
 		world.cancel();
+		c.resting = 0;
 		if (useGame.getState().interaction) useGame.setState({ interaction: null });
 	}
 	function publish() {
+		if (world.resting) {
+			useGame.setState({
+				prompt: "Stand up",
+				interaction: { type: "rest", cancel },
+			});
+			return;
+		}
 		const site = world.reading;
 		if (site) {
 			useGame.setState({
@@ -93,6 +114,10 @@ export function residents(
 	return {
 		open,
 		tick(dt: number) {
+			if (world.resting) {
+				world.check(p.pos, safe());
+				if (!world.resting || !restStep(c, p)) cancel();
+			}
 			for (const n of world.people) {
 				advance(n, world.people, p.pos, world.active?.npc === n, clear, dt);
 			}
@@ -103,11 +128,15 @@ export function residents(
 			if (useGame.getState().interaction && !world.busy) cancel();
 			const show = ready && !world.busy;
 			const target = show ? world.select(observer()) : null;
-			const prompt = target
-				? "site" in target
-					? promptFor(target.site)
-					: "Talk to " + target.def.name
-				: null;
+			const prompt = world.resting
+				? "Stand up"
+				: target
+					? "fire" in target
+						? "Rest"
+						: "site" in target
+							? promptFor(target.site)
+							: "Talk to " + target.def.name
+					: null;
 			if (useGame.getState().prompt !== prompt) useGame.setState({ prompt });
 			camera.updateMatrixWorld();
 			frustum.setFromProjectionMatrix(

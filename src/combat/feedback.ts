@@ -9,7 +9,7 @@ export function impactFeedback(
 	let audio: AudioContext | undefined,
 		life = 0,
 		hits = 0,
-		blocks = 0;
+		blocks = 0,parries=0;
 	const ring = new T.Mesh(
 		new T.RingGeometry(0.032, 0.05, 12),
 		new T.MeshBasicMaterial({
@@ -56,7 +56,8 @@ export function impactFeedback(
 				life = 0.105;
 				sound(false);
 			}
-			if (c.blocks > blocks) sound(true);
+			if (c.blocks > blocks||c.parries>parries) sound(true);
+ parries=c.parries;
 			hits = c.hits;
 			blocks = c.blocks;
 			life = Math.max(0, life - dt);

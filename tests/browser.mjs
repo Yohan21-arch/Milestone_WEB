@@ -70,7 +70,7 @@ try {
   await key.press("Space");
   await wait((s) => !s.ground);
   await wait((s) => s.ground);
-  await key.press("Control");
+  await key.press("ShiftLeft");
   await wait((s) => s.roll > 0);
   assert.ok(Number(await meter("Stamina")) <= 76);
   await reset();
@@ -84,6 +84,33 @@ try {
   await wait((s) => s.pos.x > 0.45);
   await key.up("w");
   await reset();
+  // A single press opens parry, held RMB becomes guard, and focus loss clears both.
+  const combat = label => page.waitForFunction(label => document.querySelector(".combat-state")?.textContent === label, label)
+  await key.press("x")
+  await combat("Armed")
+  await mouse.down({button:"right"})
+  await combat("Parrying")
+  await combat("Blocking")
+  await mouse.up({button:"right"})
+  await combat("Armed")
+  await key.down("f")
+  await combat("Blocking")
+  await key.up("f")
+  await combat("Armed")
+  await mouse.down({button:"right"})
+  await key.down("w")
+  await key.down("ControlLeft")
+  await page.evaluate(()=>window.dispatchEvent(new Event("blur")))
+  await click("Resume")
+  await combat("Armed")
+  await page.waitForTimeout(550)
+  const stopped=(await probe()).pos
+  await page.waitForTimeout(200)
+  assert.deepEqual((await probe()).pos,stopped)
+  await mouse.up({button:"right"})
+  await key.up("ControlLeft")
+  await key.up("w")
+  await reset()
   await canvas.click();
   await page.waitForFunction(() => document.pointerLockElement);
   await page.evaluate(() => document.exitPointerLock());
@@ -115,8 +142,8 @@ try {
   await reset();
   await page.waitForTimeout(1500);
   console.log(await page.locator(".stats").textContent());
-  await key.down("Shift");
   await key.down("w");
+  await key.down("ControlLeft");
   const timings = await page.evaluate(
     () =>
       new Promise((resolve) => {
@@ -148,7 +175,7 @@ try {
   const northEdge = north.z + north.d / 2;
   const position = (await probe()).pos;
   assert.ok(position.z > northEdge && position.z < -27, "Stay inside the valley on the north road");
-  await key.up("Shift");
+  await key.up("ControlLeft");
   await key.up("w");
   await reset();
   assert.equal(await meter("Stamina"), "100");

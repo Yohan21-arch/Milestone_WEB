@@ -17,10 +17,20 @@ import { discoveries } from "../lore/discovery.ts";
 import { inscriptions } from "../lore/inscriptions.ts";
 import { shapes, type Site } from "../lore/sites.ts";
 type Readable = Point & { site: Site; available: boolean };
-type Target = Resident | Readable;
+type Fire = Point & {
+	fire: true;
+	radius: number;
+	min: number;
+	available: boolean;
+};
+type Target = Resident | Readable | Fire;
 type Observer = Point & { facing: number };
 function inReach(n: Target, p: Point, clear: Clear) {
 	if (!n.available) return false;
+	if ("fire" in n) {
+		const d = distance(n, p);
+		return d >= n.min && d <= n.radius && clear(p, n);
+	}
 	if (!("site" in n)) return distance(n, p) <= n.def.radius && clear(p, n);
 	const d = distance(n, p);
 	if (d > n.site.radius || d < 0.001) return false;
@@ -60,6 +70,8 @@ export function interactions(
 	hooks: Hooks = {},
 	sites: Site[] = [],
 	ledger = discoveries(),
+	fires: Array<Point & { radius: number; min: number }> = [],
+	restAllowed: () => boolean = () => true,
 ) {
 	const people = defs.map(inhabitant);
 	if (new Set(defs.map((d) => d.id)).size !== defs.length)
@@ -107,12 +119,24 @@ export function interactions(
 			},
 		};
 	});
-	const targets: Target[] = [...people, ...objects];
+	const targets: Target[] = [
+		...people,
+		...objects,
+		...fires.map((f) => ({
+			...f,
+			fire: true as const,
+			get available() {
+				return restAllowed();
+			},
+		})),
+	];
+	let resting: Fire | null = null;
 	const select = (p: Observer) => selectNearby(targets, p, clear);
 	let reading: Readable | null = null;
 	let active: { npc: Resident; dialogue: Conversation } | null = null;
 	function cancel() {
 		reading = null;
+		resting = null;
 		active?.dialogue.cancel();
 		active = null;
 	}
@@ -122,8 +146,11 @@ export function interactions(
 		get reading() {
 			return reading?.site ?? null;
 		},
+		get resting() {
+			return resting !== null;
+		},
 		get busy() {
-			return !!(active || reading);
+			return !!(active || reading || resting);
 		},
 		get lore() {
 			return ledger;
@@ -132,9 +159,13 @@ export function interactions(
 			return active;
 		},
 		open(p: Observer) {
-			if (active || reading) return false;
+			if (active || reading || resting) return false;
 			const npc = select(p);
 			if (!npc) return false;
+			if ("fire" in npc) {
+				resting = npc;
+				return true;
+			}
 			if ("site" in npc) {
 				reading = npc;
 				ledger.record(npc.site);
@@ -147,7 +178,12 @@ export function interactions(
 			return true;
 		},
 		check(p: Point, safe = true) {
-			if (!safe || (reading && !inReach(reading, p, clear))) return cancel();
+			if (
+				!safe ||
+				(resting && !inReach(resting, p, clear)) ||
+				(reading && !inReach(reading, p, clear))
+			)
+				return cancel();
 			if (active && (!active.dialogue.page || !inReach(active.npc, p, clear)))
 				cancel();
 		},

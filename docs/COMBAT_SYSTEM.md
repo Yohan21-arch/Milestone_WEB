@@ -1,5 +1,7 @@
 # Sword combat and the Forest Wolf
 
+The [Phase 2.4 acceptance report](PHASE_2_4.md) covers the current Pack Boar, swept blade contact, target lock and survival additions. The B1-B combat notes below are historical.
+
 ## Encounter
 
 From the southern rise, travel diagonally forward and right to the eastern trail. The wolf waits near (12, 15.23) in world X/Z. Turn the camera toward it before striking or blocking. Its lowered shoulders and open jaw signal a committed bite. Q can interrupt that anticipation. A late roll can evade the bite, and the recovery leaves time to counter. The pause menu restarts the encounter. Defeat also offers a retry at the original spawn.

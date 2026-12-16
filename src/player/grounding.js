@@ -113,7 +113,7 @@ export function grounding(root, model, support) {
 			leg.anchor.set(0, 0, 0);
 		}
 	}
-	function apply(phase, w, travel, compression, speed, armed=0, intensity=0) {
+	function apply(phase, w, travel, compression, speed, armed=0, intensity=0, strafe=0, approach=1) {
 		const moving = 1 - w.Idle,
 			run = w.Run,
 			sprint = w.Sprint,
@@ -168,7 +168,7 @@ export function grounding(root, model, support) {
 			const lateral = side*(.104+(fitted?.058*w.Idle*(1-armed):0)+.009*moving-(fitted?.034*(run+sprint):0)+armed*(.034+.031*intensity)*(w.Idle+.65*walk))
  const stagger=side*(.045+armed*(.035+.103*intensity))*w.Idle
 			target
-				.set(lateral, 0, z * moving + stagger)
+				.set(lateral - clamp(z*strafe,-.155,.155)*moving, 0, z * moving * approach + stagger + side*Math.abs(strafe)*.087)
 				.applyQuaternion(model.quaternion)
 				.add(root.position);
 			const planted = cycle <= duty || moving < 0.03;

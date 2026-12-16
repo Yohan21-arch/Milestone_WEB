@@ -1,3 +1,4 @@
+import { potion, defence, drink, advanceDrink } from "./survival.ts";
 import type { Action, Simulation } from "../core/simulation.ts";
 import { height, type Solid } from "../world/land.ts";
 import {
@@ -12,21 +13,60 @@ import {
 } from "./rules.ts";
 import { navigation } from "./navigation.ts";
 import { bladeContact } from "./blade.ts";
+import { beast, homes, packBoar, sight } from "./beast.ts";
+import { distance as range, targetLock, turn } from "./target.ts";
 import { forestWolf } from "./wolf.ts";
 
-export function encounter(sim: Simulation, solids: Solid[]) {
+export function encounter(sim: Simulation, solids: Solid[], localPack = false) {
 	const p = sim.p,
 		nav = navigation(solids),
 		enemy = forestWolf(nav);
-	const enemies=[enemy];
- function nearest(){
-   let w=enemy.w;
-   for(const e of enemies)if((e.w.x-p.pos.x)**2+(e.w.z-p.pos.z)**2<(w.x-p.pos.x)**2+(w.z-p.pos.z)**2)w=e.w;
-   return w;
- }
+	const enemies = [enemy];
+	const habitat = localPack ? navigation(solids, packBoar.radius) : nav;
+	const beasts = localPack ? homes.map((h) => beast(habitat, h)) : [];
+	const candidates = beasts.map((e) => e.w);
+	const actors: (typeof enemy | (typeof beasts)[number])[] = [enemy, ...beasts];
+	const lock = targetLock<(typeof candidates)[number]>((a, b) =>
+		sight(nav, a, b),
+	);
+	const events: {
+		x: number;
+		y: number;
+		z: number;
+		amount: number;
+		type: "damage" | "block" | "parry" | "stomp";
+	}[] = [];
+	function emit(
+		type: (typeof events)[number]["type"],
+		x: number,
+		y: number,
+		z: number,
+		amount = 0,
+	) {
+		if (events.length >= 16) events.shift();
+		events.push({ type, x, y, z, amount });
+	}
+	function nearest() {
+		let w = enemy.w;
+		for (const e of enemies)
+			if (
+				(e.w.x - p.pos.x) ** 2 + (e.w.z - p.pos.z) ** 2 <
+				(w.x - p.pos.x) ** 2 + (w.z - p.pos.z) ** 2
+			)
+				w = e.w;
+		return w;
+	}
 	const initial = {
 		health: rules.health,
- threatDistance:Infinity,
+		potions: potion.starting,
+		drinking: 0,
+		resting: 0,
+		inCombat: false,
+		parry: 0,
+		parryCooldown: 0,
+		parries: 0,
+		targeting: false,
+		threatDistance: Infinity,
 		armed: false,
 		equip: 0,
 		attack: null as Attack | null,
@@ -58,6 +98,7 @@ export function encounter(sim: Simulation, solids: Solid[]) {
 		c.notice = 45;
 	}
 	function clear() {
+		c.parry = 0;
 		c.guard = false;
 		c.buffer = 0;
 		c.grace = 0;
@@ -78,7 +119,8 @@ export function encounter(sim: Simulation, solids: Solid[]) {
 		victims.clear();
 		p.stamina -= d.cost;
 		p.rest = 42;
-		p.facing = yaw;
+		if (!lock.current) p.facing = yaw;
+		yaw = p.facing;
 		const ahead = height(p.pos.x - Math.sin(yaw), p.pos.z - Math.cos(yaw));
 		c.pitch = Math.max(
 			-0.31,
@@ -89,6 +131,8 @@ export function encounter(sim: Simulation, solids: Solid[]) {
 	}
 	function tick(a: Action & Intent) {
 		for (const key of [
+			"parry",
+			"parryCooldown",
 			"gap",
 			"interrupt",
 			"broken",
@@ -99,9 +143,34 @@ export function encounter(sim: Simulation, solids: Solid[]) {
 		] as const)
 			if (c[key] > 0) c[key]--;
 		if (c.grace && !--c.grace) c.next = 0;
+		lock.update(p.pos, c.health > 0, candidates, a.target);
+		const aim = lock.yaw(p.pos);
+		c.targeting = aim !== undefined;
+		if (aim !== undefined) {
+			a = { ...a, yaw: aim, faceTarget: true };
+			if (!p.roll && (!c.attack || c.age + 1 < attacks[c.attack].windup))
+				p.facing = turn(p.facing, aim, 0.17);
+		}
 		if (!c.health) {
-			for (const other of enemies) other.tick(p.pos, false);
+			c.drinking = c.resting = c.parry = 0;
+			for (const other of [...enemies, ...beasts]) other.tick(p.pos, false);
 			return;
+		}
+		if (
+			a.potion &&
+			!c.attack &&
+			!c.equip &&
+			!p.roll &&
+			p.ground &&
+			!c.broken &&
+			!c.hurt
+		) {
+			if (drink(c)) {
+				clear();
+				c.impact = 0;
+				c.notice = 0;
+			} else if (!c.drinking)
+				message(c.health >= rules.health ? "Health full" : "No potions");
 		}
 		if (c.equip && !--c.equip) c.armed = !c.armed;
 		if (c.attack) {
@@ -122,7 +191,14 @@ export function encounter(sim: Simulation, solids: Solid[]) {
 			}
 		}
 		if (c.armed && p.roll > 0 && p.roll <= 8 && a.attack) c.buffer = p.roll + 2;
-		if (!p.roll && !c.broken && !c.hurt && !c.equip) {
+		if (
+			!c.drinking &&
+			!c.resting &&
+			!p.roll &&
+			!c.broken &&
+			!c.hurt &&
+			!c.equip
+		) {
 			if (!c.attack && a.draw) {
 				c.equip = rules.equip;
 				clear();
@@ -139,9 +215,10 @@ export function encounter(sim: Simulation, solids: Solid[]) {
 				else if (a.attack || c.buffer) start(combo[c.next], a.yaw);
 			}
 		}
-		c.guard = Boolean(
+		const canDefend = Boolean(
 			c.armed &&
-				a.block &&
+				!c.drinking &&
+				!c.resting &&
 				!c.attack &&
 				!c.equip &&
 				!c.broken &&
@@ -149,16 +226,31 @@ export function encounter(sim: Simulation, solids: Solid[]) {
 				!p.roll &&
 				!a.dodge,
 		);
-		const locked = Boolean(c.attack || c.guard || c.broken);
+		if (!canDefend) c.parry = 0;
+		else if (a.parry && !c.parryCooldown && p.stamina >= defence.cost) {
+			p.stamina -= defence.cost;
+			p.rest = 42;
+			c.parry = defence.window;
+			c.parryCooldown = defence.cooldown;
+			if (!lock.current) p.facing = a.yaw;
+		}
+		c.guard = canDefend && !!a.block;
+		const locked = Boolean(
+			c.attack || c.guard || c.broken || c.drinking || c.resting,
+		);
 		if (c.guard) {
-			p.facing = a.yaw;
-			p.rest = 2;
+			if (!lock.current) p.facing = a.yaw;
+			p.rest = Math.max(p.rest, 2);
 		}
 		const dash =
 			c.attack === "gap" && c.age >= 4 && c.age < attacks.gap.windup + 5;
-		const w=nearest();const distance = Math.hypot(p.pos.x - w.x, p.pos.z - w.z);
-		c.threatDistance=w.health?distance:Infinity;
- const drive = dash
+		let w: typeof enemy.w | (typeof candidates)[number] = nearest();
+		for (const other of candidates)
+			if (other.health && (!w.health || range(other, p.pos) < range(w, p.pos)))
+				w = other;
+		const distance = range(w, p.pos);
+		c.threatDistance = w.health ? distance : Infinity;
+		const drive = dash
 			? Math.min(
 					8,
 					w.health && inArc(p.pos, w, p.facing, 4, 0.55)
@@ -175,6 +267,7 @@ export function encounter(sim: Simulation, solids: Solid[]) {
 			distance > 1.03
 				? 0.88
 				: 0;
+		if (c.resting) p.rest = 2;
 		sim.tick(
 			locked
 				? {
@@ -187,14 +280,26 @@ export function encounter(sim: Simulation, solids: Solid[]) {
 					}
 				: a,
 			drive || stepIn,
+			candidates,
 		);
-		for (const [idx, enemy] of enemies.entries()) {
+
+		for (const [idx, enemy] of actors.entries()) {
 			const w = enemy.w;
+			const big = "spec" in enemy;
+			const prior = c.attack ? { x: w.x, z: w.z, yaw: w.yaw } : undefined;
 			enemy.tick(p.pos, c.health > 0);
 			if (!c.health) continue;
+			if (
+				"move" in w &&
+				w.mode === "active" &&
+				w.tick === 0 &&
+				w.move.arc === Math.PI
+			)
+				emit("stomp", w.x, height(w.x, w.z), w.z);
 			const closeHeight = Math.abs(p.pos.y - 0.9 - height(w.x, w.z)) < 1.15;
 			if (
 				c.attack &&
+				range(p.pos, w) < 4 &&
 				w.health &&
 				phase(c.attack, c.age) === "active" &&
 				!victims.has(String(idx))
@@ -212,34 +317,93 @@ export function encounter(sim: Simulation, solids: Solid[]) {
 						height(w.x, w.z),
 						c.contact,
 						c.pitch,
+						big ? enemy.spec.volumes : undefined,
+						prior,
+						prior ? height(prior.x, prior.z) : undefined,
 					) &&
 					nav.clear(p.pos, w)
 				) {
 					victims.add(String(idx));
 					c.hits++;
+					const before = w.health;
 					if (enemy.hit(d.damage, c.attack === "interrupt")) {
 						c.interrupts++;
 						message("Interrupted");
-					} else message(w.health ? "Strike landed" : "Forest Wolf defeated");
+					} else
+						message(
+							w.health
+								? "Strike landed"
+								: big
+									? "Pack Boar defeated"
+									: "Forest Wolf defeated",
+						);
+					if (before > w.health)
+						emit(
+							"damage",
+							w.x,
+							height(w.x, w.z) + (big ? 1.58 : 1.08),
+							w.z,
+							before - w.health,
+						);
+					if (!w.health && lock.current === w) {
+						lock.clear();
+						c.targeting = false;
+					}
 				}
 			}
-			if (
-				w.mode === "lunge" &&
-				!w.bit &&
-				closeHeight &&
-				inArc(w, p.pos, w.yaw, rules.wolf.biteReach, 1.25) &&
-				nav.clear(w, p.pos)
-			) {
+			if (!closeHeight) continue;
+			if (big) {
+				if (!enemy.contact(p.pos)) continue;
+			} else {
+				if (
+					w.mode !== "lunge" ||
+					w.bit ||
+					!inArc(w, p.pos, w.yaw, rules.wolf.biteReach, 1.25) ||
+					!nav.clear(w, p.pos)
+				)
+					continue;
 				w.bit = true;
 				c.bites++;
+			}
+			{
 				if (invulnerable(p.roll)) {
 					c.evades++;
 					message("Evaded");
 					continue;
 				}
-				let damage = rules.wolf.damage;
-				if (c.guard && inArc(p.pos, w, p.facing, 2, rules.guardArc)) {
+				const eligible = big ? enemy.w.move.parryable : rules.wolf.parryable;
+				if (
+					c.parry &&
+					eligible &&
+					inArc(
+						p.pos,
+						w,
+						p.facing,
+						big ? enemy.w.move.reach : rules.wolf.biteReach,
+						rules.guardArc,
+					)
+				) {
+					c.parry = 0;
+					c.parries++;
+					c.impact = 9;
+					enemy.parried();
+					emit("parry", p.pos.x, p.pos.y + 0.62, p.pos.z);
+					message("Parried · Counter now");
+					continue;
+				}
+				let damage = big ? enemy.w.move.damage : rules.wolf.damage;
+				if (
+					c.guard &&
+					inArc(
+						p.pos,
+						w,
+						p.facing,
+						big ? enemy.w.move.reach : 2,
+						rules.guardArc,
+					)
+				) {
 					c.blocks++;
+					emit("block", p.pos.x, p.pos.y + 0.52, p.pos.z);
 					c.impact = 12;
 					damage = Math.round(damage * rules.guardDamage);
 					p.stamina = Math.max(0, p.stamina - rules.guardCost);
@@ -251,8 +415,10 @@ export function encounter(sim: Simulation, solids: Solid[]) {
 					} else message("Blocked");
 				} else {
 					c.hurt = 14;
-					message("Wolf bite");
+					message(big ? enemy.w.move.label : "Wolf bite");
 				}
+				if (c.drinking) message("Drink interrupted");
+				c.drinking = c.parry = c.resting = 0;
 				c.health = Math.max(0, c.health - damage);
 				if (c.hurt) {
 					c.attack = null;
@@ -263,29 +429,57 @@ export function encounter(sim: Simulation, solids: Solid[]) {
 					clear();
 					p.prev = p.pos;
 					p.speed = 0;
+					lock.clear();
+					c.targeting = false;
 				}
 			}
 		}
+		c.inCombat =
+			beasts.some((e) => e.w.engaged) ||
+			enemies.some(
+				(e) =>
+					e.w.mode !== "idle" && e.w.mode !== "return" && e.w.mode !== "defeat",
+			);
+		// A hit on the completion tick always interrupts before the potion is spent.
+		const gained = advanceDrink(c);
+		if (gained) message(`+${gained} HP`);
 	}
 	return {
 		enemies,
+		beasts,
+		lock,
+		events,
 		clearPath: nav.clear,
 		addEnemy(x: number, z: number) {
-			enemies.push(forestWolf(nav,{x,z}));
-   // Independent homes normally never meet. Reject only inward motion into a live neighbour.
-   for(const e of enemies)e.avoid((x,z)=>enemies.some(({w})=>{
-    if(w===e.w||!w.health)return false
-    const d=(x-w.x)**2+(z-w.z)**2
-    return d<(2*rules.wolf.radius+.1)**2&&d<(e.w.x-w.x)**2+(e.w.z-w.z)**2
-   }))
+			const wolf = forestWolf(nav, { x, z });
+			enemies.push(wolf);
+			actors.push(wolf);
+			// Independent homes normally never meet. Reject only inward motion into a live neighbour.
+			for (const e of enemies)
+				e.avoid((x, z) =>
+					enemies.some(({ w }) => {
+						if (w === e.w || !w.health) return false;
+						const d = (x - w.x) ** 2 + (z - w.z) ** 2;
+						return (
+							d < (2 * rules.wolf.radius + 0.1) ** 2 &&
+							d < (e.w.x - w.x) ** 2 + (e.w.z - w.z) ** 2
+						);
+					}),
+				);
 		},
 		c,
-  get w(){return nearest()},
+		get w() {
+			return nearest();
+		},
 		tick,
 		clear,
 		reset() {
 			Object.assign(c, initial);
-			for (const other of enemies) other.reset();
+			for (const other of [...enemies, ...beasts]) other.reset();
+			lock.clear();
+			events.length = 0;
+			c.contact = { x: 0, y: 0, z: 0 };
+			c.targeting = false;
 			victims.clear();
 		},
 	};

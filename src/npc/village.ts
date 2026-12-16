@@ -467,3 +467,16 @@ for (const resident of village) {
 		resident.spawn = { x: -163.25, z: 68.2, yaw: Math.PI };
 	if (model === "Farmer") resident.spawn.yaw = Math.PI;
 }
+
+// Provisional field reports. Keep existing reply indices and the final exit.
+for(const [key,topic,line] of [
+ ["warden","Pack Boar reports","Two sightings off the roads. One south of Alderfall, east of the camp track. The other north of Redwood Hunt, west of the Fox Hollow trail."],
+ ["alden","How far will a Pack Boar follow me?","They turn back at the edge of their patch. If one spots you, watch its eyes. They go red before it gives chase."],
+ ["jory","Where did you see tracks?","Deep split prints in the clearing north of Redwood Hunt. I kept to the trail up to Fox Hollow."],
+ ["hal","How do you dodge a Pack Boar?","When it lowers its head for a charge, wait for it to commit. Step across its path. It needs a moment to turn again."],
+ ["ivo","What happened south of Alderfall?","I crept round behind one, east of the camp track. It stamped so hard the ground shook. Give it room on every side."]
+]){
+ const graph=graphs[key]
+ graph.start.replies.splice(-1,0,{text:topic,next:'boar',when:{type:'flag',id:'pack-boar-available'}})
+ graph.boar={line,replies:back}
+}

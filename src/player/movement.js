@@ -1,3 +1,4 @@
+import {survivalPose} from './survivalPose.js'
 import { attacks } from '../combat/rules.ts';
 import {articulation} from './humanoid.js'
 import {readiness} from './readiness.js'
@@ -22,7 +23,8 @@ const combatPose = new Set([
 
 // The mixer is authoritative for authored pose samples. Save and restore its output
 // so visual IK and additive offsets cannot feed back into the next mixer evaluation.
-export function movement(actor, support) {
+export function movement(actor, support,seated) {
+ const survival=survivalPose(actor,seated)
 	const { root, model, actions, mixer } = actor;
 	const stance=readiness(model);
  const fitted=!!model.getObjectByName('Chest');
@@ -69,7 +71,7 @@ export function movement(actor, support) {
 	}
 	function reset() {
 		restore();
-		actor.reset();stance.reset();clothYaw=clothLift=follow=0;
+		actor.reset();survival.reset();stance.reset();clothYaw=clothLift=follow=0;
 		legs.reset();
 		state = "";
 		runningLanding = false;
@@ -122,7 +124,7 @@ export function movement(actor, support) {
 		else if (p.roll) next = c.armed ? "ArmedRoll" : "Dodge";
 		else if (c.attack) next = combatClips[c.attack];
 		else if (c.hurt || c.broken) next = c.armed ? "Stagger" : "Hit";
-		else if (c.guard) next = c.impact ? "GuardImpact" : "RaisedGuard";
+		else if (c.guard||c.parry) next = c.impact ? "GuardImpact" : "RaisedGuard";
 		else if (airborne) next = air < 0.13 && p.vy > 0 ? "Takeoff" : "Airborne";
 		else if (landing && !runningLanding) next = "Landing";
 		const changed = next !== state,
@@ -230,6 +232,8 @@ export function movement(actor, support) {
 				gait.stride,
 				Math.abs(lean) * 0.17 + 0.058 * impact,
 				visualSpeed,armedBlend,intensity,
+        c.targeting&&speed>.15?(p.vx*Math.cos(yaw)-p.vz*Math.sin(yaw))/Math.max(.15,Math.hypot(p.vx,p.vz)):0,
+        c.targeting&&speed>.15?-(p.vx*Math.sin(yaw)+p.vz*Math.cos(yaw))/Math.max(.15,Math.hypot(p.vx,p.vz)):1,
 			);
 		}
 		if (p.roll) {
@@ -276,7 +280,8 @@ export function movement(actor, support) {
 			}
 		}
 		if (p.ground && (c.attack || c.guard || c.broken)) legs.conform();
-		const gripProgress=c.equip ? (26-c.equip+alpha)/26 : 0;
+		survival.apply(c,dt)
+        const gripProgress=c.equip ? (26-c.equip+alpha)/26 : 0;
         const grip=c.equip ? T.MathUtils.smoothstep(c.armed?1-gripProgress:gripProgress,.34,.58) : Number(c.armed);
         distribute(grip);
         state = next;
@@ -300,5 +305,5 @@ export function movement(actor, support) {
 					: next.toLowerCase();
 		return next;
 	}
-	return { step, reset };
+	return { step, reset,close:survival.close };
 }

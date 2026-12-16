@@ -2,39 +2,42 @@ import { pause, useGame } from "./state";
 export function controls(canvas: HTMLCanvasElement, interact: () => void) {
   const keys = new Set<string>();
   const input = { yaw: 0, pitch: -0.018, range: 4.55, jump: false, dodge: false };
-  const combat = { draw: false, attack: false, interrupt: false, gap: false };
+  let defending=false;
+  const combat = { potion:false,parry:false, target:false, draw: false, attack: false, interrupt: false, gap: false };
   const consume = () => {
-    combat.draw = combat.attack = combat.interrupt = combat.gap = false;
+    combat.potion = combat.parry = combat.target = combat.draw = combat.attack = combat.interrupt = combat.gap = false;
   };
   const abort = new AbortController();
   const options = { signal: abort.signal };
   const clear = () => {
+    defending=false;
     keys.clear();
     consume();
     input.jump = input.dodge = false;
   };
   let releasingForInteraction = false;
+  function playing(){const s=useGame.getState();return !s.interaction&&!s.paused&&!s.atlas&&s.health>0}
   function lock() {
-    if (useGame.getState().interaction) return;
-    if (!useGame.getState().paused && useGame.getState().health > 0 && !document.pointerLockElement)
-      canvas.requestPointerLock?.()?.catch(() => {}); // Right drag always works.
+    if (!playing()) return;
+    if (!document.pointerLockElement)
+      canvas.requestPointerLock?.()?.catch(() => {}); // Middle drag is the uncaptured fallback.
   }
   canvas.addEventListener(
     "mousedown",
     (e) => {
-      if (
-        !useGame.getState().interaction &&
-        e.button === 0 &&
-        document.pointerLockElement === canvas &&
-        !useGame.getState().paused &&
-        useGame.getState().health > 0
-      )
-        combat.attack = true;
+      if(!playing())return
+      if(e.button===2){
+        if(!defending)combat.parry=true
+        defending=true
+      }
+      if(e.button===1)e.preventDefault()
+      if(e.button===0&&document.pointerLockElement===canvas)combat.attack=true
     },
     options,
   );
   canvas.addEventListener("click", lock, options);
-  canvas.addEventListener("contextmenu", (e) => e.preventDefault(), options);
+  window.addEventListener("mouseup",e=>{if(e.button===2)defending=false},options)
+  canvas.addEventListener("contextmenu",e=>{if(playing())e.preventDefault()},options)
   document.addEventListener(
     "pointerlockchange",
     () => {
@@ -51,7 +54,7 @@ export function controls(canvas: HTMLCanvasElement, interact: () => void) {
     },
     options,
   );
-  window.addEventListener("blur", pause, options);
+  window.addEventListener("blur", ()=>{clear();pause()}, options);
   document.addEventListener(
     "visibilitychange",
     () => {
@@ -63,7 +66,16 @@ export function controls(canvas: HTMLCanvasElement, interact: () => void) {
     "keydown",
     (e) => {
       const s = useGame.getState();
-      if (s.interaction) {
+      if(s.interaction?.type==="rest"){
+        if(e.repeat)return
+        if(e.code==="Escape"||e.code==="KeyT"){
+          e.preventDefault()
+          s.interaction.cancel()
+          return
+        }
+        if(!/^(Key[WASD]|Space|ShiftLeft)$/.test(e.code))return
+        s.interaction.cancel()
+      }else if (s.interaction) {
         if (e.code === "Escape") {
           e.preventDefault();
           s.interaction.cancel();
@@ -82,22 +94,30 @@ export function controls(canvas: HTMLCanvasElement, interact: () => void) {
         else pause();
         return;
       }
-      if(e.code==="KeyM"&&!e.repeat&&!s.paused)useGame.setState({atlas:!s.atlas});
+      if(e.code==="KeyM"&&!e.repeat&&!s.paused&&!e.ctrlKey){useGame.setState({atlas:!s.atlas});return}
+      if(s.atlas)return
       if (!s.health || s.paused || e.metaKey || e.altKey) return;
+      if(e.code==="KeyL"&&!s.atlas&&!e.ctrlKey){
+        e.preventDefault()
+        if(!e.repeat&&!keys.has(e.code))combat.target=true
+        keys.add(e.code)
+        return
+      }
       if (e.code === "KeyT" && !e.repeat && !e.ctrlKey) {
         interact();
         return;
       }
-      if (!/^(Key[WASDHXFQEC]|Space|Shift(Left|Right)|Control(Left|Right))$/.test(e.code)) return;
+      if (!/^(Key[WASDHGXFQEC]|Space|ShiftLeft|ControlLeft)$/.test(e.code)) return;
       e.preventDefault();
-      if (e.repeat) return;
+      if (e.repeat||keys.has(e.code)) return;
       keys.add(e.code);
       if (e.code === "KeyX") combat.draw = true;
       if (e.code === "KeyQ") combat.interrupt = true;
       if (e.code === "KeyE") combat.gap = true;
       if (e.code === "Space") input.jump = true;
-      if (e.code.startsWith("Control")) input.dodge = true;
-      if (e.code === "KeyH") useGame.setState({ help: !s.help });
+      if (e.code==="ShiftLeft") input.dodge = true;
+      if(e.code==="KeyH")combat.potion=true
+      if (e.code === "KeyG") useGame.setState({ help: !s.help });
     },
     options,
   );
@@ -106,7 +126,8 @@ export function controls(canvas: HTMLCanvasElement, interact: () => void) {
     "mousemove",
     (e) => {
       const s = useGame.getState();
-      if (s.interaction || s.paused || (!s.locked && !(e.buttons & 2))) return;
+      const drag=(e.buttons&4)||((e.buttons&2)&&s.combatState==="Sheathed")
+      if ((s.interaction&&s.interaction.type!=="rest") || s.paused || s.atlas || (!s.locked && !drag)) return;
       const rate = 0.0024 * s.sensitivity;
       input.yaw -= e.movementX * rate;
       input.pitch = Math.max(-0.32, Math.min(1.18, input.pitch + e.movementY * rate));
@@ -116,12 +137,13 @@ export function controls(canvas: HTMLCanvasElement, interact: () => void) {
   canvas.addEventListener(
     "wheel",
     (e) => {
-      if (!useGame.getState().paused && !useGame.getState().interaction)
+      if (playing())
         input.range = Math.max(2.65, Math.min(6.4, input.range + Math.sign(e.deltaY) * 0.35));
     },
     options,
   );
   const unsubscribe = useGame.subscribe((s, prev) => {
+    if (s.atlas !== prev.atlas||(!s.health&&prev.health))clear();
     if (s.paused !== prev.paused || !!s.interaction !== !!prev.interaction) clear();
     if (s.interaction && !prev.interaction) releasingForInteraction = document.pointerLockElement === canvas;
     if (s.restart !== prev.restart) {
@@ -135,11 +157,11 @@ export function controls(canvas: HTMLCanvasElement, interact: () => void) {
       const action = {
         ...input,
         ...combat,
-        block: keys.has("KeyF"),
+        block: defending||keys.has("KeyF"),
         walk: keys.has("KeyC"),
         right: Number(keys.has("KeyD")) - Number(keys.has("KeyA")),
         forward: Number(keys.has("KeyW")) - Number(keys.has("KeyS")),
-        sprint: keys.has("ShiftLeft") || keys.has("ShiftRight"),
+        sprint: keys.has("ControlLeft"),
       };
       input.jump = input.dodge = false;
       consume();

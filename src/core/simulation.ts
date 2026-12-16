@@ -8,6 +8,7 @@ export type Action = {
   right: number;
   sprint: boolean;
   walk?: boolean;
+  faceTarget?: boolean;
   jump: boolean;
   dodge: boolean;
 };
@@ -82,7 +83,7 @@ export function simulate(solids: Solid[]) {
     body.setNextKinematicTranslation(spawn);
     world.step();
   }
-  function tick(a: Action, drive = 0) {
+  function tick(a: Action, drive = 0, blockers?: readonly {x:number;z:number;health:number;radius:number}[]) {
     focus(p.pos.x,p.pos.z);
     const size = Math.hypot(a.forward, a.right);
     const angle = size ? a.yaw + Math.atan2(-a.right, a.forward) : p.facing;
@@ -116,7 +117,7 @@ export function simulate(solids: Solid[]) {
       const gain = 1 - Math.exp(-DT * (p.ground ? 14 : 5));
       p.vx += (-Math.sin(angle) * speed - p.vx) * gain;
       p.vz += (-Math.cos(angle) * speed - p.vz) * gain;
-      if (size) p.facing += Math.atan2(Math.sin(angle - p.facing), Math.cos(angle - p.facing)) * 0.24;
+      if (size && !a.faceTarget) p.facing += Math.atan2(Math.sin(angle - p.facing), Math.cos(angle - p.facing)) * 0.24;
     }
     if (drive > 0) {
       p.vx = -Math.sin(p.facing) * drive;
@@ -128,6 +129,18 @@ export function simulate(solids: Solid[]) {
       return;
     }
     p.vy = Math.max(-28, p.vy - 22 * DT);
+    // Remove inward velocity at a moving body while keeping tangential motion.
+    if(blockers) for(const b of blockers){
+      if(!b.health) continue
+      const dx=p.pos.x-b.x,dz=p.pos.z-b.z,d=Math.hypot(dx,dz)
+      if(d>0 && d<b.radius+.7){
+        const inward=(p.vx*dx+p.vz*dz)/d, gap=Math.max(0,d-b.radius-.45)
+        if(inward < -gap/DT){
+          p.vx-=dx/d*(inward+gap/DT)
+          p.vz-=dz/d*(inward+gap/DT)
+        }
+      }
+    }
     motor.computeColliderMovement(shape, { x: p.vx * DT, y: p.vy * DT, z: p.vz * DT });
     const move = motor.computedMovement();
     p.ground = motor.computedGrounded() && p.vy <= 0;

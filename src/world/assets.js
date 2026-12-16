@@ -45,7 +45,18 @@ export async function loadAssets() {
    }
   }),
 	);
-	await loadCivilians(loader,characters,resources,textures);
+	if(import.meta.env.DEV){
+    try {
+      const response = await fetch('/__local/pack-boar.glb');
+      if (response.status === 200) {
+        const bytes = await response.arrayBuffer();
+        files.push(['boar', await loader.parseAsync(bytes, '')]);
+      }
+    } catch {
+      console.warn('Local Pack Boar could not be loaded. Encounters disabled.');
+    }
+  }
+  await loadCivilians(loader,characters,resources,textures);
  await soilReady;soilImage=decoded;let houseMat;
 	for (const [key, g] of files) {
 		g.scene.traverse((o) => {
@@ -58,7 +69,7 @@ export async function loadAssets() {
 		});
 	}
 	for (const [key, g] of files) {
-		if (key === "hero" || key === "wolf") {
+		if (key === "hero" || key === "wolf" || key === "boar") {
 			const raw = [];
 			g.scene.traverse((o) => {
 				if (o.isSkinnedMesh) raw.push(o);

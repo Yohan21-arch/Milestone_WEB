@@ -92,7 +92,7 @@ export function labHero(support) {
 		{ root } = a;
 	root.name = "Player";
 	root.userData.model = "swordsman";
-	const motion = movement(a, support),
+	const motion = movement(a, support,characters.HunterOak?.animations.find(clip=>clip.name==="Seated")),
 		release = bindReleasedSword(root), palm=fitPalm(root);
 	const trailGeo = new T.BufferGeometry(),
 		buffer = new Float32Array(18);
@@ -149,6 +149,7 @@ export function labHero(support) {
 			trail.visible = false;
 		},
 		close() {
+			motion.close();
 			a.close();
 			trailGeo.dispose();
 			trail.material.dispose();
@@ -160,6 +161,9 @@ export function labWolf() {
 	const a = actor("wolf"),
 		root = a.root;
 	root.name = "Forest Wolf";
+    const coat=a.parts[0].material.clone()
+    const base=coat.color.clone()
+    for(const part of a.parts)part.material=coat
 	const up = new T.Vector3(0, 1, 0),
 		groundNormal = new T.Vector3(),
 		tilt = new T.Quaternion();
@@ -188,7 +192,11 @@ export function labWolf() {
 	}
 	return {
 		...a,
-		pose(w, dt) {
+		close(){coat.dispose();a.close()},
+    pose(w, dt) {
+      coat.color.copy(base)
+      coat.color.g*=1-w.hurt*.055
+      coat.color.b*=1-w.hurt*.055
 			const n =
 				w.mode === "defeat"
 					? "Defeat"

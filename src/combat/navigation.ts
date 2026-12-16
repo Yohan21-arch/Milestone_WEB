@@ -1,8 +1,7 @@
 import { height, type Solid } from "../world/land.ts";
 import { rules, type Point } from "./rules.ts";
-const radius = rules.wolf.radius;
 // Test actual small steps against inflated footprints; ignore elevated roofs above the animal.
-export function navigation(solids: Solid[]) {
+export function navigation(solids: Solid[], radius = rules.wolf.radius) {
   // Construction is static for the lifetime of an encounter. Include every cell
   // touched by the radius-expanded, rotated footprint; keep the exact narrow test below.
   const cell = (x: number) => Math.max(0, Math.min(63, Math.floor((x + 256) / 8)));
