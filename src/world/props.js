@@ -1,9 +1,11 @@
+import {makeReadables} from '../lore/models.js'
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {bank} from './assets.js'
 import {random} from './land.ts'
 // Bake small kit pieces into a single shared vertex-coloured Lambert draw per prop.
 export function makeProps(){
+ const disposeReadables=makeReadables()
  const mat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}),r=random(443),owned=[]
  const wood=0x72513a,dark=0x44352c,rope=0xc19a60,iron=0x353635,cloth=0x88785d
  let parts=[]
@@ -173,5 +175,5 @@ export function makeProps(){
   add(new T.IcosahedronGeometry(.064+r()*.153).scale(1,.72,1),u,.025,v,i%3?0x7a7767:0x596139,0,0,r()*4)
  }
  bake('scree')
- return ()=>{for(const {geometry,id} of owned){geometry.dispose();bank.delete(id+':low')}mat.dispose()}
+ return ()=>{disposeReadables();for(const {geometry,id} of owned){geometry.dispose();bank.delete(id+':low')}mat.dispose()}
 }

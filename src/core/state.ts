@@ -1,6 +1,8 @@
 import { create } from "zustand";
 import type { Conversation } from "../npc/dialogue";
+import type { Site } from "../lore/sites";
 type DialogueView = {
+  type: "talk";
   name: string;
   profession: string;
   speakerX: number;
@@ -17,7 +19,7 @@ export type Quality = keyof typeof presets;
 export const useGame = create(() => ({
   mx:0,mz:24,atlas:false,paused: false,
   prompt: null as string | null,
-  dialogue: null as DialogueView | null,
+  interaction: null as DialogueView | { type: 'reading'; site: Site; cancel: () => void } | null,
   locked: false,
   help: false,
   quality: "Low" as Quality,
@@ -37,7 +39,7 @@ export const useGame = create(() => ({
   stats: "",
 }));
 export function pause() {
-  useGame.getState().dialogue?.cancel();
+  useGame.getState().interaction?.cancel();
   useGame.setState({ paused: true });
   if (document.pointerLockElement) document.exitPointerLock();
 }

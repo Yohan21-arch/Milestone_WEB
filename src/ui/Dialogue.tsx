@@ -3,7 +3,9 @@ import { useGame } from "../core/state";
 import "./dialogue.css";
 
 export function Dialogue() {
-	const current = useGame((s) => s.dialogue);
+	const current = useGame((s) =>
+		s.interaction?.type === "talk" ? s.interaction : null,
+	);
 	const prompt = useGame((s) => s.prompt);
 	const panel = useRef<HTMLDialogElement>(null);
 	useEffect(() => {
@@ -18,7 +20,7 @@ export function Dialogue() {
 	if (!current)
 		return prompt ? (
 			<div className="talk-prompt">
-				<kbd>T</kbd> Talk to {prompt}
+				<kbd>T</kbd> {prompt}
 			</div>
 		) : null;
 	const { name, profession, page, choose, cancel } = current;

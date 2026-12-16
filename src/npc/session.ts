@@ -2,11 +2,13 @@ import { Frustum, Matrix4, Vector3, type Camera, type Scene } from "three";
 import type { Simulation } from "../core/simulation.ts";
 import type { CombatState } from "../combat/encounter.ts";
 import { useGame } from "../core/state";
-import { interactions, selectNearby } from "./interaction.ts";
+import { interactions } from "./interaction.ts";
 import { graphs, village } from "./village.ts";
 import { advance, distance, type Clear } from "./routine.ts";
 import { residentView } from "./view.js";
 
+import { sites, promptFor } from "../lore/sites.ts";
+import { sessionLore } from "../lore/discovery.ts";
 export function residents(
 	scene: Scene,
 	camera: Camera,
@@ -15,7 +17,7 @@ export function residents(
 	clear: Clear,
 	support: (x: number, z: number) => number,
 ) {
-	const world = interactions(village, graphs, clear);
+	const world = interactions(village, graphs, clear, {}, sites, sessionLore);
 	const views = world.people.map((n, i) =>
 		residentView(scene, n, support, (i + 0.5) / world.people.length),
 	);
@@ -41,9 +43,17 @@ export function residents(
 	}
 	function cancel() {
 		world.cancel();
-		if (useGame.getState().dialogue) useGame.setState({ dialogue: null });
+		if (useGame.getState().interaction) useGame.setState({ interaction: null });
 	}
 	function publish() {
+		const site = world.reading;
+		if (site) {
+			useGame.setState({
+				prompt: null,
+				interaction: { type: "reading", site, cancel },
+			});
+			return;
+		}
 		const active = world.active;
 		const page = active?.dialogue.page;
 		if (!active || !page) {
@@ -55,7 +65,8 @@ export function residents(
 		const speakerX = new Vector3(x, support(x, z) + 1.5, z).project(camera).x;
 		useGame.setState({
 			prompt: null,
-			dialogue: {
+			interaction: {
+				type: "talk",
 				name,
 				profession,
 				page,
@@ -87,14 +98,16 @@ export function residents(
 			}
 		},
 		frame(dt: number) {
-			world.check(p.pos);
 			const ready = safe();
-			if (useGame.getState().dialogue && (!world.active || !ready)) cancel();
-			const show = ready && !world.active;
-			const target = show
-				? selectNearby(world.people, observer(), clear)
+			world.check(p.pos, ready);
+			if (useGame.getState().interaction && !world.busy) cancel();
+			const show = ready && !world.busy;
+			const target = show ? world.select(observer()) : null;
+			const prompt = target
+				? "site" in target
+					? promptFor(target.site)
+					: "Talk to " + target.def.name
 				: null;
-			const prompt = target?.def.name ?? null;
 			if (useGame.getState().prompt !== prompt) useGame.setState({ prompt });
 			camera.updateMatrixWorld();
 			frustum.setFromProjectionMatrix(

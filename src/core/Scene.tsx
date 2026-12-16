@@ -28,7 +28,7 @@ function session({ scene, camera, gl }: RootState) {
   const impacts = impactFeedback(scene,gl.domElement,camera);
   let warm=false;
   const stop = useGame.subscribe((s, prev) => {
-    if ((s.paused && !prev.paused) || (s.dialogue && !prev.dialogue)) fight.clear();
+    if ((s.paused && !prev.paused) || (s.interaction && !prev.interaction)) fight.clear();
   });
   const envgen=new T.PMREMGenerator(gl), room=new RoomEnvironment(), envTex=envgen.fromScene(room,.08);scene.environment=envTex.texture;scene.environmentIntensity=.48;room.dispose();envgen.dispose();
   const village = residents(scene, camera, sim, fight.c, fight.clearPath, height);

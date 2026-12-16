@@ -1,3 +1,4 @@
+import { sites, shapes } from '../lore/sites.ts'
 import {makeProps} from './props.js'
 import {populate} from './populate.js'
 import * as T from "three";
@@ -183,7 +184,13 @@ export function layout(population=980) {
 				round: false,
 				tag: "boundary",
 			});
-	return { items, solids, trees: trees.length };
+	// Append after all seeded placements so existing scenery is identical.
+ for(const site of sites){
+   const {x,z,type,yaw}=site, {foot,height:h}=shapes[type]
+   const o=place('lore_'+type,x,height(x,z),z,yaw,[1,1,1],'prop')
+   box(o,[0,h/2,0],[foot,h/2,foot],true)
+ }
+ return { items, solids, trees: trees.length };
 }
 export function scenery(group,items){
  const disposeProps=makeProps(),cells=new Map(),capacities=new Map()

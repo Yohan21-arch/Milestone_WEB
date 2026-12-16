@@ -13,9 +13,9 @@ export function controls(canvas: HTMLCanvasElement, interact: () => void) {
     consume();
     input.jump = input.dodge = false;
   };
-  let releasingForDialogue = false;
+  let releasingForInteraction = false;
   function lock() {
-    if (useGame.getState().dialogue) return;
+    if (useGame.getState().interaction) return;
     if (!useGame.getState().paused && useGame.getState().health > 0 && !document.pointerLockElement)
       canvas.requestPointerLock?.()?.catch(() => {}); // Right drag always works.
   }
@@ -23,7 +23,7 @@ export function controls(canvas: HTMLCanvasElement, interact: () => void) {
     "mousedown",
     (e) => {
       if (
-        !useGame.getState().dialogue &&
+        !useGame.getState().interaction &&
         e.button === 0 &&
         document.pointerLockElement === canvas &&
         !useGame.getState().paused &&
@@ -41,11 +41,11 @@ export function controls(canvas: HTMLCanvasElement, interact: () => void) {
       const locked = document.pointerLockElement === canvas;
       const was = useGame.getState().locked;
       useGame.setState({ locked });
-      if (!locked && was && !releasingForDialogue && useGame.getState().health > 0) pause();
-      releasingForDialogue = false;
+      if (!locked && was && !releasingForInteraction && useGame.getState().health > 0) pause();
+      releasingForInteraction = false;
       const s = useGame.getState();
-      if (locked && (s.paused || s.dialogue)) {
-        releasingForDialogue = !!s.dialogue;
+      if (locked && (s.paused || s.interaction)) {
+        releasingForInteraction = !!s.interaction;
         document.exitPointerLock();
       }
     },
@@ -63,13 +63,13 @@ export function controls(canvas: HTMLCanvasElement, interact: () => void) {
     "keydown",
     (e) => {
       const s = useGame.getState();
-      if (s.dialogue) {
+      if (s.interaction) {
         if (e.code === "Escape") {
           e.preventDefault();
-          s.dialogue.cancel();
-        } else if (/^(Digit|Numpad)[1-9]$/.test(e.code)) {
+          s.interaction.cancel();
+        } else if (s.interaction.type === "talk" && /^(Digit|Numpad)[1-9]$/.test(e.code)) {
           e.preventDefault();
-          if (!e.repeat) s.dialogue.choose(Number(e.code.at(-1)) - 1);
+          if (!e.repeat) s.interaction.choose(Number(e.code.at(-1)) - 1);
         } else if (e.repeat && (e.code === "Space" || e.code === "Enter")) {
           e.preventDefault();
         }
@@ -106,7 +106,7 @@ export function controls(canvas: HTMLCanvasElement, interact: () => void) {
     "mousemove",
     (e) => {
       const s = useGame.getState();
-      if (s.dialogue || s.paused || (!s.locked && !(e.buttons & 2))) return;
+      if (s.interaction || s.paused || (!s.locked && !(e.buttons & 2))) return;
       const rate = 0.0024 * s.sensitivity;
       input.yaw -= e.movementX * rate;
       input.pitch = Math.max(-0.32, Math.min(1.18, input.pitch + e.movementY * rate));
@@ -116,14 +116,14 @@ export function controls(canvas: HTMLCanvasElement, interact: () => void) {
   canvas.addEventListener(
     "wheel",
     (e) => {
-      if (!useGame.getState().paused && !useGame.getState().dialogue)
+      if (!useGame.getState().paused && !useGame.getState().interaction)
         input.range = Math.max(2.65, Math.min(6.4, input.range + Math.sign(e.deltaY) * 0.35));
     },
     options,
   );
   const unsubscribe = useGame.subscribe((s, prev) => {
-    if (s.paused !== prev.paused || !!s.dialogue !== !!prev.dialogue) clear();
-    if (s.dialogue && !prev.dialogue) releasingForDialogue = document.pointerLockElement === canvas;
+    if (s.paused !== prev.paused || !!s.interaction !== !!prev.interaction) clear();
+    if (s.interaction && !prev.interaction) releasingForInteraction = document.pointerLockElement === canvas;
     if (s.restart !== prev.restart) {
       clear();
       Object.assign(input, { yaw: 0, pitch: -0.018, range: 4.55 });

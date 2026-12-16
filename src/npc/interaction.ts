@@ -13,12 +13,30 @@ import {
 	type Point,
 	type Resident,
 } from "./routine.ts";
+import { discoveries } from "../lore/discovery.ts";
+import { inscriptions } from "../lore/inscriptions.ts";
+import { shapes, type Site } from "../lore/sites.ts";
+type Readable = Point & { site: Site; available: boolean };
+type Target = Resident | Readable;
 type Observer = Point & { facing: number };
-function inReach(n: Resident, p: Point, clear: Clear) {
-	return n.available && distance(n, p) <= n.def.radius && clear(p, n);
+function inReach(n: Target, p: Point, clear: Clear) {
+	if (!n.available) return false;
+	if (!("site" in n)) return distance(n, p) <= n.def.radius && clear(p, n);
+	const d = distance(n, p);
+	if (d > n.site.radius || d < 0.001) return false;
+	// Stop just outside the readable's own inflated navigation footprint.
+	const fraction = Math.min(1, (shapes[n.site.type].foot + 0.34) / d);
+	return clear(p, {
+		x: n.x + (p.x - n.x) * fraction,
+		z: n.z + (p.z - n.z) * fraction,
+	});
 }
-export function selectNearby(people: Resident[], p: Observer, clear: Clear) {
-	let best: Resident | null = null;
+export function selectNearby<T extends Target>(
+	people: T[],
+	p: Observer,
+	clear: Clear,
+) {
+	let best: T | null = null;
 	let score = Infinity;
 	for (const n of people) {
 		if (!inReach(n, p, clear)) continue;
@@ -40,6 +58,8 @@ export function interactions(
 	graphs: Record<string, Graph>,
 	clear: Clear,
 	hooks: Hooks = {},
+	sites: Site[] = [],
+	ledger = discoveries(),
 ) {
 	const people = defs.map(inhabitant);
 	if (new Set(defs.map((d) => d.id)).size !== defs.length)
@@ -63,27 +83,71 @@ export function interactions(
 			from = to;
 		}
 	}
+	const ids = new Set(defs.map((d) => d.id));
+	const objects: Readable[] = sites.map((site) => {
+		if (
+			ids.has(site.id) ||
+			!site.id ||
+			!Object.hasOwn(inscriptions, site.lore) ||
+			!(site.radius > 0) ||
+			![site.x, site.z, site.yaw, site.radius].every(Number.isFinite)
+		)
+			throw Error("Invalid readable " + site.id);
+		ids.add(site.id);
+		return {
+			x: site.x,
+			z: site.z,
+			site,
+			get available() {
+				const condition = site.when;
+				if (!condition) return true;
+				return condition.type === "discovered"
+					? ledger.has(condition.id)
+					: !!hooks.flag?.(site.id, condition.id);
+			},
+		};
+	});
+	const targets: Target[] = [...people, ...objects];
+	const select = (p: Observer) => selectNearby(targets, p, clear);
+	let reading: Readable | null = null;
 	let active: { npc: Resident; dialogue: Conversation } | null = null;
 	function cancel() {
+		reading = null;
 		active?.dialogue.cancel();
 		active = null;
 	}
 	return {
 		people,
+		select,
+		get reading() {
+			return reading?.site ?? null;
+		},
+		get busy() {
+			return !!(active || reading);
+		},
+		get lore() {
+			return ledger;
+		},
 		get active() {
 			return active;
 		},
 		open(p: Observer) {
-			if (active) return false;
-			const npc = selectNearby(people, p, clear);
+			if (active || reading) return false;
+			const npc = select(p);
 			if (!npc) return false;
+			if ("site" in npc) {
+				reading = npc;
+				ledger.record(npc.site);
+				return true;
+			}
 			active = {
 				npc,
 				dialogue: conversation(npc.def.id, graphs[npc.def.dialogue], hooks),
 			};
 			return true;
 		},
-		check(p: Point) {
+		check(p: Point, safe = true) {
+			if (!safe || (reading && !inReach(reading, p, clear))) return cancel();
 			if (active && (!active.dialogue.page || !inReach(active.npc, p, clear)))
 				cancel();
 		},
