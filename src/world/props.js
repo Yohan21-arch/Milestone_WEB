@@ -1,13 +1,26 @@
+import {lampLevel} from './surfaces.js'
+import {campKit} from './campKit.js'
+import {tradeKit} from './tradeKit.js'
 import {makeReadables} from '../lore/models.js'
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {bank} from './assets.js'
+import {bridge} from './routes.js'
 import {random} from './land.ts'
 // Bake small kit pieces into a single shared vertex-coloured Lambert draw per prop.
 export function makeProps(){
  const disposeReadables=makeReadables()
  const mat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}),r=random(443),owned=[]
- const wood=0x72513a,dark=0x44352c,rope=0xc19a60,iron=0x353635,cloth=0x88785d
+ const heat={value:1}
+ mat.onBeforeCompile=s=>{
+  Object.assign(s.uniforms,{heat,lamps:lampLevel})
+  s.vertexShader='attribute float glow; varying float lit;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+   lit=glow;`)
+  s.fragmentShader='varying float lit; uniform float heat,lamps;\n'+s.fragmentShader.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+   totalEmissiveRadiance+=vec3(1.,.43,.085)*lamps*max(0.,lit)+vec3(1.,.14,.012)*heat*max(0.,-lit);`)
+ }
+ mat.userData.heat=heat
+ const wood=0x795842,dark=0x40342c,rope=0xb49968,iron=0x36383a,cloth=0x83795f
  let parts=[]
  function add(g,x,y,z,c,az=0,ax=0,ay=0){
    if(g.index)g=g.toNonIndexed()
@@ -15,24 +28,36 @@ export function makeProps(){
    g.rotateZ(az).rotateX(ax).rotateY(ay).translate(x,y,z)
    const col=new T.Color(c).multiplyScalar(.8+.33*r())
    const v=new Float32Array(g.attributes.position.count*3)
-   for(let i=0;i<v.length;i+=3)col.toArray(v,i)
-   g.setAttribute('color',new T.BufferAttribute(v,3));parts.push(g)
+   for(let i=0;i<v.length;i+=3){
+    const p=g.attributes.position
+    const u=p.getX(i/3), y=p.getY(i/3), z=p.getZ(i/3)
+    const wear=(.945+.055*Math.sin(7*u+4.4*y+9*z))*(.76+.24*T.MathUtils.smoothstep(y,-.12,.84))
+    v[i]=col.r*wear;v[i+1]=col.g*wear;v[i+2]=col.b*wear
+   }
+   g.setAttribute('color',new T.BufferAttribute(v,3))
+   const glow=c===0x37211b?-.43:c===0xffc268?2.25:c===0xc68d49||c===0xb9b191?.85:0
+   g.setAttribute('glow',new T.BufferAttribute(new Float32Array(g.attributes.position.count).fill(glow),1))
+   parts.push(g)
  }
  const box=(x,y,z,w,h,d,c,...a)=>add(new T.BoxGeometry(w,h,d),x,y,z,c,...a)
  function bake(id){
    const geometry=mergeGeometries(parts);parts=[]
    bank.set(id+':low',[{geometry,material:mat}]);owned.push({id,geometry})
  }
- for(let i=0;i<60;i++)box(-10+(i+.5)/3,.014+r()*.009,0,.33,.066,3.94+r()*.12,wood)
+ // Sawn transverse boards on paired bents with iron-bound caps and alternating braces.
+ const rail=bridge.clear/2+.12
+ for(let i=0;i<60;i++)box(-10+(i+.5)/3,-.08,0,.331,.16,6.64,wood)
  for(const s of [-1,1]){
-   box(0,-.17,s*1.52,20,.32,.29,dark)
+   for(const offset of [1,2.82])box(0,-.29,s*offset,20,.27,.3,dark)
    for(let j=-10;j<=10;j+=2){
-     box(j,-.27,s*1.84,.21,2.85,.21,wood)
-     box(j,1,s*1.84,.23,.12,.23,iron)
+     box(j,-.48,s*rail,.24,3.04,.24,wood)
+     box(j,1.06,s*rail,.24,.12,.24,iron)
      if(j!==10){
-       box(j+1,.98,s*1.84,2.04,.12,.14,wood)
-       box(j+1,.42,s*1.84,2.19,.1,.1,dark,j%4?.39:-.39)
+       box(j+1,.98,s*rail,2,.14,.20,wood)
+       box(j+1,.21,s*rail,2,.13,.17,dark)
+       box(j+1,.60,s*rail,2.08,.105,.11,wood,j%4?.35:-.35)
      }
+     if(s>0 && j%4===0)box(j,-.5,0,.28,.16,6.64,dark)
    }
  }
  bake('bridge')
@@ -87,7 +112,7 @@ export function makeProps(){
  for(let j=0;j<12;j++)add(new T.DodecahedronGeometry(.17),.62*Math.cos(.524*j),.07,.62*Math.sin(.524*j),0x595751)
  for(let j=0;j<5;j++){
   box(0,.2,0,1,.13,.16,0x37211b,0,0,j)
-  add(new T.ConeGeometry(.14,.27+.27*r(),5),r()*.39-.2,.35,r()*.37-.17,j%2?0xff8724:0xe75215)
+  r();r();r();r() // retain the original kit colour draws after replacing static flames
  }
  for(const side of [-1,1])box(side*.57,.52,.12,.045,1.43,.046,dark,side*.38)
  box(0,1.1,.12,1.7,.048,.054,iron);box(0,.98,.12,.022,.27,.022,iron)
@@ -175,5 +200,45 @@ export function makeProps(){
   add(new T.IcosahedronGeometry(.064+r()*.153).scale(1,.72,1),u,.025,v,i%3?0x7a7767:0x596139,0,0,r()*4)
  }
  bake('scree')
+ // A split ochre pennant, a hooded lantern and a pegged rail post.
+ box(0,1.93,0,.31,4.05,.31,dark)
+ box(0,.26,0,.51,.53,.51,0x73695c)
+ box(0,3.63,0,1.43,.115,.16,wood)
+ box(0,4.01,0,.43,.18,.43,iron)
+ for(const s of [-1,1]){
+   box(0,2.85,s*.192,.91,1.4,.036,0x214941)
+   box(0,2.14,s*.193,.64,.64,.038,0x214941,Math.PI/4)
+   for(const dx of [-.385,.385])box(dx,2.85,s*.218,.035,1.38,.018,0xddaa4b)
+   box(0,2.8,s*.23,.346,.346,.025,0xe5b751,Math.PI/4)
+   box(0,2.8,s*.25,.172,.172,.025,0x344339,Math.PI/4)
+   box(0,1.57,s*.32,.24,.37,.25,0xffb849)
+   for(const h of [1.35,1.79])box(0,h,s*.32,.34,.09,.33,iron)
+ }
+ bake('standard')
+ for(const s of [-1,1])box(.77*s,1.08,0,.138,2.22,.17,dark)
+ for(let i=0;i<6;i++)box(0,1.02+.185*i,0,1.83,.18,.11,wood)
+ box(0,2.13,0,2.06,.119,.51,dark,0,.13)
+ for(let i=0;i<3;i++){
+  const x=-.5+i*.5,y=1.49+i%2*.08
+  box(x,y,.073,.397,.52,.02,0xebce90,i*.057)
+  for(let j=0;j<4;j++)box(x,y+.13-.061*j,.09,.233,.019,.014,dark)
+  box(x+.06,y-.16,.097,.094,.087,.024,0x942d20)
+ }
+ bake('notices')
+ for(const x of [-.18,.18]){
+  add(new T.DodecahedronGeometry(.28,0).scale(.84,1.32,.84),x,.31,x,0xd9ad71)
+  add(new T.CylinderGeometry(.086,.047,.15,8),x,.695,x,0xb5895c)
+ }
+ bake('sacks')
+ box(0,.21,0,.9,.42,.42,wood)
+ for(const h of [.05,.39])box(0,h,0,.94,.065,.47,dark)
+ for(let j=0;j<13;j++){
+  const x=r()*.78-.39,z=r()*.28-.14
+  add(new T.IcosahedronGeometry(.128),x,.48,z,0x576b31)
+  add(new T.IcosahedronGeometry(.055),x,.6+r()*.09,z,j%2?0xe6bb51:0xc56346)
+ }
+ bake('flowerbox')
+ tradeKit({box,add,bake,wood,dark,rope,iron,r})
+ campKit({box,add,bake,wood,dark,rope,iron,r})
  return ()=>{disposeReadables();for(const {geometry,id} of owned){geometry.dispose();bank.delete(id+':low')}mat.dispose()}
 }

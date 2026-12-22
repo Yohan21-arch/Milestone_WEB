@@ -10,14 +10,17 @@ export function beastView(scene, enemy) {
 		eyes = bindEyes(a.model);
 	scene.add(a.root);
 	a.root.name = spec.name;
+	a.root.userData.id = w.id;
 	const up = new T.Vector3(0, 1, 0),
 		normal = new T.Vector3(),
 		tilt = new T.Quaternion();
-	let current,
+	let yaw,
+		current,
 		previous,
 		blend = 0,
 		elapsed = 0;
 	function reset() {
+		yaw = undefined;
 		a.reset();
 		eyes.reset();
 		current = previous = undefined;
@@ -35,7 +38,7 @@ export function beastView(scene, enemy) {
 		eyes.update(dt);
 		eyes.material.color.setRGB(1, 1 - w.flash * 0.073, 1 - w.flash * 0.073);
 		elapsed += dt;
-		if (current && d > 25 && elapsed < 0.1) return;
+		if (current && d > 25 && elapsed < 1 / 15) return;
 		a.root.position.set(x, height(x, z), z);
 		normal
 			.set(
@@ -44,8 +47,16 @@ export function beastView(scene, enemy) {
 				height(x, z - 0.5) - height(x, z + 0.5),
 			)
 			.normalize();
+		const passive =
+			w.mode === "idle" || w.mode === "roam" || w.mode === "return";
+		yaw =
+			yaw === undefined || !passive
+				? w.yaw
+				: yaw +
+					Math.atan2(Math.sin(w.yaw - yaw), Math.cos(w.yaw - yaw)) *
+						(1 - Math.exp(-elapsed * 14));
 		a.root.quaternion
-			.setFromAxisAngle(up, w.yaw + Math.PI)
+			.setFromAxisAngle(up, yaw + Math.PI)
 			.premultiply(tilt.setFromUnitVectors(up, normal));
 		a.lod(camera.position.distanceTo(a.root.position));
 		const { clip, time } = sample(
@@ -60,11 +71,12 @@ export function beastView(scene, enemy) {
 			current.reset().play();
 			blend = previous ? 0 : 1;
 		}
-		blend = Math.min(1, blend + elapsed / 0.104);
+		blend = Math.min(1, blend + elapsed / (passive ? 0.25 : 0.104));
 		current.time = Math.min(time, current.getClip().duration - 0.00001);
-		current.setEffectiveWeight(blend);
+		const weight = passive ? blend * blend * (3 - 2 * blend) : blend;
+		current.setEffectiveWeight(weight);
 		if (previous) {
-			previous.setEffectiveWeight(1 - blend);
+			previous.setEffectiveWeight(1 - weight);
 			if (blend === 1) {
 				previous.stop();
 				previous = undefined;

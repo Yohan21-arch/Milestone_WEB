@@ -192,25 +192,6 @@ export function station(role) {
 					[0x8da347, 0xc45433, 0xeba539][k + 1],
 				);
 		}
-	} else if (role === "Farmer") {
-		for (let row = 0; row < 4; row++)
-			for (let j = 0; j < 22; j++) {
-				const x = (j - 10.5) * 0.37,
-					z = -0.94 - row * 0.46;
-				box(x, 0.007, z, 0.38, 0.112, 0.39, 0x63432c);
-				add(new T.IcosahedronGeometry(0.104, 0), x, 0.178, z, 0x9eae59);
-				for (let k = 0; k < 4; k++)
-					add(
-						new T.ConeGeometry(0.061, 0.34 + 0.085 * Math.sin(j * 4 + k), 4),
-						x + 0.055 * (k - 1.5),
-						0.154,
-						z,
-						[0x757b32, 0x9a963e, 0x556834][(j + k) % 3],
-						0.32 * Math.cos(k),
-						0,
-						(k - 1.5) * 0.36,
-					);
-			}
 	}
 	if (!parts.length) return null;
 	const geo = mergeGeometries(

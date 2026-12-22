@@ -1,14 +1,15 @@
 import * as T from "three";
-import { height } from "../world/land.ts";
+import { walkingHeight as height } from "../world/land.ts";
 
 // The elevation under a foot can differ substantially from the capsule centre.
 // Query only walkable surfaces, excluding vertical walls and overhead geometry.
 export function supportField(solids) {
-	const tiles = solids.filter((s) => s.tag === "stone_floor");
-	const ramp = solids.find((s) => s.tag === "ramp");
+	const tiles = solids.filter((s) => s.tag === "stone_floor" || s.part === "Landing");
+	const ramps = solids.filter((s) => s.tag === "ramp");
 	return function support(x, z) {
 		let y = height(x, z);
-		if (!ramp || Math.abs(z - ramp.z) > 9 || Math.abs(x - ramp.x) > 7) return y;
+		const ramp = ramps.find(s => Math.abs(z - s.z) <= 9 && Math.abs(x - s.x) <= 7);
+		if (!ramp) return y;
 		for (const t of tiles) {
 			if (Math.abs(x - t.x) <= t.w * 0.5 && Math.abs(z - t.z) <= t.d * 0.5)
 				y = Math.max(y, t.y + t.h * 0.5);
@@ -191,14 +192,11 @@ export function grounding(root, model, support) {
 			const x = target.x,
 				tz = target.z;
 			let y=support(x,tz)
- const tread=Math.abs(x)<1.05&&tz< -27.25&&tz> -30.79
+ const tread=Math.abs(x)<1.4&&tz< -22.82&&tz> -24.94
  // Use the leading toe and heel when a boot crosses a riser. Do not change the ramp collider.
  if(tread){
   const toe=tz+forward.z*.176,heel=tz-forward.z*.075
-  const edge=forward.z<0?toe:heel
-  const r=T.MathUtils.clamp((-27.5-edge+.064)*2,0,6)
-  const contact=support(x,-27.5)+.14*Math.min(6,Math.floor(r)+smooth(r%1,0,.125))
-  y=Math.max(y,contact,support(x,toe),support(x,heel))
+  y=Math.max(y,support(x,toe),support(x,heel))
  }
 			target.y =
 				root.position.y +

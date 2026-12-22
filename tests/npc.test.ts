@@ -129,9 +129,9 @@ test("village paths clear actual solids and residents yield to the player", () =
 test("the valley roster preserves the six work assignments and two seated hunters", () => {
 	const nav = navigation(layout().solids);
 	const { people } = interactions(village, graphs, nav.clear);
-	assert.equal(people.length, 30);
+	assert.equal(people.length, 39);
 	const roster = new Map(village.map((def) => [def.id, def]));
-	assert.equal(roster.size, 30);
+	assert.equal(roster.size, 39);
 	for (const [id, model] of Object.entries({
 		bram: "Warden",
 		edric: "Smith",
@@ -143,7 +143,19 @@ test("the valley roster preserves the six work assignments and two seated hunter
 		ivo: "HunterAsh",
 	}))
 		assert.equal(roster.get(id)?.model, model, id);
-	const hunters = people.filter((n) => n.def.seated);
+	const hands = people.filter(n => n.def.role === "farmhand");
+	assert.equal(hands.length, 6);
+	const bryn = roster.get("bryn");
+	assert.ok(bryn);
+	for (const { x, z } of [bryn.spawn, ...(bryn.waypoints ?? [])]) {
+		assert.ok(x > -80 && x < -68 && z > 76 && z < 106);
+	}
+	for (const { x, z } of hands) {
+		assert.ok(x > -90 && x < -35 && z > 76 && z < 144);
+	}
+	assert.deepEqual(people.filter(n=>n.def.role==="hunter").map(n=>n.def.id).sort(),
+		["hal","ivo","sellen","tor","wulf"]);
+	const hunters = people.filter((n) => n.def.seated && n.def.role === "hunter");
 	assert.deepEqual(hunters.map((n) => n.def.id).sort(), ["hal", "ivo"]);
 	for (const n of hunters) {
 		const { x, z } = n;

@@ -120,6 +120,9 @@ export function combatOverlay(
 			place(bar, w.x, y + 2.15, w.z, 0, 1);
 			place(pin, w.x, y + 1.18, w.z, 0, locked ? 1 : 0, true);
 		} else bar.style.opacity = pin.style.opacity = "0";
+		const focus = fight.lock.current;
+		if (focus?.kind === "wolf")
+			place(pin, focus.x, height(focus.x, focus.z) + 1.28, focus.z, 0, 1, true);
 		for (const e of fight.events) {
 			stomp = e.type === "stomp";
 			age = 0;
@@ -131,8 +134,9 @@ export function combatOverlay(
 				x: e.x,
 				y: e.y,
 				z: e.z,
-				offset: e.type !== "damage" ? -86 : (next % 2 ? 1 : -1) * 82,
+				offset: e.type !== "damage" ? -86 : (next % 2 ? 1 : -1) * 18,
 			});
+			item.node.dataset.enemy = e.enemyId ?? "";
 			item.node.textContent =
 				e.type === "parry"
 					? "Parried"

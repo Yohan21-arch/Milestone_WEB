@@ -71,6 +71,7 @@ export function makeReadables() {
 		map = surfaces(r);
 	const material = new T.MeshLambertMaterial({
 		vertexColors: true,
+  emissive:0x171917,emissiveMap:map,
 		map,
 		side: T.DoubleSide,
 	});

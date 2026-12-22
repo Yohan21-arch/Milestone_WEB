@@ -79,11 +79,11 @@ test("unsafe state, obstruction, distance and restart end a reading session", ()
 	}
 });
 
-test("every placed object has a clear approach off the road and all 30 residents keep their paths", () => {
+test("every placed object has a clear approach off the road and all 39 residents keep their paths", () => {
 	const { solids, items } = layout();
 	const nav = navigation(solids);
 	const w = interactions(village, graphs, nav.clear, {}, sites);
-	assert.equal(w.people.length, 30);
+	assert.equal(w.people.length, 39);
 	assert.equal(items.filter((o) => o.id.startsWith("lore_")).length, 8);
 	for (const s of sites) {
 		const p = {

@@ -1,3 +1,4 @@
+import estate from "../world/publicLots.json" with {type:"json"};
 import type { Graph } from "./dialogue.ts";
 import type { Definition } from "./routine.ts";
 
@@ -54,7 +55,7 @@ export const village: Definition[] = [
 		role: "local",
 		profession: "Miller",
 		tint: 0xffffff,
-		spawn: { x: 1.45, z: 10.8, yaw: 2.7 },
+		spawn: { x: -1.75, z: -20.8, yaw: 2.92 },
 		radius: 3.2,
 		routine: "idle",
 		dialogue: "mill",
@@ -83,7 +84,7 @@ export const graphs: Record<string, Graph> = {
 			],
 		},
 		court: {
-			line: "Follow this lane north. When the roofs give way to broken arches, look for a little wren cut into the stone.",
+			line: "Follow the north road to Northwatch. Take the ridge trail northeast to the broken arches and look for a wren cut into the stone.",
 			replies: [
 				{ text: "Tell me about the wren.", next: "carver" },
 				{ text: "I have another question.", next: "start" },
@@ -170,8 +171,8 @@ const homes: Home[] = [
 		"Edric",
 		"Ash",
 		"Cooper",
-		3.8,
-		35.1,
+		-12.764,
+		41.78,
 		1.7,
 		"I soak the hoops before I fit them.",
 	],
@@ -208,10 +209,8 @@ const homes: Home[] = [
 		"Willem",
 		"Orin",
 		"Joiner",
-		-29,
-		51,
-		0.2,
-		"Oak for the posts, ash for the handles.",
+ 19,61.65,Math.PI,
+ "Oak for the posts, ash for the handles. A loose rail here can spoil a whole day at the stable.",23,61.65,
 	],
 	[
 		"Elsa",
@@ -226,14 +225,14 @@ const homes: Home[] = [
 	],
 	[
 		"Bryn",
-		"Bram",
-		"Shepherd",
-		-56,
-		55,
-		-1.8,
-		"There's a ewe with a red cord about her neck. Always the first over the stile.",
-		-62,
-		57,
+		"Farmer",
+		"Farmer",
+		-69.5,
+		82,
+		Math.PI / 2,
+		"The heads are heavy already. We'll start cutting here by the river.",
+		-69.5,
+		87,
 	],
 	[
 		"Nell",
@@ -308,7 +307,7 @@ const homes: Home[] = [
 		72.3,
 		0.3,
 		"There's a heavy load bound for the western lane.",
-		-168.4,
+		-166,
 		78,
 	],
 	[
@@ -329,7 +328,7 @@ const homes: Home[] = [
 		-41,
 		112,
 		0.62,
-		"The tents are just beyond the next bend.",
+		"Follow the farm track south and look for smoke from the hunters' fire.",
 	],
 	[
 		"Freya",
@@ -358,7 +357,7 @@ const homes: Home[] = [
 		-30.6,
 		-28,
 		2.1,
-		"From here you can see the old arches against the sky.",
+		"I look for Northwatch first. From there the ridge leads to the old arches.",
 	],
 	[
 		"Ralf",
@@ -367,7 +366,7 @@ const homes: Home[] = [
 		57,
 		-156,
 		2.9,
-		"They used to carry all that stone up here by sled.",
+		"They used to haul stone up here by sled. I keep an eye on the ridge while I check the masonry.",
 	],
 	[
 		"Hal",
@@ -388,7 +387,26 @@ const homes: Home[] = [
 		"Come warm yourself. The fire has a little life in it yet.",
 	],
 ];
-for (const [name, model, profession, x, z, yaw, line, tx, tz] of homes) {
+// Field hands stay to the sides of the gates. Service routes leave the cart track open.
+const farmHands: Home[] = [
+	["Nessa", "Fern", "Reaper", -70, 94, 0, "Bryn cuts the first swath. I follow with the sickle.", -70, 101],
+	["Tobin", "Flax", "Gardener", -70, 116, 0, "I water the outer rows first. The ones by the river stay damp.", -70, 110],
+	["Linn", "Heather", "Sheaf binder", -59, 133, 1.57, "Twist a few long stalks together and the whole sheaf holds.", -52, 133],
+	["Garran", "Ash", "Barn hand", -59.5, 96, -1.5, "Stack the dry hay high. We need the floor clear for the grain."],
+	["Alys", "Rose", "Carter", -45, 112, 0, "First cart goes to Reedbank before the market opens.", -45, 103],
+	["Odo", "Reed", "Storekeeper", -44, 126, -1.4, "I keep the seed grain apart. That's next spring in those sacks."],
+];
+// The two hearth seats belong to Hal and Ivo. The other hunters work outside.
+const outpost: Home[] = [
+	["Sellen", "HunterOak", "Archer", -41.5, 164.6, Math.PI,
+	 "I check every shaft before I take it into the woods. A bent one costs you your supper.", -41.5, 169.8],
+	["Tor", "HunterAsh", "Scout", -69, 155.8, 1.85,
+	 "I keep watch on the western track. You can hear a cart long before you see it.", -72.6, 154.3],
+	["Wulf", "Reed", "Quartermaster", -49.65, 160.5, -1.57,
+	 "Dry cord in the first shed, smoked venison in the second. Keep the doors shut behind you.", -49.65, 166.6],
+];
+for (const home of [...homes, ...farmHands, ...outpost]) {
+	const [name, model, profession, x, z, yaw, line, tx, tz] = home;
 	const id = name.toLowerCase();
 	graphs[id] = { start: { line, replies: [leave] } };
 	const waypoints =
@@ -406,8 +424,8 @@ for (const [name, model, profession, x, z, yaw, line, tx, tz] of homes) {
 		id,
 		spawn: { x, z, yaw },
 		waypoints,
-		seated: profession === "Hunter",
-		role: profession === "Hunter" ? "hunter" : "local",
+		seated: profession === "Hunter" || id==="ada",
+		role: outpost.includes(home) ? "hunter" : farmHands.includes(home) ? "farmhand" : model === "Farmer" ? "farmer" : profession === "Hunter" ? "hunter" : "local",
 		dialogue: id,
 		radius: 2.8,
 		routine: waypoints ? "patrol" : "idle",
@@ -418,7 +436,7 @@ for (const [name, model, profession, x, z, yaw, line, tx, tz] of homes) {
 const back = [{ text: "Back", next: "start" }, leave];
 graphs.warden = {
 	start: {
-		line: "Alderfall • Warden’s headquarters",
+		line: "Welcome to my court. Which road brought you to Alderfall?",
 		replies: [
 			{ text: "The Warden’s responsibilities", next: "duties" },
 			{ text: "Alderfall Valley", next: "valley" },
@@ -427,7 +445,7 @@ graphs.warden = {
 		],
 	},
 	duties: {
-		line: "Village watch · Road patrols · Reports of dangerous wildlife",
+		line: "I send the watch out in pairs. One reads the tracks, the other keeps an eye on the trees.",
 		replies: back,
 	},
 	valley: {
@@ -435,21 +453,20 @@ graphs.warden = {
 		replies: back,
 	},
 	hunt: {
-		line: "Forest wolf sightings · Hartwood and Redwood Hunt. Hunters’ camp · South of the village.",
+		line: "Wolves hunt in Hartwood and Redwood. Ask the hunters south of the farm about the pair in the southern woods.",
 		replies: back,
 	},
 };
 const jobs: Record<string, [string, string, string]> = {
 	bram: ["Warden", "Warden", ""],
-	edric: ["Smith", "Blacksmith", "Village forge · Ironwork and repairs"],
+	edric: ["Smith", "Blacksmith", "Hear the change in pitch? One more heat and this iron will take the bend."],
 	rowan: [
 		"Merchant",
 		"Merchant",
-		"Reedbank market · Apples, pears and orchard fruit",
+		"Pears on the left, apples on the right. Mind the soft ones. They came over Crowbridge this morning.",
 	],
-	bryn: ["Farmer", "Farmer", "West road · Field tending and harvest"],
-	alden: ["Guard", "Village guard", "North lane · Village watch"],
-	jory: ["Guard", "Village guard", "East road · Village watch"],
+	alden: ["Guard", "Village guard", "Keep the lane to the manor clear. The watch comes through here after dark."],
+	jory: ["Guard", "Village guard", "East for Redwood. Stay on the road past the stables and keep the trees in sight."],
 };
 for (const resident of village) {
 	const assignment = jobs[resident.id];
@@ -465,12 +482,59 @@ for (const resident of village) {
 	}
 	if (model === "Merchant")
 		resident.spawn = { x: -163.25, z: 68.2, yaw: Math.PI };
-	if (model === "Farmer") resident.spawn.yaw = Math.PI;
 }
 
-// Provisional field reports. Keep existing reply indices and the final exit.
+// Work routes start and end at the resident's existing station.
+const rounds:Record<string,[number,number]>={
+ ralf:[54,-154],
+ garran:[-59.5,91],odo:[-44,129]
+}
+for(const n of village){
+ const stop=rounds[n.id]
+ if(!stop)continue
+ n.routine="patrol"
+ n.waypoints=[{x:stop[0],z:stop[1]},{x:n.spawn.x,z:n.spawn.z}]
+}
+
+// Local jobs remain anchored. Only off-duty residents pick destinations.
+const yards:Record<string,number>={
+ maud:6,tessa:6.5,anwen:7,merrin:6,elsa:7,
+ hilda:6,lewin:5,beth:5.5,freya:7
+}
+for(const n of village){
+ if(yards[n.id]){
+  n.roam=yards[n.id]
+  n.routine="idle"
+  delete n.waypoints
+ }
+ if(n.id==="rose"||n.id==="rowan"){
+  const baker=n.id==="rose"
+  n.stall=baker?{x:-9,z:34}:{x:-157,z:69}
+  n.spawn=baker?{x:-8.8,z:31.65,yaw:-Math.PI/2}:{x:-154.62,z:69,yaw:0}
+  n.routine="idle"
+  delete n.waypoints
+ }
+ if(n.id==="bram"){
+  // Derive the lateral axis from the two rails and the front from the landing.
+  const manor=estate.manor
+  const offset=(name:string)=>{
+   const box=manor.boxes.find(b=>b[0]===name)
+   if(!box)throw Error("Manor missing "+name)
+   return {x:Number(box[1]),z:Number(box[3])}
+  }
+  const west=offset("RailWest"),east=offset("RailEast"),landing=offset("Landing")
+  const angle=Math.atan2(east.z-west.z,east.x-west.x)
+  const right=Math.cos(angle),depth=Math.sin(angle)
+  const point=(side:number)=>({x:manor.x+landing.x-depth*5.5+side*right,z:manor.z+landing.z+right*5.5+side*depth})
+  n.spawn={...point(-1.75),yaw:Math.PI-angle}
+  n.routine="patrol"
+  n.waypoints=[point(3),point(-3)]
+ }
+}
+
+// Field reports. Keep existing reply indices and the final exit.
 for(const [key,topic,line] of [
- ["warden","Pack Boar reports","Two sightings off the roads. One south of Alderfall, east of the camp track. The other north of Redwood Hunt, west of the Fox Hollow trail."],
+ ["warden","Pack Boar reports","Three sightings off the roads. Two in Redwood, north and southeast of the hunt. The third is in Hartwood, west of the trail to Long Barrow."],
  ["alden","How far will a Pack Boar follow me?","They turn back at the edge of their patch. If one spots you, watch its eyes. They go red before it gives chase."],
  ["jory","Where did you see tracks?","Deep split prints in the clearing north of Redwood Hunt. I kept to the trail up to Fox Hollow."],
  ["hal","How do you dodge a Pack Boar?","When it lowers its head for a charge, wait for it to commit. Step across its path. It needs a moment to turn again."],
@@ -479,4 +543,23 @@ for(const [key,topic,line] of [
  const graph=graphs[key]
  graph.start.replies.splice(-1,0,{text:topic,next:'boar',when:{type:'flag',id:'pack-boar-available'}})
  graph.boar={line,replies:back}
+}
+const topics:Record<string,[string,string]>={
+ edric:["What are you making?","A strap for the stable gate. A hinge takes the weight, but the strap keeps the planks together."],
+ rowan:["Where do the carts come from?","Grain comes up from the riverside fields. At the iron ring we start carrying sacks upstairs. Read the notice by the stalls."],
+ giles:["What did the crossing cost?","A copper in fair water. In flood, good rope was worth more. Look for the stone by the bridge."],
+ ralf:["What did the watch count?","Answering fires. Look at the tablet beside the post. Someone scratched out nearly every name, but left the count."],
+ bryn:["Where does this wheat go?","Some stays in the barn for seed. Alys takes the rest across Crowbridge to Reedbank."],
+ sellen:["Why practise so close?","At this distance I can see the shaft wobble. I want a clean draw before I step back."],
+ tor:["Is the southern track safe?","Two sets of wolf prints beyond the camp. Watch both sides of the clearing."],
+ wulf:["Where are the supplies?","The sheds are east of the fire. We keep the meat away from the bowstrings."],
+ hal:["What did you find beyond camp?","Read the journal behind us. Those tracks were reason enough to pull the snares closer."],
+ ivo:["May I rest here?","Aye. Wait until the fighting is over, then sit by the fire. Stay until you've got your breath and strength back."],
+ nell:["What lies west?","Crowbridge, then Reedbank. Look for the river mark among the stalls."],
+ willem:["How do you test a rail?","A tap near the peg tells you. A sound joint rings. A split one rattles."]
+}
+for(const [id,[text,line]] of Object.entries(topics)){
+ const graph=graphs[id]
+ graph.start.replies.splice(-1,0,{text,next:"local"})
+ graph.local={line,replies:back}
 }

@@ -239,7 +239,7 @@ test("Locked attacks use real reach, freeze facing, and report only one actual H
 	}
 });
 test("All residents and stones remain. Five speakers have optional reports and exits.", () => {
-	assert.equal(village.length, 30);
+	assert.equal(village.length, 39);
 	assert.equal(sites.length, 8);
 	for (const key of ["warden", "alden", "jory", "hal", "ivo"]) {
 		const g = graphs[key];

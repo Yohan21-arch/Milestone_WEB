@@ -18,7 +18,7 @@ export const presets = {
 };
 export type Quality = keyof typeof presets;
 export const useGame = create(() => ({
-  mx:0,mz:24,atlas:false,paused: false,
+  clock:"08:00", advanceTime:null as null | (()=>void), inCombat:false,mx:0,mz:24,atlas:false,paused: false,
   prompt: null as string | null,
   interaction: null as DialogueView | {type:'rest'; cancel:()=>void} | { type: 'reading'; site: Site; cancel: () => void } | null,
   locked: false,
@@ -42,6 +42,6 @@ export const useGame = create(() => ({
 }));
 export function pause() {
   useGame.getState().interaction?.cancel();
-  useGame.setState({ paused: true });
+  useGame.setState({ paused: true, atlas: false });
   if (document.pointerLockElement) document.exitPointerLock();
 }

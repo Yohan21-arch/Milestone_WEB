@@ -37,7 +37,7 @@ export function controls(canvas: HTMLCanvasElement, interact: () => void) {
   );
   canvas.addEventListener("click", lock, options);
   window.addEventListener("mouseup",e=>{if(e.button===2)defending=false},options)
-  canvas.addEventListener("contextmenu",e=>{if(playing())e.preventDefault()},options)
+  canvas.addEventListener("contextmenu",e=>{if(playing() || useGame.getState().atlas)e.preventDefault()},options)
   document.addEventListener(
     "pointerlockchange",
     () => {
@@ -94,8 +94,8 @@ export function controls(canvas: HTMLCanvasElement, interact: () => void) {
         else pause();
         return;
       }
-      if(e.code==="KeyM"&&!e.repeat&&!s.paused&&!e.ctrlKey){useGame.setState({atlas:!s.atlas});return}
-      if(s.atlas)return
+      if(e.code==="KeyM"&&!e.repeat&&!s.paused&&s.health>0&&!e.ctrlKey&&!e.metaKey&&!e.altKey){useGame.setState({atlas:!s.atlas});return}
+      if(s.atlas && !/^(Key[WASDC]|ControlLeft|Space)$/.test(e.code))return
       if (!s.health || s.paused || e.metaKey || e.altKey) return;
       if(e.code==="KeyL"&&!s.atlas&&!e.ctrlKey){
         e.preventDefault()
@@ -126,8 +126,8 @@ export function controls(canvas: HTMLCanvasElement, interact: () => void) {
     "mousemove",
     (e) => {
       const s = useGame.getState();
-      const drag=(e.buttons&4)||((e.buttons&2)&&s.combatState==="Sheathed")
-      if ((s.interaction&&s.interaction.type!=="rest") || s.paused || s.atlas || (!s.locked && !drag)) return;
+      const drag=(e.buttons&4)||((e.buttons&2)&&(s.combatState==="Sheathed"||s.combatState==="Riding"))
+      if ((s.interaction&&s.interaction.type!=="rest") || s.paused || (!s.locked && !drag)) return;
       const rate = 0.0024 * s.sensitivity;
       input.yaw -= e.movementX * rate;
       input.pitch = Math.max(-0.32, Math.min(1.18, input.pitch + e.movementY * rate));
@@ -137,13 +137,23 @@ export function controls(canvas: HTMLCanvasElement, interact: () => void) {
   canvas.addEventListener(
     "wheel",
     (e) => {
-      if (playing())
+      if (playing() || useGame.getState().atlas)
         input.range = Math.max(2.65, Math.min(6.4, input.range + Math.sign(e.deltaY) * 0.35));
     },
     options,
   );
   const unsubscribe = useGame.subscribe((s, prev) => {
-    if (s.atlas !== prev.atlas||(!s.health&&prev.health))clear();
+    if (!s.health && prev.health) {
+      clear();
+      if (s.atlas) useGame.setState({atlas:false});
+    }
+    // Keep held locomotion keys and pointer capture when opening the live atlas.
+    if (s.atlas && !prev.atlas) {
+      defending=false;
+      keys.delete("KeyF");
+      consume();
+      input.dodge=false;
+    }
     if (s.paused !== prev.paused || !!s.interaction !== !!prev.interaction) clear();
     if (s.interaction && !prev.interaction) releasingForInteraction = document.pointerLockElement === canvas;
     if (s.restart !== prev.restart) {

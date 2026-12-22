@@ -1,4 +1,6 @@
-import { characters } from "../world/assets.js";
+import {sites} from '../lore/sites.ts'
+import {sessionLore} from '../lore/discovery.ts'
+import {atlasPercent,limit} from '../world/bounds.ts';
 import { Reader } from "./Reader";
 import { Dialogue } from "./Dialogue";
 import {places} from '../world/region.js';
@@ -36,7 +38,7 @@ function Crest() {
 function Potion(){
  const count=useGame(s=>s.potions),remaining=useGame(s=>s.drinkProgress)
  return <output className="potion" aria-label="Health potions">
- <kbd>H</kbd>
+ {useGame(s=>s.combatState!=="Riding")&&<kbd>H</kbd>}
  <svg viewBox="0 0 20 23" width="16" height="19" aria-hidden="true">
  <path d="M7 3h6v4c0 2 5 3 5 8s-3 7-8 7-8-2-8-7 5-6 5-8Z" fill="#551d23" stroke="#e5c18a" />
  <path d="M4 13q3-2 6 0t6 0q2 7-6 7t-6-7" fill="#e34d49"/><path d="M6 2h8" stroke="#ffdc96" strokeWidth="3" />
@@ -98,8 +100,9 @@ function Compass() {
 		</div>
 	);
 }
+const mountedHelp = [["T","Dismount at rest"],["W A S D","Trot"],["C","Hold to walk"],["L CTRL + C","Canter"],["L CTRL","Gallop"],["M","Valley map"]]
 const help = [
-	["T", "Talk / Read / Rest"],
+	["T", "Talk / Read / Rest / Mount"],
 	["M","Valley map"],
  ["W A S D", "Move"],
 	["C", "Hold to walk"],
@@ -112,7 +115,7 @@ const help = [
 	["RMB", "Tap to parry · hold to block"],
  ["F", "Hold to block"],
  ["H", "Health potion"],
-	["L", "Lock / release mini-boss"],
+	["L", "Lock / release enemy"],
 ];
 function Settings() {
 	const s = useGame();
@@ -146,8 +149,15 @@ function Settings() {
 					))}
 				</div>
 			</div>
-			<label className="row">
-				Mouse sensitivity{" "}
+			<div className="row">
+        <span>World Time &nbsp; <time>{s.clock}</time></span>
+        <button type="button" disabled={s.inCombat || !s.advanceTime} onClick={()=>s.advanceTime?.()}>
+          Fast-forward 2 hours
+        </button>
+      </div>
+      {s.inCombat && <small>Time is locked during combat.</small>}
+      <label className="row">
+        Mouse sensitivity{" "}
 				<input
 					type="range"
 					min=".25"
@@ -179,7 +189,7 @@ function Settings() {
 			<p>
 				Click for mouse look or drag with the middle button. Scroll to zoom.
         Hold Left Ctrl to sprint, tap Left Shift to roll. Right-click to parry or hold to block.
-        H drinks a potion. G toggles the guide.
+        H drinks a potion. T mounts or dismounts Basil at rest. G shows controls.
 			</p>
 			<footer>
 				<button
@@ -207,7 +217,8 @@ function Settings() {
 	);
 }
 function EncounterHUD() {
-	const mode = useGame((s) => s.wolfMode),
+	const state = useGame((s) => s.wolfMode),
+        mode=state==="roam" ? "idle":state,
 		hp = useGame((s) => s.wolfHealth),
 		combat = useGame((s) => s.combatState);
 	const cooldown=useGame(s=>s.parryCooldown)
@@ -239,7 +250,7 @@ function EncounterHUD() {
 				}[combat] ?? combat}
 			</div>
 			{cooldown>0&&<small><kbd>RMB</kbd> Parry cooldown · {(cooldown/10).toFixed(1)}s</small>}
-      {!["Sheathed","Drinking","Resting"].includes(combat) && (
+      {!["Sheathed","Drinking","Resting","Riding"].includes(combat) && (
 				<small>
 					<kbd>Q</kbd> Interrupt {interrupt ? `${interrupt}s` : "✓"} &nbsp;{" "}
 					<kbd>E</kbd> Overhead {gap ? `${gap}s` : "✓"}
@@ -284,7 +295,8 @@ function Stats() {
 export function HUD() {
 	const paused = useGame((s) => s.paused),
 		locked = useGame((s) => s.locked),
-		guide = useGame((s) => s.help),
+		riding = useGame(s=>s.combatState==="Riding"),
+        guide = useGame((s) => s.help),
 		fps = useGame((s) => s.showFPS);
 	return (
 		<>
@@ -298,7 +310,7 @@ export function HUD() {
 				{fps && <Stats />}
 				{guide && (
 					<section className="fieldHelp"><div className="controls">
-						{help.filter(([key]) => key !== 'L' || 'boar' in characters).map(([key, label]) => (
+						{(riding?mountedHelp:help).map(([key, label]) => (
 							<div key={key}>
 								<kbd>{key}</kbd>
 								{label}
@@ -320,10 +332,11 @@ export function HUD() {
 function Guide(){
  const x=useGame(s=>s.mx),z=useGame(s=>s.mz)
  const near=places.map(([name,a,b])=>({name,d:Math.hypot(Number(a)-x,Number(b)-z),dir:directions[(8+Math.round(Math.atan2(Number(a)-x,z-Number(b))*4/Math.PI))%8]})).sort((a,b)=>a.d-b.d)
- const next=near[0].d<21?near[1]:near[0]; if(Math.max(Math.abs(x),Math.abs(z))>238)return <div>Valley boundary · Turn inland</div>
+ const next=near[0].d<21?near[1]:near[0]; if(Math.max(Math.abs(x),Math.abs(z))>limit-12)return <div>Valley boundary · Turn inland</div>
  return <div>{next.name} · {Math.round(next.d)} m {next.dir}</div>
 }
 function Atlas(){
+ const clock=useGame(s=>s.clock)
  const x=useGame(s=>s.mx),z=useGame(s=>s.mz),open=useGame(s=>s.atlas)
- return <><div className="atlasKey"><kbd>M</kbd> Valley map</div>{open&&<section className="atlas"><img src="/valley.svg" alt="Alderfall Valley · 500 metres square"/><i style={{left:50+x/5+'%',top:50+z/5+'%'}}/><footer>ALDERFALL VALLEY　 ·　 500 × 500 m　 ·　 M to close</footer></section>}</>
+ return <><div className="atlasKey"><kbd>M</kbd> Valley map <time className="valleyTime">{clock}</time></div>{open&&<section className="atlas"><img src="/valley.png" alt="Alderfall Valley · 550 metres square"/>{sites.map(s=>sessionLore.has(s.lore)&&<span key={s.id} className="readSite" role="img" aria-label={s.name} title={s.name} style={{left:atlasPercent(s.x)+'%',top:atlasPercent(s.z)+'%'}}/>)}<i style={{left:atlasPercent(x)+'%',top:atlasPercent(z)+'%'}}/><footer>ALDERFALL VALLEY　 ·　 550 × 550 m　 ·　 M to close</footer></section>}</>
 }

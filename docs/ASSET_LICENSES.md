@@ -51,3 +51,11 @@ The Forest Wolf was authored for this project in [wolfModel.ts](../src/combat/wo
 ### Historical validation audit
 
 The character loader imports the local Swordsman module. Its model, animation and textures come from source in this repository. The validation build adds one JavaScript chunk for the character and ships no external model, clip or texture file. No unlicensed third-party character assets were found in the integration.
+
+## Phase 2.4.2 distribution boundary
+
+The historical B1 descriptions above concern their original checkpoints. Stage 2 production retains the twelve model files already present at eeae1c0. This change grants no new rights to those files. The terrain colour map and valley atlas were baked from the project's world data. The public manor, stable and smithy use project-authored primitive geometry and simplified game-space lots.
+
+Do not distribute AssetLab experiments 017 (Pack Boar), 018 (Basil), or 019 to 021 (estate buildings) through this repository. The boar has unresolved third-party generation terms. Local Blender authorship and subsequent edits do not establish public redistribution clearance for the other exports. Private meshes, textures, collision exports, the viewer-derived seat solver and AssetLab source stay out of the integration history and production output. No third-party rights determination is implied.
+
+Full local testing uses the original reconstruction branch, its resident adapter, optional loopback asset service and local architecture. Without these resources, the production build supports on-foot play with wolves and simplified buildings. Do not publish the private branch or copy its ignored resources into public assets.

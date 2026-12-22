@@ -1,5 +1,7 @@
+import {limit} from './bounds.ts'
 import {plots,forts,river} from './region.js'
-import {height,road} from './land.ts'
+import {bridge as spec} from './routes.js'
+import {height,seedHeight,seedRoad as road,random} from './land.ts'
 export function populate({trees,place,box,plants,houses,rng},population){
  const prop=(id,x,z,angle=0,s=1,drop=0)=>place(id,x,height(x,z)-drop,z,angle,[s,s,s],"prop")
  const solid=(id,x,z,w,h,d,angle=0,s=1,round=false,drop=0)=>{
@@ -15,8 +17,12 @@ export function populate({trees,place,box,plants,houses,rng},population){
    const bx=x+4.37*s*Math.sin(a)+1.9*Math.cos(a), bz=z+4.37*s*Math.cos(a)-1.9*Math.sin(a)
    solid('barrel',bx,bz,.65,.9,.65,a,1,true)
  }
- const bridge=prop('bridge',-112,64);bridge.y=-.1
- for(const side of [-1,1])box(bridge,[0,.49,side*1.84],[10,.54,.086])
+ const bridge=prop('bridge',spec.x,spec.z);bridge.y=spec.deck
+ box(bridge,[0,-.08,0],[spec.half,.08,3.32])
+ for(const side of [-1,1]){
+   box(bridge,[0,.56,side*(spec.clear/2+.12)],[10.12,.56,.12])
+   for(let j=-10;j<=10;j+=2)box(bridge,[j,-1,side*3.2],[.12,1,.12])
+ }
  for(const [x,z,r] of [[-19,45,0],[-35,54,Math.PI],[-161,69,Math.PI],[5,39,-Math.PI/2]])solid('stall',x,z,3,1.9,1.58,r)
  for(const [x,z,r] of [[-61,153,1.5],[-56,159,3.2],[-63,158,2.36]])solid('tent',x,z,3,1.68,3.6,r)
  prop('fire',-58,155)
@@ -41,7 +47,7 @@ export function populate({trees,place,box,plants,houses,rng},population){
  const obstacles=[]
  for(let i=0;i<1450;i++){
    const x=rng()*494-247,z=rng()*494-247
-   if(height(x,z)<12&&Math.abs(x-river(z))>14&&rng()<.86)continue
+   if(seedHeight(x,z)<12&&Math.abs(x-river(z))>14&&rng()<.86)continue
    const n=2+Math.floor(rng()*4)
    for(let j=0;j<n;j++){
     const u=x+5*rng(),v=z+5*rng(),s=.37+rng()**2*2.3
@@ -56,7 +62,7 @@ export function populate({trees,place,box,plants,houses,rng},population){
    const [a,b,r]=stands[Math.floor(rng()*stands.length)]
    const cluster=rng()<.75,x=cluster?a+(rng()+rng()-1)*r:rng()*492-246,z=cluster?b+(rng()+rng()-1)*r:rng()*492-246
    if(Math.abs(x)>246||Math.abs(z)>246||!free(x,z,1.1)||occupied(x,z,1.3)||trees.some(o=>(x-o.x)**2+(z-o.z)**2<9))continue
-   const y=height(x,z),s=.85+rng()*.52,id=rng()<.19?'young_tree':rng()<(y>10||z< -65?.76:.37)?'pine':'mature_oak'
+   const y=height(x,z),s=.85+rng()*.52,id=rng()<.19?'young_tree':rng()<(seedHeight(x,z)>10||z< -65?.76:.37)?'pine':'mature_oak'
    const o=place(id,x,y-.1,z,rng()*6.28,[s,s,s],'tree'), c=plants[id][0]
    trees.push(o);box(o,c.center,[c.radius,c.halfHeight,c.radius],true)
    for(let j=0;j<6;j++){
@@ -65,14 +71,15 @@ export function populate({trees,place,box,plants,houses,rng},population){
    }
  }
 
- // Continuous visible pale at the collision perimeter.
+ // Keep the original 167 rank draws per side pair before the detail pass.
+ const fenceStep=2*limit/Math.ceil(2*limit/3)
  for(const side of [-1,1])for(let j=0;j<167;j++){
-   const a=-248.5+3*j
-   for(const [x,z,yaw] of [[a,250*side,0],[250*side,a,Math.PI/2]])prop('fence',x,z,yaw,1.1,.08)
+   const a=-limit+fenceStep*(j+.5)
+   for(const [x,z,yaw] of [[a,limit*side,0],[limit*side,a,Math.PI/2]])prop('fence',x,z,yaw,1.1,.08)
  }
  for(let i=0;i<9800;i++){
    const z=rng()*496-248,x=i<850?river(z)+(i%2?-1:1)*(5+rng()*4):rng()*496-248
-   if(road(x,z)<.06||height(x,z)<-1||Math.max(Math.abs(x),Math.abs(z))<36)continue
+   if(road(x,z)<.06||seedHeight(x,z)<-1||Math.max(Math.abs(x),Math.abs(z))<36)continue
    const s=.72+rng()*.9
    place(i%11?'grass_cluster':'forest_bush',x,height(x,z)-.03,z,rng()*6,[s,s,s],'ground')
  }
@@ -100,5 +107,26 @@ export function populate({trees,place,box,plants,houses,rng},population){
    if(road(a,b)<.21)continue
    const s=.57+rng()*.69
    place(i%4?'grass_cluster':'forest_bush',a,height(a,b)-.025,b,rng()*6,[s,s,s],'ground').rank=.22
+ }
+ // Complete the longer fence after all legacy scatter draws. The added band has
+ // its own stream, so sampling it never rerolls occupied parts of the valley.
+ for(const side of [-1,1])for(let j=167;j<Math.ceil(2*limit/3);j++){
+   const a=-limit+fenceStep*(j+.5)
+   prop('fence',a,limit*side,0,1.1,.08)
+   prop('fence',limit*side,a,Math.PI/2,1.1,.08)
+ }
+ const edge=random(80041 ^ 0xC1)
+ for(let i=0;i<2100;i++){
+   const a=(edge()*2-1)*(limit-2),b=(i%2?1:-1)*(251+edge()*(limit-253))
+   const [x,z]=i%4<2?[a,b]:[b,a]
+   if(Math.abs(x-river(z))<8)continue
+   const s=.74+edge()*.6
+   if(i<90&&Math.abs(b)<260&&Math.abs(a)<249&&!trees.some(t=>(t.x-x)**2+(t.z-z)**2<9)&&!occupied(x,z,1.3)){
+     const id=edge()<.6?'pine':'young_tree'
+     const o=place(id,x,height(x,z)-.1,z,edge()*6.28,[s,s,s],'tree')
+     const c=plants[id][0]
+     trees.push(o)
+     box(o,c.center,[c.radius,c.halfHeight,c.radius],true)
+   }else place(i%7?'grass_cluster':'forest_bush',x,height(x,z)-.03,z,edge()*6.28,[s,s,s],'ground')
  }
 }

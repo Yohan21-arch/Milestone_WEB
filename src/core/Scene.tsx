@@ -1,9 +1,15 @@
+import {riding} from '../player/riding.ts'
+import {basil,hasRider} from '../player/basil.js'
+import {lampPool} from '../world/lamps.js'
+import {hearths} from '../world/hearth.js'
+import {worldTime,formatTime} from '../world/time.ts'
+import {atmosphere} from '../world/atmosphere.js'
 import {potion,campfires} from '../combat/survival.ts'
-import {characters} from '../world/assets.js'
+import {characters,warmMaps} from '../world/assets.js'
 import {beastView} from '../combat/beastView.js'
 import {combatOverlay} from '../combat/overlay'
 import { residents } from "../npc/session";
-import {wolves} from '../world/region.js';
+import {wolfHomes,overlooks} from '../world/habitats.ts';
 import { useEffect, useRef } from "react";
 import { type RootState, useThree, useFrame } from "@react-three/fiber";
 import * as T from "three";
@@ -26,9 +32,14 @@ function session({ scene, camera, gl }: RootState) {
     height = supportField(env.solids),
     hero = character(height);
   gl.initTexture(env.land.map);
-  const fight = encounter(sim, env.solids, 'boar' in characters),
-    wolf = wolfModel();
-  for(const [x,z] of wolves)fight.addEnemy(x,z);
+  warmMaps(gl);
+  const fight = encounter(sim, env.solids, 'boar' in characters, wolfHomes);
+  const wolves=fight.enemies.map(({w})=>{
+    const view=wolfModel()
+    view.root.userData.id=w.id
+    scene.add(view.root)
+    return {view,w,elapsed:0}
+  })
   const pack=fight.beasts.map(e=>beastView(scene,e))
   const overlay=combatOverlay(scene,camera,fight)
   const impacts = impactFeedback(scene,gl.domElement,camera);
@@ -37,7 +48,7 @@ function session({ scene, camera, gl }: RootState) {
     if ((s.paused && !prev.paused) || (s.interaction && !prev.interaction)) fight.clear();
   });
   const envgen=new T.PMREMGenerator(gl), room=new RoomEnvironment(), envTex=envgen.fromScene(room,.08);scene.environment=envTex.texture;scene.environmentIntensity=.48;room.dispose();envgen.dispose();
-  const village = residents(scene, camera, sim, fight.c, fight.clearPath, height, fight.beasts.length > 0);
+  const village = residents(scene, camera, sim, fight.c, fight.clearPath, height, fight.beasts.length > 0, env.lights.fixtures.filter((f:{id:string})=>f.id==='lantern'));
   const actions = controls(gl.domElement, village.open),
     orbit = follow(sim, camera);
   const sun = new T.DirectionalLight("#ffe4bb", 2.12);
@@ -58,17 +69,41 @@ function session({ scene, camera, gl }: RootState) {
   for(let j=0;j<64;j++)for(let i=0;i<64;i++)bytes.set([255,255,255,Math.round(255*Math.max(0,1-((i-31.5)**2+(j-31.5)**2)/1024)**1.4)],4*(j*64+i))
   const contactTex=new T.DataTexture(bytes,64,64)
   contactTex.magFilter=T.LinearFilter;contactTex.needsUpdate=true;shade.material.map=contactTex
-  const fire=new T.PointLight(0xff933b,0,4)
-  fire.position.set(-58,height(-58,155)+.63,155)
-  env.group.add(fire)
-  let clock=0
+  const posts=env.lights.fixtures.filter((f:{id:string})=>f.id==="lantern").map((f:{x:number;y:number;z:number})=>({x:f.x,z:f.z,y:f.y+1,w:.24,h:2,d:.24,round:true}))
+  const ride=hasRider && "horse" in characters && hero.model.getObjectByName("Chest") ? riding(sim,fight.c,[...sim.obstacles,...posts],village.people) : null
+  if(ride){village.connect(ride);sim.companion(ride.h)}
+  const horse=ride?basil(scene,hero,ride,contactTex):null
+  const flames=hearths(env.group)
+  const lamps=lampPool(env.group,env.lights.sources)
+  let time=worldTime()
+  if(import.meta.env.DEV){
+    const params=new URLSearchParams(location.search)
+    const names:Record<string,number>={dawn:6,morning:8,midday:12,golden:17,sunset:18.25,midnight:0}
+    const text=params.get('time')??'morning'
+    const parts=/^([01]?\d|2[0-3]):([0-5]\d)$/.exec(text)
+    const hour=parts? Number(parts[1])+Number(parts[2])/60:Object.hasOwn(names,text)?names[text]:8
+    const rate=Number(params.get('speed')??1)
+    time=worldTime(hour,Number.isFinite(rate)&&rate>=0&&rate<=600?rate:1)
+  }
+  let jumped=false
+  useGame.setState({advanceTime(){
+    if(!useGame.getState().paused || fight.c.inCombat || fight.c.attack || !fight.c.health)return
+    time.advanceTwoHours()
+    village.sync(time.hour)
+    useGame.setState({clock:formatTime(time.hour)})
+    jumped=true
+  }})
+  let resumed=false
+  function visibility(){resumed=true}
+  document.addEventListener('visibilitychange',visibility)
   const normal = new T.Vector3(),
     axis = new T.Vector3(0, 0, 1);
   const fill = new T.HemisphereLight("#e0ecfc", "#bbab94", 1.42);
+  const lightSky=atmosphere(scene,env,sun,fill)
   env.group.name = "Valley";
   sun.name = "Sun";
   shade.name = "GroundShadow";
-  scene.add(env.group, hero.root, sun,sun.target, fill, shade, wolf.root);
+  scene.add(env.group, hero.root, sun,sun.target, fill, shade);
 
   let quality: Quality | undefined;
   let revision = -1,
@@ -93,15 +128,29 @@ function session({ scene, camera, gl }: RootState) {
     const snap = revision !== s.restart;
     if (snap) {
       sim.reset();
-      hero.reset();
+      ride?.reset();horse?.reset();hero.reset();
       village.reset();
       fight.reset();
-      wolf.reset();
+      for(const actor of wolves){actor.view.reset();actor.elapsed=0;actor.view.root.visible=false}
       for(const b of pack)b.reset()
       overlay.reset()
       if(import.meta.env.DEV){
         const home=fight.beasts[Number(new URLSearchParams(location.search).get("encounter"))-1]?.home
         if(home)sim.place(home.x,home.z+15.5)
+        const stops={"basil":[27.53,58.65,-.14],"village":[0,24,0],"warden":[0,-15.8,0],"baker":[-6.4,32,1.84],"locals":[-2,16,.34],"forge":[-13,44,0.64],"market":[-153.5,66.4,3.12],"farm":[-67.7,84,1.23],"stable":[20.1,59.96,3.1],"camp":[-58.55,156.62,0.02],"range":[-38.6,166,1.68],"watch":[56,-153.4,0.18],"wolves":[-85,224,0],"boar":[-214.5,-28,0],"woods":[209.6,73,-0.06],"night":[-0.1,37,0]}
+        const stop=new URLSearchParams(location.search).get("visit")
+        if(stop&&Object.hasOwn(stops,stop)){
+         const [x,z,yaw]=stops[stop as keyof typeof stops]
+         sim.place(x,z)
+         if(stop==="basil")sim.p.facing=.3
+         Object.assign(actions.input,{yaw,pitch:.18,range:3.65})
+        }
+        const locationKey=new URLSearchParams(location.search).get("woods")
+        if(locationKey && Object.hasOwn(overlooks,locationKey)){
+          const [x,z]=overlooks[locationKey as keyof typeof overlooks]
+          sim.place(x,z)
+          Object.assign(actions.input,{yaw:0,pitch:.18,range:4.4})
+        }
         if(new URLSearchParams(location.search).has('camp')){
           const fire=campfires[0]
           sim.place(fire.x-.6,fire.z+2.15)
@@ -119,8 +168,14 @@ function session({ scene, camera, gl }: RootState) {
     const dt = s.paused || snap ? 0 : Math.min(0.12, delta);
     balance += dt;
     while (balance >= DT) {
-      fight.tick(actions.read());
-      village.tick(DT);
+      const input=actions.read()
+      const carried=ride?.tick(input)
+      fight.tick(input,carried)
+      if(ride?.h.mode==="mount"){
+        const diff=ride.h.yaw-actions.input.yaw
+        actions.input.yaw+=Math.atan2(Math.sin(diff),Math.cos(diff))*.048
+      }
+      village.tick(DT,time.hour);
       balance -= DT;
     }
     const alpha = balance / DT;
@@ -128,12 +183,25 @@ function session({ scene, camera, gl }: RootState) {
     pos.lerpVectors(p.prev, p.pos, alpha);
     pos.y -= center;
     const { c, w } = fight;
-    hero.pose(p, dt, alpha, c);
+    if(!horse)hero.pose(p, dt, alpha, c);
+    const busy=c.inCombat||!!c.attack
+    if(s.inCombat!==busy)useGame.setState({inCombat:busy})
     impacts.step(c,dt);
-    wolf.root.visible=Math.hypot(pos.x-w.x,pos.z-w.z)<65;if(wolf.root.visible)wolf.pose(w,dt);
+    for(const actor of wolves){
+      const {view,w}=actor
+      const distance=Math.hypot(pos.x-w.x,pos.z-w.z)
+      const entering=!view.root.visible
+      view.root.visible=distance<65
+      if(!view.root.visible)continue
+      actor.elapsed+=dt
+      if(!entering && distance>25 && actor.elapsed<.066)continue
+      view.pose(w,actor.elapsed)
+      view.lod(camera.position.distanceTo(view.root.position))
+      actor.elapsed=0
+    }
     const combatState = !c.health
       ? "Defeated"
-      : c.drinking?"Drinking":c.resting?"Resting":c.parry?"Parrying":c.broken
+      : ride?.mounted?"Riding":c.drinking?"Drinking":c.resting?"Resting":c.parry?"Parrying":c.broken
         ? "Guard broken"
         : c.equip
           ? c.armed
@@ -182,23 +250,28 @@ function session({ scene, camera, gl }: RootState) {
       .normalize();
     shade.quaternion.setFromUnitVectors(axis, normal);
     shade.position.set(pos.x, floor + 0.026, pos.z);
-    clock+=dt
-    const camp=pos.z>120
-    if(camp)fire.position.set(-58,height(-58,155)+.63,155)
-    else fire.position.set(5.08,height(3.8,35.1)+1.03,35.24)
-    fire.intensity=quality!=='Low'&&fire.position.distanceToSquared(pos)<324?2.4+.28*Math.sin(clock*11)+.14*Math.cos(clock*23):0
+    time.step(delta,s.paused||snap,document.hidden||resumed)
+    resumed=false
+    const clock=time.animation
+    const stamp=formatTime(time.hour)
+    if(s.clock!==stamp)useGame.setState({clock:stamp})
+    lightSky(time,quality)
+    shade.visible=!ride?.seat
     shade.material.opacity = 0.56 / Math.max(1, 1 + pos.y - floor);
-    const distance = orbit(pos, actions.input, dt, snap, fight.lock.current, !!c.resting);
+    const distance = orbit(pos, actions.input, dt, snap, fight.lock.current, !!c.resting,ride?.seat);
     camera.updateMatrixWorld();
+    horse?.frame(camera,dt,p,alpha,c,!s.paused&&!s.atlas&&!s.interaction&&c.health>0,fight.clearPath)
+    flames.update(clock,camera,quality)
+    lamps.update(camera,quality,dt,clock,gl.domElement.height,jumped)
     for(const b of pack)b.frame(pos,camera,dt)
     overlay.frame(dt,pos,s.paused||s.atlas||!!s.interaction||!c.health);
     hero.root.visible = distance > 0.64;
-    hero.lod(camera.position.distanceTo(pos));wolf.lod(camera.position.distanceTo(wolf.root.position));env.plants.update(camera,quality,snap,sun);env.land.update(camera,quality);env.peaks.position.copy(camera.position);env.sky.position.copy(camera.position);
-    village.frame(dt);
+    hero.lod(camera.position.distanceTo(pos));env.plants.update(camera,quality,snap,sun);env.land.update(camera,quality);env.peaks.position.copy(camera.position);env.sky.position.copy(camera.position);
+    village.frame(dt,jumped);jumped=false;
     if(!warm){warm=true;gl.compile(scene,camera)}
 
     const heading = ((Math.round((-actions.input.yaw * 180) / Math.PI) % 360) + 360) % 360;
-    const mx=Math.round(pos.x),mz=Math.round(pos.z);if(s.mx!==mx||s.mz!==mz)useGame.setState({mx,mz});
+    const scale=s.atlas?10:1, mx=Math.round(pos.x*scale)/scale,mz=Math.round(pos.z*scale)/scale;if(s.mx!==mx||s.mz!==mz)useGame.setState({mx,mz});
     const stamina = Math.round(p.stamina);
     if (s.stamina !== stamina || s.heading !== heading) useGame.setState({ stamina, heading });
     frames++;
@@ -233,19 +306,23 @@ function session({ scene, camera, gl }: RootState) {
   return {
     frame,
     close() {
+      document.removeEventListener('visibilitychange',visibility)
+      useGame.setState({advanceTime:null,inCombat:false})
+      horse?.close()
+      flames.close()
       impacts.close();envTex.dispose();scene.environment=null;stop();
       village.close();
       actions.dispose();
-      wolf.close();
+      for(const {view} of wolves){scene.remove(view.root);view.close()}
       overlay.close()
       for(const b of pack)b.close()
       sim.dispose();
-      scene.remove(env.group, hero.root, sun,sun.target, fill, shade, wolf.root);
+      scene.remove(env.group, hero.root, sun,sun.target, fill, shade);
       scene.fog = null;
       env.close();
       hero.close();
       shade.geometry.dispose();
-      shade.material.dispose();contactTex.dispose();fire.dispose();
+      shade.material.dispose();contactTex.dispose();lamps.close();
       sun.dispose();
     },
   };

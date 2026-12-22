@@ -1,36 +1,44 @@
-import contact from "./contact.json" with { type: "json" };
 import { station } from "./stations.js";
 import { roles } from "./professions.js";
+import { occupation } from "./occupation.js";
+// Only request clips authored for the resident's wardrobe. Blend short
+// upper-body actions over the original planted feet and carried tools.
 function workClip(role, n, speaking, age, turning) {
-	const busy = speaking || n.state === "facing";
+	const busy = speaking || n.state === "facing",
+		phase = n.phase;
+	if (n.def.seated) return "Seated";
+	if (n.moving)
+		return role === "Guard" ? "Patrol" : role === "Farmer" ? "Carry" : "Walk";
+	if (busy)
+		return ["Guard", "Smith", "Farmer"].includes(role)
+			? "RestTool"
+			: age % 8.5 < 2.28
+				? "Gesture"
+				: "ConversationIdle";
+	if (turning && !n.def.stall && role !== "Farmer") return null;
 	switch (role) {
 		case "Warden":
-			return busy
-				? age % 8.5 < 2.28
-					? "Gesture"
-					: "ConversationIdle"
-				: age % 12 < 7
-					? "Survey"
-					: "Idle";
+			return phase % 13 < 8 ? "Survey" : "Idle";
 		case "Merchant":
-			return busy
-				? age % 7 < 2.28
-					? "Gesture"
-					: "ConversationIdle"
-				: age % 9 < 3.3
-					? "Offer"
-					: "Idle";
+			return phase % (n.night ? 28 : 10) < 4 ? "Offer" : "Idle";
 		case "Guard":
-			return n.moving ? "Patrol" : busy ? "RestTool" : "StandWatch";
+			return phase % 16 < 13 ? "StandWatch" : "RestTool";
 		case "Smith":
-			return busy ? "RestTool" : "Forge";
+			return phase % (n.night ? 18 : 11) < (n.night ? 4 : 7.8)
+				? "Forge"
+				: "RestTool";
 		case "Farmer":
-			return busy
-				? "RestTool"
-				: n.moving || turning || n.state !== "patrol"
-					? "Carry"
-					: "Tend";
+			return n.state === "patrol" &&
+				!turning &&
+				phase % (n.night ? 28 : 10) < (n.night ? 2 : 7)
+				? "Tend"
+				: "RestTool";
 	}
+	if (n.duty === "gather" && phase % (n.night ? 23 : 14) < 2.1)
+		return "Gesture";
+	if (n.duty === "cart" || n.duty === "watch" || n.duty === "scout")
+		return "ConversationIdle";
+	return "Idle";
 }
 import { campStool } from "./stool.js";
 import * as T from "three";
@@ -48,47 +56,12 @@ export function residentView(scene, n, support, offset) {
 	const seated = !!n.def.seated;
 	const job = roles.includes(n.def.model) ? n.def.model : null;
 	const fixed = job === "Smith" || job === "Merchant";
-	const site = job ? station(job) : null;
+	const site = job && job !== "Smith" ? station(job) : null;
 	if (site) {
 		const { x, z, yaw } = n.def.spawn;
 		site.position.set(x, support(x, z), z);
-		if (job === "Smith") site.scale.x = 1.15;
 		site.rotation.y = yaw;
-		if (job === "Farmer") {
-			site.position.x = -59.63;
-			site.position.z = 55.88;
-			site.rotation.y = -2.819842;
-			const attr = site.geometry.attributes.position;
-			for (let i = 0; i < attr.count; i++) {
-				const q = new T.Vector3()
-					.fromBufferAttribute(attr, i)
-					.applyQuaternion(site.quaternion)
-					.add(site.position);
-				attr.setY(i, support(q.x, q.z) - site.position.y + attr.getY(i));
-			}
-		}
 		scene.add(site);
-	}
-	const sparks =
-		job === "Smith"
-			? new T.Points(
-					new T.BufferGeometry(),
-					new T.PointsMaterial({
-						color: 0xffc152,
-						size: 0.031,
-						transparent: true,
-						depthWrite: false,
-					}),
-				)
-			: null;
-	if (sparks) {
-		sparks.geometry.setAttribute(
-			"position",
-			new T.BufferAttribute(new Float32Array(36), 3),
-		);
-		sparks.frustumCulled = false;
-		sparks.visible = false;
-		site.add(sparks);
 	}
 	const stature = job || seated ? 1 : 0.951 + 0.099 * ((offset * 17) % 1);
 	model.scale.set(
@@ -125,14 +98,20 @@ export function residentView(scene, n, support, offset) {
 		neck = model.getObjectByName("Head");
 	const spineBase = new T.Quaternion(),
 		headBase = new T.Quaternion();
+	const task = occupation(model, n);
 	let adjusted = false;
 	function removeLean() {
+		task.undo();
 		if (!adjusted) return;
 		backbone.quaternion.copy(spineBase);
 		neck.quaternion.copy(headBase);
 		adjusted = false;
 	}
-	let rest = 0;
+	let rest = 0,
+		liftY = 0,
+		wasVisible = false,
+		turnRate = 0,
+		drawYaw = n.yaw;
 	let elapsed = 0,
 		active = "",
 		age = 0,
@@ -149,8 +128,8 @@ export function residentView(scene, n, support, offset) {
 					? 0.86 + 0.23 * ((offset * 5) % 1)
 					: 1;
 		if (active) {
-			actions[active].fadeOut(0.18);
-			incoming.fadeIn(0.18);
+			actions[active].fadeOut(0.22);
+			incoming.fadeIn(0.22);
 		}
 		incoming.play();
 		active = key;
@@ -159,6 +138,8 @@ export function residentView(scene, n, support, offset) {
 	function reset() {
 		removeLean();
 		rest = 0;
+		wasVisible = false;
+		turnRate = liftY = 0;
 		a.reset();
 		active = "";
 		previousState = "";
@@ -173,12 +154,13 @@ export function residentView(scene, n, support, offset) {
 		mixer.update(0);
 	}
 	reset();
-	function frame(player, camera, dt, showLabel, highlight, frustum) {
+	function frame(player, camera, dt, showLabel, highlight, frustum, sync=false) {
 		const d = distance(player, n);
 		if (site) site.visible = d < 52;
 		root.visible = n.available && d < 40;
 		if (!root.visible) {
 			label.hidden = true;
+			wasVisible = false;
 			return;
 		}
 		const floor = support(n.x, n.z);
@@ -186,26 +168,58 @@ export function residentView(scene, n, support, offset) {
 		if (!frustum.intersectsSphere(bounds)) {
 			root.visible = false;
 			label.hidden = true;
+			wasVisible = false;
 			return;
 		}
-		root.position.set(n.x, floor, n.z);
-		model.rotation.y = n.yaw;
+		const smooth =
+			wasVisible &&
+			root.position.distanceToSquared(bounds.center) < 1.6 &&
+			dt > 0;
+		if (smooth) {
+			const k = 1 - Math.exp(-dt * (d < 10 ? 34 : 23));
+			root.position.x += (n.x - root.position.x) * k;
+			root.position.z += (n.z - root.position.z) * k;
+			root.position.y += (floor - root.position.y) * k;
+			drawYaw += (n.yaw - drawYaw) * k;
+		} else if (!wasVisible || dt > 0) {
+			root.position.set(n.x, floor, n.z);
+			drawYaw = n.yaw;
+		}
+		if (!wasVisible) {
+			yaw = n.yaw;
+			turnRate = 0;
+			elapsed = 0;
+		}
+		wasVisible = true;
+		model.rotation.y = drawYaw;
 		shadow.position.y = 0.027;
 		const tier = d < 4.1 ? "High" : d < 10 ? "Medium" : "Low";
 		root.userData.lod = tier;
 		for (const mesh of parts) mesh.visible = mesh.name.endsWith("_" + tier);
 		if (dt <= 0) {
+      const duty=sync&&workClip(job,n,false,age,false)
+      if(duty && duty!==active&&!n.moving){
+        removeLean()
+        mixer.stopAllAction()
+        active=""
+        play(duty)
+        mixer.update(0)
+      }
 			label.hidden = true;
+			wasVisible = false;
 			return;
 		}
-		const delta = n.yaw - yaw;
+		root.userData.duty = n.duty;
+		root.userData.state = n.state;
+		turnRate = T.MathUtils.damp(turnRate, (n.yaw - yaw) / dt, 15, dt);
+		const delta = turnRate;
 		yaw = n.yaw;
 		if (previousState !== n.state) {
 			age = 0;
 			previousState = n.state;
 		}
 		age += dt;
-		const turning = Math.abs(delta) > 0.012;
+		const turning = Math.abs(delta) > (active.startsWith("Turn") ? 0.45 : 1.25);
 		const speaking = n.state === "interacting";
 		const next =
 			workClip(job, n, speaking, age, turning) ??
@@ -225,31 +239,22 @@ export function residentView(scene, n, support, offset) {
 								? "ConversationIdle"
 								: "Idle");
 		elapsed += dt;
-		if (active !== next || elapsed >= (d < 6 ? 0 : d < 18 ? 1 / 24 : 1 / 10)) {
+		if (active !== next || elapsed >= (d < 8 ? 0 : d < 18 ? 1 / 30 : 1 / 14)) {
 			removeLean();
 			play(next);
-			mixer.update(elapsed);
-			if (sparks) {
-				const t = actions.Forge.time - 1;
-				sparks.visible = d < 16 && next === "Forge" && t >= 0 && t < 0.24;
-				if (sparks.visible) {
-					const p = sparks.geometry.attributes.position;
-					for (let i = 0; i < 12; i++)
-						p.setXYZ(
-							i,
-							contact.x + t * Math.sin(2.4 * i) * (1 + i * 0.06),
-							contact.y + 0.01 + t * (0.8 + i * 0.116 - 5 * t),
-							contact.z + t * Math.cos(2.4 * i),
-						);
-					p.needsUpdate = true;
-					sparks.material.opacity = 1 - t / 0.24;
-				}
+			if (
+				n.moving &&
+				(next === "Walk" || next === "Carry" || next === "Patrol")
+			) {
+				actions[next].timeScale =
+					T.MathUtils.clamp(n.speed / 1.2, 0.3, 1.1) / stature;
 			}
+			mixer.update(elapsed);
 			rest = T.MathUtils.damp(
 				rest,
 				!fixed &&
 					!seated &&
-					["Idle", "ConversationIdle", "Survey"].includes(next)
+					(next === "Idle" || next === "ConversationIdle" || next === "Survey")
 					? 1
 					: 0,
 				8,
@@ -268,6 +273,8 @@ export function residentView(scene, n, support, offset) {
 				);
 				neck.rotateY(rest * 0.042 * Math.sin(beat * 0.65));
 			}
+			task.pose(elapsed, next);
+			const poseDelta = elapsed;
 			elapsed = 0;
 			model.position.y = 0;
 			if (!seated && !fixed) {
@@ -281,7 +288,13 @@ export function residentView(scene, n, support, offset) {
 							point.y,
 					);
 				}
-				model.position.y = T.MathUtils.clamp(lift, -0.12, 0.14);
+				liftY = T.MathUtils.damp(
+					liftY,
+					T.MathUtils.clamp(lift, -0.12, 0.14),
+					32,
+					poseDelta,
+				);
+				model.position.y = liftY;
 			}
 		}
 		if (showLabel && d < 10) {
@@ -306,8 +319,7 @@ export function residentView(scene, n, support, offset) {
 		frame,
 		reset,
 		close() {
-			sparks?.geometry.dispose();
-			sparks?.material.dispose();
+			task.close();
 			site?.removeFromParent();
 			site?.geometry.dispose();
 			site?.material.dispose();

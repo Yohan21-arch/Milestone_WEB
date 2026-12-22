@@ -1,3 +1,5 @@
+import {lightingPlan} from './lamps.js'
+import {skyMaterial} from './atmosphere.js'
 import {layout,scenery} from './settlement.js';
 import * as T from "three";
 
@@ -55,31 +57,16 @@ export function valley() {
   const design=layout();
   const solids=design.solids;
   const group=new T.Group();
-  const plants=scenery(group,design.items);
+  const lights=lightingPlan(design);
+  const plants=scenery(group,design.items.concat(lights.fixtures));
   const land=tiles(group),peaks=mountains();peaks.renderOrder=-90;group.add(peaks);
   const skyGeo = new T.SphereGeometry(94, 32, 22);
-  const points = skyGeo.getAttribute("position"),
-    colors = [];
-  for (let i = 0; i < points.count; i++) {
-    const f = T.MathUtils.smoothstep(points.getY(i) / 94, -0.12, 0.48);
-    colors.push(...new T.Color("#dfded8").lerp(new T.Color("#80b3d1"), f).toArray());
-  }
-  skyGeo.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
-  const sky = new T.Mesh(
-    skyGeo,
-    new T.MeshBasicMaterial({
-      vertexColors: true,
-      fog: false,
-      side: T.BackSide,
-      depthWrite: false,
-      toneMapped: false,
-    }),
-  );
+  const sky = new T.Mesh(skyGeo,skyMaterial());
   sky.renderOrder = -100;
   group.add(sky);
   return {
     group,
-    solids,design,plants,land,peaks,
+    solids,design,plants,land,peaks,lights,
     sky,
     close() {
       plants.close();land.close();skyGeo.dispose();sky.material.dispose();peaks.geometry.dispose();peaks.material.dispose();

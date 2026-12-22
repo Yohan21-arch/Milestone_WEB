@@ -113,6 +113,35 @@ try {
   await reset()
   await canvas.click();
   await page.waitForFunction(() => document.pointerLockElement);
+  // Exercise the public game with real keydown/keyup under pointer lock.
+  const marker = page.locator(".atlas i");
+  await key.down("w");
+  await wait((s) => s.pos.z < 23.8);
+  await key.press("m");
+  await marker.waitFor();
+  const onOpen = (await probe()).pos.z;
+  await wait((s) => s.pos.z < onOpen - 1.5);
+  await key.up("w");
+  // Click in place. Moving a locked pointer rotates the camera and would
+  // offset the absolute yaw expected by the later sensitivity test.
+  await mouse.down();
+  await mouse.up();
+  await page.waitForTimeout(520);
+  const onMap = (await probe()).pos;
+  const coords = await marker.evaluate((el) =>
+    [el.style.left, el.style.top].map((n) => (parseFloat(n) - 50) * 5.5),
+  );
+  assert.ok(Math.hypot(coords[0] - onMap.x, coords[1] - onMap.z) < 0.15);
+  assert.equal(await page.evaluate(() => document.pointerLockElement === document.querySelector("canvas")), true);
+  await combat("Sheathed");
+  await key.down("s");
+  await wait((s) => s.pos.z > onMap.z + 0.6);
+  await key.press("m");
+  await marker.waitFor({ state: "detached" });
+  await wait((s) => s.pos.z > onMap.z + 1.4);
+  await key.up("s");
+  assert.equal(await page.evaluate(() => !!document.pointerLockElement), true);
+  console.log("M overlay kept pointer lock, movement and marker", onOpen, onMap, coords);
   await page.evaluate(() => document.exitPointerLock());
   await page.getByRole("dialog").waitFor();
   await page.getByLabel("Show FPS").check();
@@ -167,14 +196,14 @@ try {
     await probe(),
   );
   assert.ok(Number(await meter("Stamina")) < 100);
-  await wait((s) => s.pos.z < -27);
+  await wait((s) => s.pos.z < -23.8);
   await page.waitForTimeout(600);
-  // The road continues through Old Court. The actual perimeter is set by the valley layout.
+  // The closed manor now terminates this walk at its landing.
   const north = layout().solids.find(s => s.tag === "boundary" && s.z < 0);
   assert.ok(north, "Missing northern perimeter collider");
   const northEdge = north.z + north.d / 2;
   const position = (await probe()).pos;
-  assert.ok(position.z > northEdge && position.z < -27, "Stay inside the valley on the north road");
+  assert.ok(position.z > northEdge && position.z < -23.8 && position.z > -25, "Reach the manor without passing the closed door");
   await key.up("ControlLeft");
   await key.up("w");
   await reset();

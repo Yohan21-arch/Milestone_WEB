@@ -5,7 +5,8 @@ import type { CombatState } from "../combat/encounter.ts";
 import { useGame } from "../core/state";
 import { interactions } from "./interaction.ts";
 import { graphs, village } from "./village.ts";
-import { advance, distance, type Clear } from "./routine.ts";
+import type { Riding } from "../player/riding.ts";
+import { syncDuty, advance, distance, type Clear } from "./routine.ts";
 import { residentView } from "./view.js";
 
 import { sites, promptFor } from "../lore/sites.ts";
@@ -18,6 +19,7 @@ export function residents(
 	clear: Clear,
 	support: (x: number, z: number) => number,
 	packBoarAvailable: boolean,
+	posts: { x: number; z: number }[],
 ) {
 	const world = interactions(
 		village,
@@ -29,13 +31,23 @@ export function residents(
 		campfires,
 		() => safeRest(c, sim.p),
 	);
+	for (const n of world.people)
+		if (n.def.roam)
+			n.barriers = posts.filter((p) => distance(n, p) < (n.def.roam ?? 0) + 1);
+	let tickIndex = 0;
 	const views = world.people.map((n, i) =>
 		residentView(scene, n, support, (i + 0.5) / world.people.length),
 	);
 	const p = sim.p;
 	const frustum = new Frustum(),
 		projection = new Matrix4();
-	const observer = () => ({ x: p.pos.x, z: p.pos.z, facing: p.facing });
+	const eye = { x: 0, z: 0, facing: 0 };
+	function observer() {
+		eye.x = p.pos.x;
+		eye.z = p.pos.z;
+		eye.facing = p.facing;
+		return eye;
+	}
 	function safe() {
 		const s = useGame.getState();
 		return (
@@ -106,37 +118,91 @@ export function residents(
 			},
 		});
 	}
+	let ride: Riding | undefined;
 	function open() {
-		if (!safe() || !world.open(observer())) return;
+		if (!safe() || world.busy) return;
+		const target = world.select(observer());
+		if (ride && (ride.mounted || (target && "horse" in target))) {
+			if (!ride.interact() && ride.ready()) {
+				c.feedback =
+					ride.h.speed > 0.15 ? "Stop Basil first" : "Clear the left stirrup";
+				c.notice = 75;
+			}
+			return;
+		}
+		if (!world.open(observer())) return;
 		publish();
 		if (document.pointerLockElement) document.exitPointerLock();
 	}
 	return {
+		people: world.people,
+		connect(r: Riding) {
+			ride = r;
+			world.include({
+				horse: true,
+				get x() {
+					return r.h.x;
+				},
+				get z() {
+					return r.h.z;
+				},
+				get available() {
+					return !r.mounted && r.ready();
+				},
+			});
+		},
+		sync(hour: number) {
+			for (const n of world.people) syncDuty(n, hour);
+		},
 		open,
-		tick(dt: number) {
+		tick(dt: number, hour: number) {
 			if (world.resting) {
 				world.check(p.pos, safe());
 				if (!world.resting || !restStep(c, p)) cancel();
 			}
-			for (const n of world.people) {
-				advance(n, world.people, p.pos, world.active?.npc === n, clear, dt);
+			tickIndex++;
+			for (let i = 0; i < world.people.length; i++) {
+				const n = world.people[i];
+				const d2 = (p.pos.x - n.x) ** 2 + (p.pos.z - n.z) ** 2;
+				// Spread distant updates across ticks, including immediately after reset.
+				const every =
+					d2 > 42 ** 2 ? 30 : d2 > 20 ** 2 ? 4 : d2 > 10 ** 2 ? 2 : 1;
+				n.elapsed += dt;
+				if ((tickIndex + i) % every !== 0 && world.active?.npc !== n) continue;
+				advance(
+					n,
+					n.neighbours,
+					p.pos,
+					world.active?.npc === n,
+					clear,
+					Math.min(0.09, n.elapsed),
+					hour,
+				);
+				n.elapsed = 0;
 			}
 		},
-		frame(dt: number) {
+		frame(dt: number, sync = false) {
 			const ready = safe();
 			world.check(p.pos, ready);
 			if (useGame.getState().interaction && !world.busy) cancel();
-			const show = ready && !world.busy;
+			const show = ready && !world.busy && !ride?.mounted;
 			const target = show ? world.select(observer()) : null;
-			const prompt = world.resting
-				? "Stand up"
-				: target
-					? "fire" in target
-						? "Rest"
-						: "site" in target
-							? promptFor(target.site)
-							: "Talk to " + target.def.name
-					: null;
+			const prompt =
+				ready && ride?.h.mode === "ride" && ride.h.speed <= 0.15 && ride.ready()
+					? ride.landing(true)
+						? "Dismount Basil"
+						: "Find space to dismount"
+					: world.resting
+						? "Stand up"
+						: target
+							? "horse" in target
+								? "Mount Basil"
+								: "fire" in target
+									? "Rest"
+									: "site" in target
+										? promptFor(target.site)
+										: "Talk to " + target.def.name
+							: null;
 			if (useGame.getState().prompt !== prompt) useGame.setState({ prompt });
 			camera.updateMatrixWorld();
 			frustum.setFromProjectionMatrix(
@@ -145,7 +211,8 @@ export function residents(
 					camera.matrixWorldInverse,
 				),
 			);
-			for (const [i, n] of world.people.entries()) {
+			for (let i = 0; i < world.people.length; i++) {
+				const n = world.people[i];
 				views[i].frame(
 					p.pos,
 					camera,
@@ -153,6 +220,7 @@ export function residents(
 					show && distance(n, p.pos) < 10 && clear(p.pos, n),
 					target === n,
 					frustum,
+					sync,
 				);
 			}
 		},

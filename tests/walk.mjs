@@ -1,4 +1,5 @@
-import {roads,trails,wolves} from '../src/world/region.js'
+import {wolfHomes} from '../src/world/habitats.ts'
+import {roads,trails} from '../src/world/region.js'
 import {height} from '../src/world/land.ts'
 import {layout} from '../src/world/settlement.js'
 import {simulate} from '../src/core/simulation.ts'
@@ -44,9 +45,8 @@ for(const s of [-1,1])for(const axis of ['x','z']){
  }
  assert(ok)
 }
-const f=encounter(sim,d.solids)
-for(const [x,z] of wolves)f.addEnemy(x,z)
-for(const [x,z] of [[12,15.23],...wolves]){
+const f=encounter(sim,d.solids,false,wolfHomes)
+for(const {x,z} of wolfHomes){
  sim.place(x,z+3)
  for(let i=0;i<75;i++)f.tick({...base,forward:0})
  records.push({x,z,mode:f.w.mode});assert.notEqual(f.w.mode,'idle')

@@ -1,3 +1,4 @@
+import { wander } from "./wander.ts";
 import { defence } from "./survival.ts";
 import type { Navigation } from "./navigation.ts";
 import { bearing, inArc, type Point } from "./rules.ts";
@@ -45,10 +46,8 @@ type Mode =
 	| "hit"
 	| "return"
 	| "defeat";
-export const homes = [
-	{ x: 29, z: 73 },
-	{ x: 126, z: -57 },
-];
+import { boarHomes, type Home, within } from "../world/habitats.ts";
+export const homes = boarHomes;
 // Contact is authored clip time in seconds. Durations and cooldowns use 60 Hz ticks.
 export const packBoar: Species = {
 	name: "Pack Boar",
@@ -158,9 +157,10 @@ export function sight(nav: Navigation, a: Point, b: Point) {
 			return false;
 	return true;
 }
-export function beast(nav: Navigation, home: Point, spec = packBoar) {
+export function beast(nav: Navigation, home: Home, spec = packBoar) {
 	const initial = {
 		...home,
+		id: home.id ?? "boar",
 		kind: spec.kind,
 		radius: spec.radius,
 		health: spec.health,
@@ -179,17 +179,21 @@ export function beast(nav: Navigation, home: Point, spec = packBoar) {
 		history: number[] = [];
 	let clock = 0,
 		blind = 0,
-		route = 0,
 		plan = 0,
-		goal = home,
 		point = home;
+	const roaming = wander(nav, home, true);
+	let observer: Point = home;
+	function stroll(yaw: number, speed: number) {
+		return advance(yaw, speed, observer);
+	}
 	function enter(mode: Mode) {
 		w.mode = mode;
 		w.tick = plan = 0;
 	}
 	function reset() {
 		Object.assign(w, initial);
-		clock = blind = route = 0;
+		clock = blind = 0;
+		roaming.reset();
 		ready.fill(0);
 		history.length = 0;
 		enter("idle");
@@ -212,7 +216,7 @@ export function beast(nav: Navigation, home: Point, spec = packBoar) {
 			z = w.z - (Math.cos(yaw) * speed) / 60;
 		const next = { x, z };
 		if (
-			distance(next, home) > spec.leash ||
+			!within(home, x, z, spec.leash) ||
 			!nav.open(x, z) ||
 			Math.abs(height(x, z) - height(w.x, w.z)) > (speed / 60) * 0.85 ||
 			(distance(next, p) < spec.radius + 0.52 &&
@@ -243,7 +247,7 @@ export function beast(nav: Navigation, home: Point, spec = packBoar) {
 		w.tick++;
 		if (w.flash) w.flash--;
 		if (!w.health) return;
-		const near = distance(home, p) <= spec.leash;
+		const near = within(home, p.x, p.z, spec.leash);
 		const visible = alive && near && d <= spec.leash && sight(nav, w, p);
 		if (w.engaged) {
 			blind = visible ? 0 : blind + 1;
@@ -266,25 +270,18 @@ export function beast(nav: Navigation, home: Point, spec = packBoar) {
 		};
 		switch (w.mode) {
 			case "idle":
-				if (w.tick > 190) {
-					const angle = ++route * 2.4;
-					goal = {
-						x: home.x + 3 * Math.cos(angle),
-						z: home.z + 3 * Math.sin(angle),
-					};
-					if (nav.open(goal.x, goal.z)) enter("roam");
-					else w.tick = 0;
-				}
+				if (roaming.choose(w)) enter("roam");
 				break;
 			case "roam":
-			case "return": {
-				const to = w.mode === "return" ? home : goal;
-				if (distance(w, to) < 0.22 || (w.mode === "roam" && w.tick > 400)) {
-					if (w.mode === "return") w.health = spec.health;
-					enter("idle");
-				} else walk(to, w.mode === "return" ? spec.walk * 1.85 : spec.walk, p);
+				observer = p;
+				if (!roaming.step(w, stroll, spec.walk)) enter("idle");
 				break;
-			}
+			case "return":
+				if (distance(w, home) < 0.22) {
+					w.health = spec.health;
+					enter("idle");
+				} else walk(home, spec.walk * 1.85, p);
+				break;
 			case "alert":
 			case "threat":
 				face();

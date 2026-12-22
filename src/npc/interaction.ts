@@ -8,6 +8,7 @@ import {
 import {
 	distance,
 	inhabitant,
+	linkRoutes,
 	type Clear,
 	type Definition,
 	type Point,
@@ -23,10 +24,12 @@ type Fire = Point & {
 	min: number;
 	available: boolean;
 };
-type Target = Resident | Readable | Fire;
+type Mount = Point & { horse: true; available: boolean };
+type Target = Resident | Readable | Fire | Mount;
 type Observer = Point & { facing: number };
 function inReach(n: Target, p: Point, clear: Clear) {
 	if (!n.available) return false;
+	if ("horse" in n) return distance(n, p) <= 3.25 && clear(p, n);
 	if ("fire" in n) {
 		const d = distance(n, p);
 		return d >= n.min && d <= n.radius && clear(p, n);
@@ -95,6 +98,7 @@ export function interactions(
 			from = to;
 		}
 	}
+	linkRoutes(people);
 	const ids = new Set(defs.map((d) => d.id));
 	const objects: Readable[] = sites.map((site) => {
 		if (
@@ -142,6 +146,9 @@ export function interactions(
 	}
 	return {
 		people,
+		include(mount: Mount) {
+			targets.push(mount);
+		},
 		select,
 		get reading() {
 			return reading?.site ?? null;
@@ -161,7 +168,7 @@ export function interactions(
 		open(p: Observer) {
 			if (active || reading || resting) return false;
 			const npc = select(p);
-			if (!npc) return false;
+			if (!npc || "horse" in npc) return false;
 			if ("fire" in npc) {
 				resting = npc;
 				return true;
@@ -190,7 +197,11 @@ export function interactions(
 		cancel,
 		reset() {
 			cancel();
-			for (const n of people) Object.assign(n, inhabitant(n.def));
+			for (const n of people)
+				Object.assign(n, inhabitant(n.def), {
+					neighbours: n.neighbours,
+					barriers: n.barriers,
+				});
 		},
 	};
 }

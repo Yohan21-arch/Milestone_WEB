@@ -72,7 +72,7 @@ export function Reader() {
 				))}
 			</article>
 			<div className="folio-foot">
-				<span>Provisional lore</span>
+				<span>Recorded on the valley map</span>
 				<button type="button" onClick={cancel}>
 					Close <kbd>Esc</kbd>
 				</button>

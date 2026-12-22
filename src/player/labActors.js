@@ -10,9 +10,16 @@ import { visualSwordTrail } from "./adapter.mjs";
 import { bindReleasedSword } from "./released-socket.mjs";
 
 const vec = new T.Vector3();
+// Three walks invisible children during scene.updateMatrixWorld. Poses are
+// sampled again on visibility entry, so skip dormant skeleton subtrees.
+class ActorRoot extends T.Group {
+ updateMatrixWorld(force){
+   if(this.visible)super.updateMatrixWorld(force)
+ }
+}
 export function actor(kind) {
 	const source = characters[kind],
-		root = new T.Group(),
+		root = new ActorRoot(),
 		model = clone(source.scene),
 		parts = [];
 	root.add(model);
@@ -36,7 +43,11 @@ export function actor(kind) {
 	function lod(distance) {
 		const q = useGame.getState().quality;
 		let t = tier || "Medium";
-        if (adaptiveHero && q === "Low") {
+        if(kind==="horse"){
+            const near=q==="Low"?3.55:q==="Medium"?5.25:10
+            const far=q==="Low"?5.1:q==="Medium"?13:24
+            t=distance<near?"High":distance>far?"Low":"Medium"
+        } else if (adaptiveHero && q === "Low") {
             // Camera distance includes height. Use a narrower return band
             // so a fast zoom or a cut cannot strand a distant mesh up close.
             const near = tier === "High" ? 3.8 : 3.26;
@@ -190,9 +201,11 @@ export function labWolf() {
 		}
 		a.reset();
 	}
-	return {
-		...a,
-		close(){coat.dispose();a.close()},
+	let prior,current,blend=1,heading,lift=0
+ return {
+ ...a,
+ reset(){a.reset();prior=current=heading=undefined;blend=1;lift=0},
+ close(){coat.dispose();a.close()},
     pose(w, dt) {
       coat.color.copy(base)
       coat.color.g*=1-w.hurt*.055
@@ -204,6 +217,7 @@ export function labWolf() {
 						? "Hit"
 						: {
 								idle: "Idle",
+                                roam: "Walk",
 								investigate: "Alert",
 								pursue: "Run",
 								return: "Walk",
@@ -222,7 +236,7 @@ export function labWolf() {
 							? (tick / 18) * duration
 							: w.mode === "recovery"
 								? (tick / 55) * duration
-								: ["Run", "Walk", "Idle"].includes(n)
+								: n==="Walk" ? (w.distance/1.05)%duration : ["Run", "Walk", "Idle"].includes(n)
 									? (tick / 60) % duration
 									: tick / 60;
 			const f = Math.min(24, Math.max(0,(24*t)/duration)),
@@ -230,7 +244,9 @@ export function labWolf() {
 			const correction = tab
 				? T.MathUtils.lerp(tab[Math.floor(f)], tab[Math.ceil(f)], f % 1)
 				: 0;
-			root.position.set(w.x, height(w.x, w.z) + correction, w.z);
+			const passive=n==="Walk"||n==="Idle"
+ lift=passive&&current?T.MathUtils.damp(lift,correction,28,dt):correction
+ root.position.set(w.x,height(w.x,w.z)+lift,w.z);
 			// Estimate a support plane across the paw span. Only the visual root tilts.
 			const sx = T.MathUtils.clamp(
 				height(w.x - 0.5, w.z) - height(w.x + 0.5, w.z),
@@ -244,8 +260,20 @@ export function labWolf() {
 			);
 			groundNormal.set(sx, 1, sz).normalize();
 			tilt.setFromUnitVectors(up, groundNormal);
-			root.quaternion.setFromAxisAngle(up, w.yaw).premultiply(tilt);
-			a.play(n, t, 0);
+			heading=heading===undefined||!passive?w.yaw:heading+Math.atan2(Math.sin(w.yaw-heading),Math.cos(w.yaw-heading))*(1-Math.exp(-dt*21))
+ root.quaternion.setFromAxisAngle(up,heading).premultiply(tilt)
+ // Sample attack poses on the exact combat tick. Only locomotion fades in.
+ const incoming=a.actions[n]
+ if(incoming!==current){
+ prior?.stop();prior=current;current=incoming;current.reset().play()
+ blend=prior&&passive?0:1
+ }
+ blend=Math.min(1,blend+dt/.19)
+ const mix=blend*blend*(3-2*blend)
+ current.setEffectiveWeight(mix)
+ current.time=Math.min(t,duration-.000001)
+ if(prior){prior.setEffectiveWeight(1-mix);if(blend===1){prior.stop();prior=undefined}}
+ a.mixer.update(0)
 			Object.assign(root.userData, {
 				state: w.mode,
 				health: w.health,
