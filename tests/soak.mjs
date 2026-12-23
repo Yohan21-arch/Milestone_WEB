@@ -54,7 +54,7 @@ function play(seconds) {
         const dz = Math.abs(z - priorZ);
         intervals.push(t - last);
         travel += dz;
-        if (held.has("ShiftLeft") && !roll && dz / (t - last) > 0.005) sprintFrames++;
+        if (held.has("ControlLeft") && !roll && dz / (t - last) > 0.005) sprintFrames++;
       }
       last = t;
       lastFrame = frame;
@@ -83,9 +83,9 @@ function play(seconds) {
       key("KeyA", x > 0.35);
       key("KeyD", x < -0.35);
       const cycle = elapsed % 9;
-      key("ShiftLeft", cycle < 2);
+      key("ControlLeft", cycle < 2);
       key("Space", cycle >= 0.8 && cycle < 1.15);
-      key("ControlLeft", cycle >= 3.1 && cycle < 3.45);
+      key("ShiftLeft", cycle >= 3.1 && cycle < 3.45);
       requestAnimationFrame(sample);
     }
     requestAnimationFrame(sample);

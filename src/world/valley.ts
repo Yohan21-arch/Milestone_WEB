@@ -1,3 +1,5 @@
+import {lightingPlan} from './lamps.js'
+import {skyMaterial} from './atmosphere.js'
 import {layout,scenery} from './settlement.js';
 import * as T from "three";
 
@@ -11,18 +13,18 @@ function mountains() {
       dist = 68 + r() * 23,
       cx = Math.sin(t) * dist,
       cz = Math.cos(t) * dist;
-    const high = 13 + r() * 20;
+    const high = 8 + r() * 10 + 5*Math.sin(t*3.2);
     const rings: T.Vector3[][] = [];
     const spurs = Array.from({ length: 15 }, () => 0.72 + r() * 0.63);
     for (let j = 0; j <= 6; j++) {
       const ring = [];
       for (let k = 0; k < 15; k++) {
         const a = (k * 2 * Math.PI) / 15,
-          rad = (6 - j) * (3.35 + r() * 0.35) * spurs[k];
+          rad = (6 - j) * (4.95 + r() * 0.45) * spurs[k];
         ring.push(
           new T.Vector3(
             cx + Math.sin(a) * rad * 1.24 + j,
-            (high * j) / 6 - 4 + (j < 6 ? r() * 5 : 0) - (j===0?40:0),
+            (high * j) / 6 - 4 + (j < 6 ? r() * 2.5 : 0) - (j===0?40:0),
             cz + Math.cos(a) * rad,
           ),
         );
@@ -36,11 +38,11 @@ function mountains() {
           [rings[j - 1][k], rings[j - 1][l], rings[j][k]],
           [rings[j][k], rings[j - 1][l], rings[j][l]],
         ]) {
-          const snowline = 21 + 3 * Math.sin(k * 1.4 + peak) + r() * 1.7;
+          const snowline = 16 + 3 * Math.sin(k * 1.4 + peak) + r() * 1.7;
           const color = new T.Color(tri[0].y > snowline ? "#e2e3da" : j < 3 ? "#737e78" : "#808794");
           for (const v of tri) {
             vertices.push(...v.toArray());
-            colors.push(...color.lerp(new T.Color("#c9d5dc"),.55+j*.009).toArray());
+            colors.push(...color.clone().lerp(new T.Color("#d3dada"),.84-j*.045+.025*Math.sin(k)).toArray());
           }
         }
       }
@@ -55,31 +57,16 @@ export function valley() {
   const design=layout();
   const solids=design.solids;
   const group=new T.Group();
-  const plants=scenery(group,design.items);
+  const lights=lightingPlan(design);
+  const plants=scenery(group,design.items.concat(lights.fixtures));
   const land=tiles(group),peaks=mountains();peaks.renderOrder=-90;group.add(peaks);
   const skyGeo = new T.SphereGeometry(94, 32, 22);
-  const points = skyGeo.getAttribute("position"),
-    colors = [];
-  for (let i = 0; i < points.count; i++) {
-    const f = T.MathUtils.smoothstep(points.getY(i) / 94, -0.12, 0.48);
-    colors.push(...new T.Color("#dfded8").lerp(new T.Color("#68b5d6"), f).toArray());
-  }
-  skyGeo.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
-  const sky = new T.Mesh(
-    skyGeo,
-    new T.MeshBasicMaterial({
-      vertexColors: true,
-      fog: false,
-      side: T.BackSide,
-      depthWrite: false,
-      toneMapped: false,
-    }),
-  );
+  const sky = new T.Mesh(skyGeo,skyMaterial());
   sky.renderOrder = -100;
   group.add(sky);
   return {
     group,
-    solids,design,plants,land,peaks,
+    solids,design,plants,land,peaks,lights,
     sky,
     close() {
       plants.close();land.close();skyGeo.dispose();sky.material.dispose();peaks.geometry.dispose();peaks.material.dispose();

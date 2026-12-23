@@ -1,3 +1,7 @@
+import {finishHouse} from './surfaces.js'
+import {architecture} from './architecture.js'
+import {gloves} from '../player/gloves.js'
+import {loadCivilians} from '../npc/wardrobe.js'
 import {prepareMotion} from '../player/humanoid.js'
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
@@ -7,8 +11,10 @@ export const bank = new Map(),
 	characters = {},
 	resources = new Set(),
 	textures = new Set();
+export let buildings
 export let soilImage
 export async function loadAssets() {
+ buildings=architecture(bank,resources,textures)
  const decoded=new Image()
  decoded.src='/soil.png'
  const soilReady=decoded.decode()
@@ -27,11 +33,11 @@ export async function loadAssets() {
 			]),
 		),
 	};
-	const files = await Promise.all(
+	const [files] = await Promise.all([Promise.all(
 		Object.entries(names).map(async ([key, file]) => {
    const load = async (name) => {
     const asset = await loader.loadAsync("/models/" + name + ".glb");
-    if (key === "hero" && name !== fallback) prepareMotion(asset);
+    if (key === "hero" && name !== fallback) {prepareMotion(asset);asset.scene.traverse(m=>{if(m.isSkinnedMesh&&m.name.startsWith('Gauntlets_'))gloves(m)})}
     return [key, asset];
    };
    try {
@@ -42,20 +48,54 @@ export async function loadAssets() {
     return load(fallback);
    }
   }),
-	);
-	await soilReady;soilImage=decoded;let houseMat;
+	), buildings.preload()]);
+	if(import.meta.env.DEV){
+    await Promise.all([['boar','pack-boar'],['horse','horse']].map(async ([key,id])=>{
+      try {
+        const response=await fetch(`/__local/${id}.glb`)
+        if(response.status===200) files.push([key,await loader.parseAsync(await response.arrayBuffer(),'')])
+      } catch {
+        console.warn(`Local ${id} unavailable.`)
+      }
+    }))
+  }
+  await loadCivilians(loader,characters,resources,textures);
+ await soilReady;soilImage=decoded;let houseMat;
 	for (const [key, g] of files) {
 		g.scene.traverse((o) => {
 			if (!o.isMesh) return;
-			resources.add(o.geometry);
+			// All house tiers use the high palette. Drop unused decoded images here.
+      if(key==="house_low"||key==="house_medium"){
+        for(const tex of Object.values(o.material))if(tex?.isTexture){tex.dispose();tex.image?.close?.()}
+        o.material.dispose()
+        resources.add(o.geometry)
+        return
+      }
+      resources.add(o.geometry);
 			resources.add(o.material);
 			for (const v of Object.values(o.material))
 				if (v?.isTexture) textures.add(v);
-			if (key === "house_high") houseMat = o.material;
+			if (key === "house_high") {
+       houseMat = o.material;
+       // One atlas and program. Vary roof stain and painted shutters per instance.
+       houseMat.onBeforeCompile = shader => {
+         shader.vertexShader=shader.vertexShader.replace('#include <color_vertex>',`#include <color_vertex>
+         #ifdef USE_INSTANCING_COLOR
+           vec2 lot = instanceMatrix[3].xz;
+           if(abs(lot.x)<40.0) {
+             float t=fract(dot(lot,vec2(.179,.311)));
+             if(position.y>4.57) vColor.rgb*=mix(vec3(.49,.56,.65),vec3(1.14,.85,.68),t);
+             if(position.z>3.68 && position.y>1.25 && position.y<4.25 && (position.y>2.65 || position.x>.3))
+               vColor.rgb*=mix(vec3(.32,.68,.7),vec3(1.,.56,.33),t);
+           }
+         #endif`);
+       }
+     }
 		});
 	}
+	finishHouse(houseMat)
 	for (const [key, g] of files) {
-		if (key === "hero" || key === "wolf") {
+		if (key === "hero" || key === "wolf" || key === "boar" || key === "horse") {
 			const raw = [];
 			g.scene.traverse((o) => {
 				if (o.isSkinnedMesh) raw.push(o);
@@ -82,9 +122,9 @@ export async function loadAssets() {
 						first.parent.add(m);
 					}
 				}
-				for (const m of raw) m.removeFromParent();
+				for (const m of raw){m.removeFromParent();resources.delete(m.geometry);m.geometry.dispose()}
 			}
-			characters[key] = g;
+			characters[key] = {scene:g.scene,animations:g.animations};
 			continue;
 		}
 		g.scene.traverse((node) => {
@@ -118,7 +158,17 @@ export async function loadAssets() {
 		});
 	}
 }
+// Pay first-visible texture costs while loading, including reverse views and wildlife.
+// Collect actual material references, never every unused entry in the GLTF parser.
+export function warmMaps(renderer){
+ const materials=new Set(),maps=new Set()
+ for(const parts of bank.values())for(const p of parts)materials.add(p.material)
+ for(const actor of Object.values(characters))actor.scene.traverse(o=>{if(o.isMesh)materials.add(o.material)})
+ for(const m of materials)if(m)for(const t of Object.values(m))if(t?.isTexture && t.image?.width)maps.add(t)
+ for(const map of maps)renderer.initTexture(map)
+}
 export function closeAssets() {
+	buildings?.close();
 	for (const r of resources) r.dispose();
 	const images = new Set();
 	for (const t of textures) {

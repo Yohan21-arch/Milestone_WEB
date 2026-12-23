@@ -40,9 +40,9 @@ await check("restarts", async ({ page, cdp, restart, result, heap, save }) => {
       );
     }
     assert.ok(await page.evaluate(() => Math.abs(window.rig.hero.position.z - 24) < 0.03));
-    await keyboard.press("h");
+    await keyboard.press("g");
     await page.locator(".controls").waitFor({ state: "hidden" });
-    await keyboard.press("h");
+    await keyboard.press("g");
     await page.locator(".controls").waitFor();
   }
   async function snapshot(count) {
@@ -85,7 +85,7 @@ await check("restarts", async ({ page, cdp, restart, result, heap, save }) => {
     await exercise();
     if (i % 5 === 0) await snapshot(i);
   }
-  await keyboard.press("Control");
+  await keyboard.press("ShiftLeft");
   await page.waitForFunction(() => window.rig.hero.getObjectByName("Hips").rotation.x < -0.7);
   assert.equal(await page.getByRole("meter", { name: "Stamina" }).getAttribute("value"), "76");
   await page.waitForFunction(() => window.rig.hero.getObjectByName("Hips").rotation.x > -0.7);

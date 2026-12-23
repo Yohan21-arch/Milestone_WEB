@@ -255,6 +255,8 @@ test("active blade samples produce contact in front, miss beyond reach and rejec
 
 test("downhill pose and detector use the same slope correction", (t) => {
 	const { arm, place, step, sim, c, w } = fixture(t);
+	// Face downhill from the market terrace, clear of the new residential pads.
+	sim.place(8,24.15);
 	arm();
 	place();
 	step(1, { attack: true });

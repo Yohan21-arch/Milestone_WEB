@@ -20,6 +20,7 @@ export const rules = {
 		lunge: 18,
 		recovery: 55,
 		damage: 18,
+		parryable:true,
 		biteReach: 1.38,
 		chaseSpeed: 3.8,
 		returnSpeed: 2.6,
@@ -83,8 +84,11 @@ export type Attack = keyof typeof attacks;
 export const combo = ["slash", "reverse", "finish"] as const;
 export type Intent = {
 	draw?: boolean;
+	target?: boolean;
 	attack?: boolean;
 	block?: boolean;
+	parry?:boolean;
+	potion?:boolean;
 	interrupt?: boolean;
 	gap?: boolean;
 };
