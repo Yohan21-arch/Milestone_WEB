@@ -128,7 +128,7 @@ export function playEncounter({ strategy = "duel", capture = false, sideView = f
         if (stage === 2 && data.interrupts) stage = 3;
         key("KeyF", stage === 0 && distance < 3);
         if (stage === 1 && state === "anticipation" && time - stateSince >= 610 && data.animation !== "dodge")
-          tap("ControlLeft");
+          tap("ShiftLeft");
         if (stage === 2 && state === "anticipation" && distance <= 2.17) tap("KeyQ");
         if (
           stage === 3 &&

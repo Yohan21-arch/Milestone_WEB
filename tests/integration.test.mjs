@@ -7,7 +7,7 @@ import { height } from "../src/world/land.ts";
 import { encounter } from "../src/combat/encounter.ts";
 import { pilot } from "./pilot.js";
 await R.init();
-const design = layout(100),
+const design = layout(),
 	a = {
 		yaw: 0,
 		forward: 1,
@@ -16,22 +16,20 @@ const design = layout(100),
 		dodge: false,
 		jump: false,
 	};
-test("repeatable tree populations and six occupied village plots", () => {
-	assert.equal(design.trees, 100);
-	assert.equal(layout(250).trees, 250);
-	assert.deepEqual(layout(100).trees, design.trees);
-	assert.equal(design.items.filter((o) => o.id === "house").length, 6);
+test("repeatable population and fourteen residential plots", () => {
+	assert.equal(layout().trees,design.trees);
+	assert.equal(design.items.filter(o=>o.plot?.startsWith("H")).length,14);
 });
 for (const tag of [
 	"house",
 	"mature_oak",
-	"fallen_log",
-	"intact_arch",
+	"manor",
+	"stall",
 	"barrel",
 ])
 	test("capsule stops at " + tag, () => {
-		const solid = design.solids.find((o) => o.tag === tag);
-		const start = solid.z + (tag === "house" ? 5 : 2);
+		const solid = design.solids.find((o) => o.tag === tag && (tag !== "mature_oak" || Math.abs(height(o.x,o.z)-height(o.x,o.z+2))<0.1 && Math.abs(height(o.x+1,o.z)-height(o.x-1,o.z))<0.08));
+		const start = solid.z + Math.max(solid.w,solid.d)/2 + 1;
 		const endpoints = [];
 		for (const solids of [[], [solid]]) {
 			const sim = simulate(solids);
@@ -45,7 +43,7 @@ for (const tag of [
 		}
 		assert.ok(endpoints[1] > endpoints[0] + 1, JSON.stringify(endpoints));
 	});
-test("village to east trail combat, arch and ramp by continuous player input", () => {
+test("village to east trail combat, manor steps by continuous player input", () => {
 	const sim = simulate(design.solids),
 		fight = encounter(sim, design.solids);
 	const l = { sim, fight, actions: { input: { yaw: 0 } } };
@@ -56,8 +54,8 @@ test("village to east trail combat, arch and ramp by continuous player input", (
 		assert.ok(l.done);
 		assert.equal(fight.w.health, 0);
 		assert.ok(fight.c.health > 0);
-		assert.ok(sim.p.pos.z < -30.45);
-		assert.ok(sim.p.pos.y > height(0, -31) + 1.63);
+		assert.ok(sim.p.pos.z < -24.13);
+		assert.ok(sim.p.pos.y > height(0, -24) + 1.38);
 	} finally {
 		sim.dispose();
 		delete globalThis.window;

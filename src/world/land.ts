@@ -1,7 +1,12 @@
-import {river,roads,trails,plots,forts} from './region.js'
+import {frontierGrade,walks} from './frontier.js'
+import {riversideGrade,paths as riversidePaths} from './riverside.js'
+import {districtHeight,paths as lanes} from './district.js'
+import {prepare} from './foundation.ts'
+import {routes,bridge} from './routes.js'
+import {grade} from './grade.ts'
+import {river,legacyRoads as roads,legacyTrails as trails,plots,forts} from './region.js'
 // Metres, Y up, north toward negative Z. All consumers sample the same triangulation.
-const half = 256,
-  side = 2 * half + 1;
+import {half,side} from './bounds.ts';
 export function random(seed: number) {
   return () => {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -62,7 +67,14 @@ for (let z = -half; z <= half; z++)
     }
     heights[(z + half) * side + x + half] = h;
   }
-export function height(x: number, z: number) {
+prepare(heights,pads)
+const original=heights.slice()
+export function height(x: number, z: number) {return sample(heights,x,z)}
+export function walkingHeight(x:number,z:number) {
+ return Math.abs(x-bridge.x)<=bridge.half && Math.abs(z-bridge.z)<=3.32 ? bridge.deck : height(x,z)
+}
+export function seedHeight(x:number,z:number){return sample(original,x,z)}
+function sample(heights:Float32Array,x:number,z:number){
   const gx = Math.max(0, Math.min(side - 1, x + half)),
     gz = Math.max(0, Math.min(side - 1, z + half));
   const ix = Math.min(side - 2, Math.floor(gx)),
@@ -120,7 +132,8 @@ export const forestCircuit: TrailPoint[] = [
 // query the same field. Rounded joins leave the main corridor and wolf approach open.
 const step = 0.5,
   extent = (half * 2) / step + 1;
-const paths = new Float32Array(extent * extent).fill(12);
+let paths = new Float32Array(extent * extent).fill(12);
+const legacy=paths
 function trail(points: TrailPoint[], width: number) {
   for (let i = 1; i < points.length; i++) {
     const [x0, z0] = points[i - 1],
@@ -128,7 +141,7 @@ function trail(points: TrailPoint[], width: number) {
       dx = x1 - x0,
       dz = z1 - z0,
       den = dx * dx + dz * dz;
-    const pad = width + 4;
+    const pad = width + (paths===legacy ? 4 : 11);
     for (
       let z = Math.max(0, Math.floor((Math.min(z0, z1) + half - pad) / step));
       z <= Math.min(extent - 1, (Math.max(z0, z1) + half + pad) / step);
@@ -210,9 +223,32 @@ trail(
 );
 for(const r of roads)trail(r as TrailPoint[],2.02)
 for(const r of trails)trail(r as TrailPoint[],.91)
+// Reproduce C.1 scatter decisions before pruning only scenery inside new envelopes.
+const seedPaths=paths
+paths=new Float32Array(extent*extent).fill(12)
+for(const r of routes)trail(r.points as TrailPoint[],r.width/2)
+grade(heights,pads,road)
+for(let z=-47;z<=87;z++)for(let x=-59;x<=53;x++){
+ const k=(z+half)*side+x+half
+ heights[k]=districtHeight(x,z,heights[k])
+}
+for(let z=22;z<=150;z++)for(let x=-207;x<=-22;x++){
+ const k=(z+half)*side+x+half
+ heights[k]=riversideGrade(x,z,heights[k])
+}
+const fireLevel=height(-58,155), crest=height(89,-174), courtLevel=height(110,-211)
+for(const [left,right,north,south] of [[-81,-29,149,183],[-13,158,-268,-129]]){
+ for(let z=north;z<=south;z++)for(let x=left;x<=right;x++){
+  const k=(z+half)*side+x+half
+  heights[k]=frontierGrade(x,z,heights[k],fireLevel,crest,courtLevel,road(x,z))
+ }
+}
+for(const [x,z,u,v,w] of [...lanes,...riversidePaths,...walks])trail([[x,z],[u,v]],w/2)
 export const field=new Float32Array(side*side)
 for(let x=0;x<side;x++)for(let z=0;z<side;z++)field[x*side+z]=heights[z*side+x]
-export function road(x: number, z: number) {
+export function road(x:number,z:number) {return distance(paths,x,z)}
+export function seedRoad(x:number,z:number){return distance(seedPaths,x,z)}
+function distance(paths:Float32Array,x:number,z:number){
   const gx = Math.min(extent - 1, Math.max(0, (x + half) / step)),
     gz = Math.min(extent - 1, Math.max(0, (z + half) / step));
   const ix = Math.min(extent - 2, Math.floor(gx)),

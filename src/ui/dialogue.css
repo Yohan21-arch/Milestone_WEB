@@ -1,0 +1,141 @@
+.resident-label,
+.talk-prompt {
+	position: fixed;
+	pointer-events: none;
+	color: #fff3d6;
+	background: linear-gradient(
+		90deg,
+		transparent,
+		#0d2528e8 18% 82%,
+		transparent
+	);
+	padding: 5px 26px;
+	text-shadow: 0 1px 3px #000;
+	font:
+		600 15px Georgia,
+		serif;
+	white-space: nowrap;
+}
+.resident-label.selected {
+	color: #ffdb93;
+}
+.talk-prompt {
+	left: 50%;
+	bottom: 15%;
+	transform: translateX(-50%);
+	padding: 11px 30px;
+	border-block: 1px solid #c4a066;
+	background: linear-gradient(100deg, #0c2529e6, #143639f5, #0c2529e6);
+	box-shadow: 0 4px 16px #0004;
+	font-size: 17px;
+}
+.conversation {
+	position: fixed;
+	inset: auto 0 5vh;
+	margin: auto;
+	width: min(610px, 94vw);
+	padding: clamp(18px, 3vw, 30px);
+	background: linear-gradient(120deg, #143438fa, #0c1b20fc);
+	border: 1px solid #cba46c;
+	outline: 1px solid #a78c525c;
+	outline-offset: -7px;
+	max-height: 90vh;
+	overflow: auto;
+	color: #fff0ce;
+	box-shadow: 0 14px 54px #0008;
+}
+.conversation::backdrop {
+	background: linear-gradient(transparent 18%, #04141780);
+}
+.speaker-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	border-bottom: 1px solid #c49b5866;
+	padding-bottom: 12px;
+}
+.speaker-row h2 {
+	margin: 0 0 3px;
+	font:
+		normal 29px Georgia,
+		serif;
+}
+.speaker-row span {
+	font-size: 12px;
+	color: var(--gold);
+	text-transform: uppercase;
+	letter-spacing: 0.14em;
+}
+.conversation .leave {
+	border: 0;
+	background: none;
+	font-size: 14px;
+	padding: 6px;
+}
+.conversation p {
+	font:
+		18px / 1.45 Georgia,
+		serif;
+	color: #faebd1;
+	margin: 16px 0;
+	text-align: left;
+}
+.responses {
+	display: grid;
+	gap: 6px;
+}
+.responses button {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	text-align: left;
+	background: #08181970;
+	border: 1px solid #bca16a52;
+	font:
+		16px Georgia,
+		serif;
+}
+.responses button:is(:hover, :focus-visible) {
+	background: #33504b;
+	border-color: #dab477;
+	color: #fff0ca;
+	outline: none;
+}
+.responses kbd,
+.talk-prompt kbd,
+.conversation .leave kbd {
+	display: inline-block;
+	color: var(--gold);
+	font:
+		14px Georgia,
+		serif;
+	text-align: center;
+	min-width: 24px;
+	border: 1px solid #d8b97677;
+	padding: 3px 6px;
+	margin: 0 5px 0 0;
+	background: #08181999;
+}
+@media (min-width: 960px) {
+	.conversation {
+		width: min(45vw, 550px);
+		bottom: 4vh;
+	}
+	.conversation[data-side="right"] {
+		margin-right: 4vw;
+	}
+	.conversation[data-side="left"] {
+		margin-left: 4vw;
+	}
+}
+@media (max-height: 520px) {
+	.conversation {
+		padding: 16px;
+	}
+	.conversation p {
+		margin: 8px 0;
+	}
+	.responses button {
+		padding: 5px 10px;
+	}
+}

@@ -137,15 +137,15 @@ async function run() {
         wolf.userData.state === "idle",
       "Combat reset",
     );
-    tap("KeyH");
+    tap("KeyG");
     await until(() => !document.querySelector(".controls"), "Hide guide");
-    tap("KeyH");
+    tap("KeyG");
     await until(() => document.querySelector(".controls"), "Show guide");
     result.cyclesCompleted++;
     if (cycle >= 4 && (cycle - 4) % 5 === 0) snapshot(cycle - 4);
     document.title = `Edge restart validation ${result.cyclesCompleted}/35`;
   }
-  tap("ControlLeft");
+  tap("ShiftLeft");
   await until(() => hero.getObjectByName("Hips").rotation.x < -0.7, "Dodge after restart");
   assert(document.querySelector('meter[aria-label="Stamina"]').value === 76, "Dodge stamina");
   await until(() => hero.getObjectByName("Hips").rotation.x > -0.7, "Dodge completion");

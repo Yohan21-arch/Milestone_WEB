@@ -90,15 +90,12 @@ export function articulation(model) {
 				l.sign * 0.115 * hem.quaternion.x,
 				0.095 * hem.quaternion.z,
 			);
-			const hold = l.sign > 0 ? grip : 0.16;
-			for (const { bone, i, k } of l.fingers) {
-				const bend = i === 4 ? 0.22 : 0.48 + (3 - i) * 0.042;
-				bone.rotation.set(
-					i === 4 ? -0.1 * hold : 0,
-					0,
-					-l.sign * bend * (hold - 0.27) * (k === 1 ? 0.8 : 1),
-				);
-			}
+			const hold=l.sign>0?grip:0
+            for(const {bone,i,k} of l.fingers){
+                const curl=Math.min(1,hold*(1+.08*(3-i)))
+                if(i===4)bone.rotation.set(.07*(1-hold),l.sign*.14*(1-hold),l.sign*.09*(1-hold))
+                else bone.rotation.set((i-1.5)*.039*(1-curl),0,l.sign*((1-curl)*[0,.115,.28,.42][k]-.007*(3-i)*curl))
+            }
 		}
 	};
 }

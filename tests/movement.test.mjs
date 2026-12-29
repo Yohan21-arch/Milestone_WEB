@@ -5,6 +5,7 @@ import { simulate } from "../src/core/simulation.ts";
 import { advanceGait } from "../src/player/locomotion.mjs";
 import { strideOffset, supportField } from "../src/player/grounding.js";
 import { layout } from "../src/world/settlement.js";
+import { height } from "../src/world/land.ts";
 await R.init();
 const lengths = { Idle: 11.47, Walk: 1.4, Run: 0.8, Sprint: 0.5 };
 const contacts = { Walk: 0.476, Run: 0.385, Sprint: 0.385 };
@@ -69,10 +70,11 @@ test("swing reaches the stance endpoint without overextending the recovering leg
 });
 test("stance support follows the six treads and the raised landing", () => {
 	const y = supportField(layout(100).solids);
-	const floor = y(0, -26);
+	// C.3 manor centre and the six 251 mm treads, measured from the south edge.
+	const floor = height(0, -29) + 0.032;
 	for (let i = 0; i < 6; i++)
 		assert.ok(
-			Math.abs(y(0, -27.75 - i * 0.5) - floor - (i + 1) * 0.14) < 0.005,
+			Math.abs(y(0, -23.025 - (i + 0.5) * 0.251) - floor - (i + 1) * 0.1445) < 0.005,
 		);
-	assert.ok(Math.abs(y(0, -31) - floor - 0.84) < 0.005);
+	assert.ok(Math.abs(y(0, -24.73) - floor - 0.867) < 0.005);
 });

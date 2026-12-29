@@ -1,6 +1,11 @@
 # Dependencies
 node_modules/
 
+# Local architecture derived from accepted AssetLab exports
+/public/models/estate/
+/src/world/estate.json
+/src/player/rider.js
+
 # Production builds
 dist/
 dist-ssr/

@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "lint": "biome lint src tests",
-    "test": "node --test tests/simulation.test.ts tests/motion.test.ts tests/combat.test.ts tests/integration.test.mjs tests/movement.test.mjs && node tests/walk.mjs",
+    "test": "node --test tests/transport.test.mjs tests/terrain.test.ts tests/woodland.test.ts tests/time.test.ts tests/riding.test.mjs tests/survival.test.ts tests/pack.test.ts tests/lore.test.ts tests/npc.test.ts tests/activities.test.ts tests/simulation.test.ts tests/motion.test.ts tests/combat.test.ts tests/integration.test.mjs tests/movement.test.mjs && node tests/walk.mjs",
     "test:browser": "node tests/browser.mjs"
   },
   "dependencies": {

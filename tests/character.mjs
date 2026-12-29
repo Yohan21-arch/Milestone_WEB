@@ -30,14 +30,14 @@ await check("character", async ({ page, result, restart }) => {
   await state("idle");
   await key.down("w");
   await state("run");
-  await key.down("Shift");
+  await key.down("ControlLeft");
   await state("sprint");
   await key.press("Space");
   await state("airborne");
   await page.waitForFunction(() => window.rig.hero.position.y - window.rig.shade.position.y > 0.55);
   await state("landing");
-  await key.up("Shift");
-  await key.press("Control");
+  await key.up("ControlLeft");
+  await key.press("ShiftLeft");
   await state("dodge");
   await page.waitForFunction(() => window.rig.hero.getObjectByName("Hips").rotation.x < -2);
   await key.up("w");

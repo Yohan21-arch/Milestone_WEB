@@ -34,7 +34,7 @@ try {
     await click("Restart scene");
     await page.waitForTimeout(1800);
     await key.down("w");
-    await key.down("Shift");
+    await key.down("ControlLeft");
     const data = await page.evaluate(
       () =>
         new Promise((resolve) => {
@@ -61,7 +61,7 @@ try {
           requestAnimationFrame(count);
         }),
     );
-    await key.up("Shift");
+    await key.up("ControlLeft");
     await key.up("w");
     assert.ok(Number(await page.getByRole("meter", { name: "Stamina" }).getAttribute("value")) < 100);
     console.log(preset, data);

@@ -1,6 +1,6 @@
 # Alderfall Valley
 
-Alderfall Valley is a solo third-person browser adaptation of the [fantasy RPG design](GAME_DESIGN.md). The accepted 500 m valley has 13 locations and four wolf encounters. M opens the map. Hold C to walk. Draw with X and face the Forest Wolf. Click once to capture the mouse, then click to strike. F guards, Ctrl rolls, Q interrupts the wolf's crouch and E closes distance. Retry after defeat or restart from Settings. The existing village and keep remain open for exploration.
+Alderfall Valley is a solo third-person browser adaptation of the [fantasy RPG design](GAME_DESIGN.md). The accepted 500 m valley has 13 locations and four wolf encounters. M opens the map. Hold C to walk. Draw with X and face the Forest Wolf. Click once to capture the mouse, then click to strike. Hold left Ctrl to sprint and tap left Shift to roll. Right-click to parry or hold to guard. F also guards. H drinks a potion, T rests at the hunters’ fire, L toggles mini-boss lock and G toggles controls. Q interrupts the wolf's crouch and E closes distance. Retry after defeat or restart from Settings. The existing village and keep remain open for exploration.
 
 ## Integration status
 
@@ -17,7 +17,7 @@ npm.cmd ci
 npm.cmd run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Open [the local game](http://127.0.0.1:5173/). Use WASD immediately. Click the world to capture the mouse, or right-drag to look around. Press Escape for settings or restart. If performance is uneven, choose Low and reduce the window size.
+Open [the local game](http://127.0.0.1:5173/). Use WASD immediately. Click the world to capture the mouse, or middle-drag to look around. Press Escape for settings or restart. If performance is uneven, choose Low and reduce the window size.
 
 ## Check and build
 
@@ -82,3 +82,5 @@ node tests/combat-soak.mjs
 For an isolated Low route, set `$env:LOW_ONLY = "1"` before running the exploration soak. Run `node tests/browser.mjs` and `node tests/combat-cleanup.mjs` against the development server by switching `URL` to port 5173. Use the Edge settings above to run the browser regressions there.
 
 If headless Edge cannot hold an automation session, run `node tests/edge-restart-desktop.mjs` after the production build. Open the [local restart harness](http://127.0.0.1:4177/) in desktop Edge and select **Click here to start 35 Edge restart cycles**. Keep the tab visible. The harness records the checkpoints under `test-results/b1-b/msedge/`.
+
+[Phase 2.4 combat and survival acceptance, including the optional local Pack Boar setup](docs/PHASE_2_4.md)

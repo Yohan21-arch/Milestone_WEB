@@ -10,7 +10,7 @@ type Vec = { x: number; y: number; z: number };
 type Target = { x: number; z: number; yaw: number };
 const mix = (a: number, b: number, u: number) => a + (b - a) * u;
 
-// Transform the rigid blade into the wolf's local frame. Test its length against
+// Transform the rigid blade into the target's local frame. Test its length against
 // torso and head volumes, including intermediate poses during a fast crossing.
 export function bladeContact(
 	id: keyof typeof combatClips,
@@ -22,18 +22,34 @@ export function bladeContact(
 	ground: number,
 	out?: Vec,
 	pitch = 0,
+	volumes = [
+		[0.6, 0.02, 0.24, 0.35, 0.61],
+		[0.84, -0.6, 0.2, 0.23, 0.32],
+	],
+	prior: Target = w,
+	previousGround = ground,
 ) {
 	const path = paths[combatClips[id]],
 		now = path[Math.min(age, path.length - 1)],
 		last = path[Math.max(0, Math.min(age - 1, path.length - 1))];
 	const sn = Math.sin(facing),
-		cs = Math.cos(facing),
-		ws = Math.sin(w.yaw),
-		wc = Math.cos(w.yaw);
+		cs = Math.cos(facing);
+	const turn = Math.atan2(
+		Math.sin(w.yaw - prior.yaw),
+		Math.cos(w.yaw - prior.yaw),
+	);
 	const cp = Math.cos(pitch),
 		sp = Math.sin(pitch);
 	// The visual spine rotates around the same sampled pivot in character space.
-	function endpoint(j: number, u: number) {
+	function endpoint(
+		j: number,
+		u: number,
+		ws: number,
+		wc: number,
+		wx: number,
+		wz: number,
+		floor: number,
+	) {
 		const x = mix(last[j][0], now[j][0], u);
 		const py = mix(last[2][1], now[2][1], u),
 			pz = mix(last[2][2], now[2][2], u);
@@ -41,23 +57,26 @@ export function bladeContact(
 			dzLocal = mix(last[j][2], now[j][2], u) - pz;
 		const y = py + cp * dy - sp * dzLocal,
 			z = pz + sp * dy + cp * dzLocal;
-		const dx = mix(previous.x, current.x, u) + cs * x + sn * z - w.x;
-		const dz = mix(previous.z, current.z, u) - sn * x + cs * z - w.z;
+		const dx = mix(previous.x, current.x, u) + cs * x + sn * z - wx;
+		const dz = mix(previous.z, current.z, u) - sn * x + cs * z - wz;
 		return [
 			wc * dx - ws * dz,
-			mix(previous.y, current.y, u) - 0.9 + y - ground,
+			mix(previous.y, current.y, u) - 0.9 + y - floor,
 			ws * dx + wc * dz,
 		];
 	}
 	for (const u of [0, 0.25, 0.5, 0.75, 1]) {
-		const base = endpoint(0, u),
-			tip = endpoint(1, u);
+		const yaw = prior.yaw + turn * u,
+			ws = Math.sin(yaw),
+			wc = Math.cos(yaw),
+			wx = mix(prior.x, w.x, u),
+			wz = mix(prior.z, w.z, u),
+			floor = mix(previousGround, ground, u);
+		const base = endpoint(0, u, ws, wc, wx, wz, floor),
+			tip = endpoint(1, u, ws, wc, wx, wz, floor);
 		// Trail_Base is 0.30 m along the blade. Extend to just past the guard.
 		for (let k = 0; k < 3; k++) base[k] += (base[k] - tip[k]) * 0.46;
-		for (const [y, z, rx, ry, rz] of [
-			[0.6, 0.02, 0.24, 0.35, 0.61],
-			[0.84, -0.6, 0.2, 0.23, 0.32],
-		]) {
+		for (const [y, z, rx, ry, rz] of volumes) {
 			const x0 = base[0] / rx,
 				y0 = (base[1] - y) / ry,
 				z0 = (base[2] - z) / rz;
@@ -75,9 +94,9 @@ export function bladeContact(
 				if (out) {
 					const lx = base[0] + t * (tip[0] - base[0]),
 						lz = base[2] + t * (tip[2] - base[2]);
-					out.x = w.x + wc * lx + ws * lz;
-					out.z = w.z - ws * lx + wc * lz;
-					out.y = ground + base[1] + t * (tip[1] - base[1]);
+					out.x = wx + wc * lx + ws * lz;
+					out.z = wz - ws * lx + wc * lz;
+					out.y = floor + base[1] + t * (tip[1] - base[1]);
 				}
 				return true;
 			}

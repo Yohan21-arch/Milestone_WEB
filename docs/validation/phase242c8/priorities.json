@@ -1,0 +1,30 @@
+[
+  {
+    "priority": 1,
+    "issue": "First-visible uploads",
+    "evidence": "Cold reversal 166.9 ms, render 146.9 ms with six 1024 square uploads. Woodland 99.3 ms, three similar calls. Hartwood transfer also included 106.9 ms upload.",
+    "action": "Initialize maps actually referenced by bank and characters during loading. Release unused house palettes and parser references.",
+    "impact": "Shift GPU upload stalls before control, risk longer startup and earlier GPU residency."
+  },
+  {
+    "priority": 2,
+    "issue": "Visibility rebuilds",
+    "evidence": "Scenery 0.551 ms per interval, 64.2 ms peak. Tile/grass 31.6 ms peak. Renderer submission 6.571 ms average.",
+    "action": "Skip distant ground-only cells, reuse identical grass transforms and skip hidden rig world updates.",
+    "impact": "Fewer recurring tests and matrix writes. Verify deterministic instance buffers and reentry."
+  },
+  {
+    "priority": 3,
+    "issue": "Mounted CPU and allocation churn",
+    "evidence": "Horse frame includes hero when unmounted. Repeated vectors, quaternion decompositions and scene traversal in seated solver, 1721 carry calls.",
+    "action": "Reuse scratch targets and socket transforms, keep solver equations.",
+    "impact": "Lower allocations. Check saddle gap and gaits."
+  },
+  {
+    "priority": 4,
+    "issue": "First wolf action stalls",
+    "evidence": "Two cold renderer calls near 149 ms, no matching long upload. Warm max 33.3 ms.",
+    "action": "Check recurrence after warm-up. No speculative combat changes.",
+    "impact": "Unconfirmed cause, preserve combat."
+  }
+]

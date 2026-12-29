@@ -8,6 +8,25 @@ The owner supplied Adobe Mixamo motion for locomotion and combat. The game embed
 
 The owner authorized integration of Experiment 013.1. The ninth runtime model, rookie-013-1.glb, contains the project-built outfit, procedural textures, original insignia, accepted equipment and edited character animation. The Mixamo terms and account caveat above apply. The supplied Tripo Swordsman was a visual reference only. No Tripo geometry, textures or bakes are included. The revised run uses original curves informed by the supplied video and motion study. No source video, raw motion files, Blender projects or reference models are distributed here. No separate redistribution rights to reference materials are assumed.
 
+## Stage 2 civilian, profession and environment assets
+
+The project owner accepted AssetLab 014 v002, 015 and 016 and authorized integration on develop/stage2. The following original assets are for use in Milestone WEB. This record grants no separate licence to redistribute source libraries.
+
+| Runtime file | Source and use |
+|---|---|
+| civilian-F-v002.glb and civilian-M-v002.glb | Experiment 014 v002. Locally authored Blender meshes, two embedded atlas maps per library, 66-joint civilian rigs and seven in-place actions. Selected idle and walk rotations adapt the accepted Rookie motion. |
+| professions-v001.glb | Experiment 015. Locally authored modular outfits, tools, portraits, two embedded maps and fourteen actions. Uses the same civilian rig and motion provenance. |
+| soil.png and valley.svg | Experiment 016. Original procedural terrain bake and coordinate-derived vector map replacing the earlier assets at their existing paths. |
+| Runtime geometry and shading | Original Three.js station props, camp furniture, settlement decorations, vegetation detail, NPC tailoring, gauntlets and pose adjustments. |
+
+The Adobe game-use terms and account caveat above apply to inherited motion. The supplied character and landscape images, player captures and Terrain3D archive were references only. No external art, Terrain3D code, raw motion, Blender sources or review media ship with this change.
+
+## Phase 2.4 Pack Boar
+
+Experiments 017 v001 and v002 contain Tripo-derived work. Redistribution rights remain unverified. The accepted v002 GLB, embedded textures, original Tripo input and Blender sources stay in the private AssetLab. The repository includes original game code for the encounter, eye shader, survival props and pose adapter. It includes no new model, texture or media files for this phase.
+
+The optional development loader serves the private GLB from outside the checkout over loopback. Production builds and clean checkouts can play the valley without either boar encounter. [Setup and acceptance](PHASE_2_4.md).
+
 ## Historical B1-A and B1-B records
 
 ### Character asset provenance
@@ -32,3 +51,11 @@ The Forest Wolf was authored for this project in [wolfModel.ts](../src/combat/wo
 ### Historical validation audit
 
 The character loader imports the local Swordsman module. Its model, animation and textures come from source in this repository. The validation build adds one JavaScript chunk for the character and ships no external model, clip or texture file. No unlicensed third-party character assets were found in the integration.
+
+## Phase 2.4.2 distribution boundary
+
+The historical B1 descriptions above concern their original checkpoints. Stage 2 production retains the twelve model files already present at eeae1c0. This change grants no new rights to those files. The terrain colour map and valley atlas were baked from the project's world data. The public manor, stable and smithy use project-authored primitive geometry and simplified game-space lots.
+
+Do not distribute AssetLab experiments 017 (Pack Boar), 018 (Basil), or 019 to 021 (estate buildings) through this repository. The boar has unresolved third-party generation terms. Local Blender authorship and subsequent edits do not establish public redistribution clearance for the other exports. Private meshes, textures, collision exports, the viewer-derived seat solver and AssetLab source stay out of the integration history and production output. No third-party rights determination is implied.
+
+Full local testing uses the original reconstruction branch, its resident adapter, optional loopback asset service and local architecture. Without these resources, the production build supports on-foot play with wolves and simplified buildings. Do not publish the private branch or copy its ignored resources into public assets.
